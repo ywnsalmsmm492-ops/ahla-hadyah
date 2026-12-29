@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>هدية لهجورتي ❤️</title>
+  <title>أحلى هدية ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -15,8 +15,8 @@
       --rose-red: #e11d48;
       --pink-glow: #ff4d8d;
       --soft-gold: #f5d0a9;
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 182, 213, 0.22);
+      --card-bg: rgba(36, 10, 28, 0.82);
+      --card-border: rgba(255, 165, 205, 0.35);
     }
 
     * {
@@ -36,7 +36,6 @@
       user-select: none;
     }
 
-    /* خلفية المؤثرات */
     #bgCanvas {
       position: fixed;
       inset: 0;
@@ -52,12 +51,12 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 20% 30%, rgba(255, 77, 141, 0.12), transparent 45%),
-        radial-gradient(circle at 80% 70%, rgba(225, 29, 72, 0.12), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(245, 208, 169, 0.05), transparent 60%);
+        radial-gradient(circle at 20% 30%, rgba(255, 77, 141, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(225, 29, 72, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(245, 208, 169, 0.06), transparent 60%);
     }
 
-    /* ================= شاشة الاستقبال ================= */
+    /* شاشة البداية */
     #introScreen {
       position: fixed;
       inset: 0;
@@ -68,18 +67,18 @@
       justify-content: center;
       text-align: center;
       padding: 24px;
-      background: radial-gradient(circle at 50% 40%, rgba(42, 8, 24, 0.85), rgba(11, 5, 16, 0.96));
-      transition: opacity 1.1s ease, transform 1.1s ease;
+      background: radial-gradient(circle at 50% 40%, rgba(42, 8, 24, 0.9), rgba(11, 5, 16, 0.98));
+      transition: opacity 1s ease, transform 1s ease;
     }
 
     #introScreen.fade-out {
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
     .intro-title {
-      font-size: clamp(3rem, 11vw, 6rem);
+      font-size: clamp(3rem, 11vw, 5.8rem);
       font-weight: 700;
       color: #fff;
       text-shadow:
@@ -88,7 +87,6 @@
         0 0 80px rgba(245, 208, 169, 0.35);
       animation: pulseTitle 2.8s ease-in-out infinite;
       margin-bottom: 18px;
-      letter-spacing: 1px;
     }
 
     @keyframes pulseTitle {
@@ -98,13 +96,13 @@
 
     .intro-subtitle {
       max-width: 560px;
-      font-size: clamp(1rem, 4vw, 1.35rem);
+      font-size: clamp(1rem, 4vw, 1.3rem);
       line-height: 1.9;
       color: #f8d9e6;
       text-shadow: 0 0 12px rgba(255, 77, 141, 0.35);
       margin-bottom: 36px;
       opacity: 0;
-      animation: fadeUp 1.4s ease 0.4s forwards;
+      animation: fadeUp 1.4s ease 0.3s forwards;
     }
 
     @keyframes fadeUp {
@@ -113,9 +111,8 @@
     }
 
     .glow-btn {
-      position: relative;
-      border: 1px solid rgba(255, 182, 213, 0.5);
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.88), rgba(168, 28, 83, 0.9));
+      border: 1px solid rgba(255, 182, 213, 0.55);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.92), rgba(168, 28, 83, 0.95));
       color: #fff;
       font-family: 'Cairo', sans-serif;
       font-size: clamp(1rem, 4vw, 1.2rem);
@@ -128,7 +125,6 @@
         0 8px 30px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
-      overflow: hidden;
     }
 
     .glow-btn:hover, .glow-btn:active {
@@ -138,7 +134,7 @@
         0 12px 34px rgba(0, 0, 0, 0.5);
     }
 
-    /* ================= المشهد الرئيسي ================= */
+    /* المشهد الرئيسي */
     #mainScene {
       position: relative;
       z-index: 5;
@@ -147,10 +143,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px 44px;
+      padding: 24px 16px 40px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 1.2s ease;
+      transition: opacity 1s ease;
     }
 
     #mainScene.visible {
@@ -158,15 +154,15 @@
       pointer-events: auto;
     }
 
-    /* حاوية الوردة */
+    /* الوردة */
     .rose-wrapper {
       position: relative;
-      width: min(82vw, 320px);
-      height: min(105vw, 410px);
+      width: min(80vw, 310px);
+      height: min(100vw, 390px);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       animation: roseFloat 5.5s ease-in-out infinite;
     }
 
@@ -179,15 +175,14 @@
       width: 100%;
       height: 100%;
       overflow: visible;
-      filter: drop-shadow(0 0 24px rgba(255, 77, 141, 0.28));
+      filter: drop-shadow(0 0 24px rgba(255, 77, 141, 0.3));
     }
 
-    /* عناصر الوردة تبدأ مخفية ثم تظهر بالتسلسل */
     .rose-part {
       opacity: 0;
       transform-box: fill-box;
-      transform-origin: center;
-      transition: opacity 1s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center bottom;
+      transition: opacity 0.9s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .stem {
@@ -196,81 +191,82 @@
     }
     .leaf-left {
       transform-origin: right center;
-      transform: scale(0) rotate(-20deg);
+      transform: scale(0) rotate(-15deg);
     }
     .leaf-right {
       transform-origin: left center;
-      transform: scale(0) rotate(20deg);
+      transform: scale(0) rotate(15deg);
     }
-    .bud {
-      transform-origin: center bottom;
-      transform: scale(0.2);
+    .bud-sepal {
+      transform-origin: center top;
+      transform: scale(0.3);
     }
     .petal-outer {
-      transform-origin: center bottom;
-      transform: scale(0.2) rotate(0deg);
+      transform-origin: 50% 85%;
+      transform: scale(0.25);
     }
     .petal-mid {
-      transform-origin: center bottom;
+      transform-origin: 50% 85%;
       transform: scale(0.15);
     }
     .petal-inner {
-      transform-origin: center bottom;
-      transform: scale(0.1);
+      transform-origin: 50% 85%;
+      transform: scale(0.08);
     }
     .rose-core-glow {
       transform-origin: center;
       transform: scale(0);
-      opacity: 0;
     }
 
-    /* الحالات المفعلة عبر JS */
     .show-stem .stem { opacity: 1; transform: scaleY(1); }
     .show-leaves .leaf-left,
     .show-leaves .leaf-right { opacity: 1; transform: scale(1) rotate(0deg); }
-    .show-bud .bud { opacity: 1; transform: scale(1); }
+    .show-bud .bud-sepal { opacity: 1; transform: scale(1); }
     .show-outer .petal-outer { opacity: 1; transform: scale(1); }
     .show-mid .petal-mid { opacity: 1; transform: scale(1); }
     .show-inner .petal-inner { opacity: 1; transform: scale(1); }
     .show-core .rose-core-glow { opacity: 1; transform: scale(1); }
 
-    /* صندوق الرسالة الزجاجي */
+    /* صندوق الرسالة */
     .glass-card {
-      width: min(92vw, 560px);
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
-      padding: 24px 22px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      width: min(92vw, 580px);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px 20px 22px;
       box-shadow:
-        0 18px 50px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 18px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       text-align: center;
-      margin-top: 10px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 6;
     }
 
     .message-area {
-      min-height: 96px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(1rem, 4.2vw, 1.25rem);
+      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
+      font-weight: 600;
       line-height: 1.9;
-      color: #fff0f6;
-      text-shadow: 0 0 14px rgba(255, 77, 141, 0.35);
+      color: #fff4fa;
+      text-shadow: 0 0 14px rgba(255, 77, 141, 0.45);
       padding: 6px 4px;
+      word-break: break-word;
     }
 
     .cursor {
       display: inline-block;
-      width: 2px;
-      height: 1.2em;
+      width: 3px;
+      height: 1.15em;
       background: #ff7eb3;
       margin-right: 5px;
       vertical-align: middle;
       animation: blink 0.9s infinite;
       box-shadow: 0 0 8px #ff4d8d;
+      border-radius: 2px;
     }
 
     @keyframes blink {
@@ -283,7 +279,7 @@
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .soft-btn {
@@ -293,25 +289,19 @@
       padding: 11px 22px;
       border-radius: 999px;
       cursor: pointer;
-      border: 1px solid rgba(255, 182, 213, 0.38);
-      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 182, 213, 0.45);
+      background: rgba(255, 255, 255, 0.08);
       color: #ffd9e8;
       transition: all 0.25s ease;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
     .soft-btn:hover, .soft-btn:active {
-      background: rgba(255, 77, 141, 0.24);
-      border-color: rgba(255, 77, 141, 0.8);
+      background: rgba(255, 77, 141, 0.28);
+      border-color: rgba(255, 77, 141, 0.85);
       color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 0 20px rgba(255, 77, 141, 0.5);
-    }
-
-    /* تقليل الحركة للأجهزة الضعيفة */
-    @media (prefers-reduced-motion: reduce) {
-      .rose-wrapper, .intro-title { animation: none; }
-      .rose-part { transition-duration: 0.4s; }
+      box-shadow: 0 0 20px rgba(255, 77, 141, 0.55);
     }
   </style>
 </head>
@@ -320,7 +310,7 @@
   <div class="ambient-glow"></div>
   <canvas id="bgCanvas"></canvas>
 
-  <!-- شاشة الاستقبال -->
+  <!-- شاشة البداية -->
   <section id="introScreen">
     <h1 class="intro-title">هجورتي</h1>
     <p class="intro-subtitle">
@@ -332,95 +322,108 @@
   <!-- المشهد الرئيسي -->
   <main id="mainScene">
     <div class="rose-wrapper">
-      <svg class="rose-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+      <svg class="rose-svg" viewBox="0 0 320 440" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <!-- تدرجات الساق والأوراق -->
           <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#133a1b" />
+            <stop offset="0%" stop-color="#12351a" />
             <stop offset="55%" stop-color="#256d36" />
             <stop offset="100%" stop-color="#3fa153" />
           </linearGradient>
           <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3da355" />
-            <stop offset="100%" stop-color="#175226" />
+            <stop offset="0%" stop-color="#45b05e" />
+            <stop offset="100%" stop-color="#165024" />
           </linearGradient>
-          <!-- تدرجات البتلات -->
-          <radialGradient id="petalOuterGrad" cx="50%" cy="60%" r="65%">
+
+          <radialGradient id="petalOuterGrad" cx="50%" cy="70%" r="70%">
             <stop offset="0%" stop-color="#ff5c8a" />
-            <stop offset="55%" stop-color="#d61f4f" />
-            <stop offset="100%" stop-color="#7a0b2c" />
+            <stop offset="50%" stop-color="#d61f4f" />
+            <stop offset="100%" stop-color="#6e0826" />
           </radialGradient>
-          <radialGradient id="petalMidGrad" cx="50%" cy="60%" r="65%">
+          <radialGradient id="petalMidGrad" cx="50%" cy="70%" r="70%">
             <stop offset="0%" stop-color="#ff7ca6" />
-            <stop offset="50%" stop-color="#e0245e" />
-            <stop offset="100%" stop-color="#8f1038" />
+            <stop offset="45%" stop-color="#e0245e" />
+            <stop offset="100%" stop-color="#870d33" />
           </radialGradient>
-          <radialGradient id="petalInnerGrad" cx="50%" cy="55%" r="65%">
-            <stop offset="0%" stop-color="#ffc2d8" />
-            <stop offset="45%" stop-color="#ff477e" />
-            <stop offset="100%" stop-color="#9e1440" />
+          <radialGradient id="petalInnerGrad" cx="50%" cy="65%" r="70%">
+            <stop offset="0%" stop-color="#ffd0e0" />
+            <stop offset="40%" stop-color="#ff477e" />
+            <stop offset="100%" stop-color="#960f3b" />
           </radialGradient>
-          <!-- توهج قلب الوردة -->
           <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fff4d6" stop-opacity="1" />
-            <stop offset="35%" stop-color="#ffd58a" stop-opacity="0.85" />
-            <stop offset="70%" stop-color="#ff4d8d" stop-opacity="0.4" />
+            <stop offset="0%" stop-color="#fff7dd" stop-opacity="1" />
+            <stop offset="35%" stop-color="#ffd58a" stop-opacity="0.9" />
+            <stop offset="70%" stop-color="#ff4d8d" stop-opacity="0.45" />
             <stop offset="100%" stop-color="#ff4d8d" stop-opacity="0" />
           </radialGradient>
         </defs>
 
         <!-- الساق -->
-        <path class="rose-part stem" d="M150 410 C146 340, 154 260, 150 185" 
+        <path class="rose-part stem" d="M160 425 C156 350, 164 275, 160 220"
               stroke="url(#stemGrad)" stroke-width="8" fill="none" stroke-linecap="round" />
 
         <!-- الأوراق -->
         <g class="rose-part leaf-left">
-          <path d="M148 310 C110 285, 78 292, 65 315 C95 335, 128 330, 148 310 Z" fill="url(#leafGrad)" />
-          <path d="M148 310 C120 308, 92 310, 65 315" stroke="#74d68c" stroke-width="1.6" fill="none" opacity="0.6" />
+          <path d="M158 335 C118 308, 82 316, 68 342 C100 364, 136 358, 158 335 Z" fill="url(#leafGrad)" />
+          <path d="M158 335 C128 332, 98 335, 68 342" stroke="#7ee096" stroke-width="1.8" fill="none" opacity="0.65" />
         </g>
         <g class="rose-part leaf-right">
-          <path d="M152 270 C190 245, 222 252, 235 275 C205 295, 172 290, 152 270 Z" fill="url(#leafGrad)" />
-          <path d="M152 270 C180 268, 208 270, 235 275" stroke="#74d68c" stroke-width="1.6" fill="none" opacity="0.6" />
+          <path d="M162 292 C202 265, 238 273, 252 299 C220 321, 184 315, 162 292 Z" fill="url(#leafGrad)" />
+          <path d="M162 292 C192 289, 222 292, 252 299" stroke="#7ee096" stroke-width="1.8" fill="none" opacity="0.65" />
         </g>
 
-        <!-- البرعم / الكأس الأخضر -->
-        <g class="rose-part bud">
-          <path d="M150 185 C132 190, 122 210, 126 228 C134 214, 142 205, 150 202 C158 205, 166 214, 174 228 C178 210, 168 190, 150 185 Z" fill="#2c7a3f" />
+        <!-- كأس الوردة الأخضر -->
+        <g class="rose-part bud-sepal">
+          <path d="M160 225 C140 228, 128 248, 130 268 C140 254, 150 245, 160 242 C170 245, 180 254, 190 268 C192 248, 180 228, 160 225 Z" fill="#2c7a3f" />
         </g>
 
-        <!-- البتلات الخارجية -->
-        <g class="rose-part petal-outer" style="transition-delay: 0.1s;">
-          <path d="M150 195 C102 190, 74 152, 88 112 C114 122, 134 145, 150 175 C166 145, 186 122, 212 112 C226 152, 198 190, 150 195 Z" fill="url(#petalOuterGrad)" />
+        <!-- البتلات الخارجية (4 بتلات) -->
+        <g class="rose-part petal-outer" style="transition-delay: 0.05s;">
+          <path d="M160 230 C100 235, 68 185, 92 135 C120 148, 146 178, 160 205 Z" fill="url(#petalOuterGrad)" />
         </g>
-        <g class="rose-part petal-outer" style="transition-delay: 0.28s;">
-          <path d="M150 198 C112 192, 86 164, 92 128 C116 142, 136 162, 150 182 C164 162, 184 142, 208 128 C214 164, 188 192, 150 198 Z" fill="url(#petalOuterGrad)" opacity="0.95" />
+        <g class="rose-part petal-outer" style="transition-delay: 0.18s;">
+          <path d="M160 230 C220 235, 252 185, 228 135 C200 148, 174 178, 160 205 Z" fill="url(#petalOuterGrad)" />
+        </g>
+        <g class="rose-part petal-outer" style="transition-delay: 0.32s;">
+          <path d="M160 200 C135 118, 112 102, 142 95 C165 102, 174 132, 160 182 Z" fill="url(#petalOuterGrad)" opacity="0.95" />
+        </g>
+        <g class="rose-part petal-outer" style="transition-delay: 0.45s;">
+          <path d="M160 200 C185 118, 208 102, 178 95 C155 102, 146 132, 160 182 Z" fill="url(#petalOuterGrad)" opacity="0.95" />
         </g>
 
-        <!-- البتلات الوسطى -->
-        <g class="rose-part petal-mid" style="transition-delay: 0.1s;">
-          <path d="M150 192 C120 185, 102 158, 112 128 C128 140, 140 156, 150 172 C160 156, 172 140, 188 128 C198 158, 180 185, 150 192 Z" fill="url(#petalMidGrad)" />
+        <!-- البتلات الوسطى (4 بتلات) -->
+        <g class="rose-part petal-mid" style="transition-delay: 0.05s;">
+          <path d="M160 220 C118 220, 96 182, 110 142 C130 154, 148 180, 160 202 Z" fill="url(#petalMidGrad)" />
         </g>
-        <g class="rose-part petal-mid" style="transition-delay: 0.26s;">
-          <path d="M150 190 C126 184, 114 164, 120 142 C132 150, 142 162, 150 174 C158 162, 168 150, 180 142 C186 164, 174 184, 150 190 Z" fill="url(#petalMidGrad)" />
+        <g class="rose-part petal-mid" style="transition-delay: 0.18s;">
+          <path d="M160 220 C202 220, 224 182, 210 142 C190 154, 172 180, 160 202 Z" fill="url(#petalMidGrad)" />
+        </g>
+        <g class="rose-part petal-mid" style="transition-delay: 0.30s;">
+          <path d="M160 198 C136 138, 128 122, 148 114 C162 122, 168 148, 160 186 Z" fill="url(#petalMidGrad)" />
+        </g>
+        <g class="rose-part petal-mid" style="transition-delay: 0.42s;">
+          <path d="M160 198 C184 138, 192 122, 172 114 C158 122, 152 148, 160 186 Z" fill="url(#petalMidGrad)" />
         </g>
 
         <!-- البتلات الداخلية -->
         <g class="rose-part petal-inner" style="transition-delay: 0.08s;">
-          <path d="M150 186 C134 180, 126 164, 132 148 C140 154, 146 164, 150 172 C154 164, 160 154, 168 148 C174 164, 166 180, 150 186 Z" fill="url(#petalInnerGrad)" />
+          <path d="M160 210 C130 206, 114 176, 126 148 C140 158, 152 178, 160 196 Z" fill="url(#petalInnerGrad)" />
         </g>
         <g class="rose-part petal-inner" style="transition-delay: 0.22s;">
-          <path d="M150 182 C140 178, 136 166, 140 156 C145 160, 148 166, 150 172 C152 166, 155 160, 160 156 C164 166, 160 178, 150 182 Z" fill="url(#petalInnerGrad)" />
+          <path d="M160 210 C190 206, 206 176, 194 148 C180 158, 168 178, 160 196 Z" fill="url(#petalInnerGrad)" />
+        </g>
+        <g class="rose-part petal-inner" style="transition-delay: 0.36s;">
+          <path d="M160 204 C142 196, 134 168, 146 148 C154 154, 158 170, 160 188 C162 170, 166 154, 174 148 C186 168, 178 196, 160 204 Z" fill="url(#petalInnerGrad)" />
         </g>
 
         <!-- قلب الوردة المتوهج -->
         <g class="rose-part rose-core-glow">
-          <circle cx="150" cy="164" r="34" fill="url(#coreGlow)" />
-          <circle cx="150" cy="164" r="12" fill="#fff4d6" opacity="0.85" />
+          <circle cx="160" cy="176" r="38" fill="url(#coreGlow)" />
+          <circle cx="160" cy="176" r="13" fill="#fff6de" opacity="0.9" />
         </g>
       </svg>
     </div>
 
-    <!-- الصندوق الزجاجي -->
+    <!-- صندوق العبارات -->
     <div class="glass-card">
       <div class="message-area">
         <span id="typewriterText"></span><span class="cursor"></span>
@@ -433,28 +436,27 @@
   </main>
 
   <script>
-    // ================== 1. نظام المؤثرات على Canvas ==================
+    // ================== الخلفية والمؤثرات ==================
     const canvas = document.getElementById('bgCanvas');
     const ctx = canvas.getContext('2d');
-    let width, height;
     let stars = [];
     let petals = [];
     let bursts = [];
 
+    const W = () => window.innerWidth;
+    const H = () => window.innerHeight;
+
     function resizeCanvas() {
-      width = canvas.width = window.innerWidth * window.devicePixelRatio;
-      height = canvas.height = window.innerHeight * window.devicePixelRatio;
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
-      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W() * dpr;
+      canvas.height = H() * dpr;
+      canvas.style.width = W() + 'px';
+      canvas.style.height = H() + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    const W = () => window.innerWidth;
-    const H = () => window.innerHeight;
-
-    // نجوم متلألئة
     function initStars() {
       stars = [];
       const count = Math.min(55, Math.floor(W() / 12));
@@ -470,7 +472,6 @@
       }
     }
 
-    // بتلات ورد تتساقط
     function createPetal(x, y) {
       return {
         x: x !== undefined ? x : Math.random() * W(),
@@ -487,7 +488,7 @@
 
     function initPetals() {
       petals = [];
-      const count = Math.min(28, Math.floor(W() / 28));
+      const count = Math.min(26, Math.floor(W() / 30));
       for (let i = 0; i < count; i++) {
         const p = createPetal();
         p.y = Math.random() * H();
@@ -495,14 +496,12 @@
       }
     }
 
-    // شرارات وقلوب عند التفاعل
     function spawnBurst(x, y, count = 14) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 2.6 + 0.8;
+        const speed = Math.random() * 2.5 + 0.8;
         bursts.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 0.6,
           size: Math.random() * 6 + 3,
@@ -514,7 +513,6 @@
       }
     }
 
-    // رسم قلب صغير
     function drawHeart(x, y, size, color, alpha) {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -530,7 +528,6 @@
       ctx.restore();
     }
 
-    // رسم بتلة
     function drawPetal(p) {
       ctx.save();
       ctx.translate(p.x, p.y);
@@ -552,7 +549,6 @@
 
       ctx.clearRect(0, 0, W(), H());
 
-      // النجوم
       for (const s of stars) {
         s.phase += s.speed * (delta / 16);
         const twinkle = 0.5 + 0.5 * Math.sin(s.phase);
@@ -565,7 +561,6 @@
         ctx.restore();
       }
 
-      // البتلات المتساقطة
       if (!reduceMotion) {
         for (const p of petals) {
           p.y += p.speedY * (delta / 16);
@@ -578,7 +573,6 @@
         }
       }
 
-      // الانفجارات
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i];
         b.x += b.vx * (delta / 16);
@@ -609,11 +603,11 @@
     initPetals();
     requestAnimationFrame(animate);
 
-    // ================== 2. التفاعل باللمس / الماوس ==================
+    // اللمس / الماوس
     let lastTouch = 0;
     function handlePointer(x, y) {
       const now = Date.now();
-      if (now - lastTouch < 180) return;
+      if (now - lastTouch < 160) return;
       lastTouch = now;
       bursts.push({
         x, y,
@@ -626,7 +620,7 @@
         isHeart: true
       });
       petals.push(createPetal(x, y));
-      if (petals.length > 38) petals.shift();
+      if (petals.length > 36) petals.shift();
     }
 
     window.addEventListener('pointerdown', (e) => {
@@ -634,17 +628,14 @@
       handlePointer(e.clientX, e.clientY);
     });
 
-    // ================== 3. الانتقال من شاشة الاستقبال ==================
+    // ================== الانتقال لشاشة الهدية ==================
     const introScreen = document.getElementById('introScreen');
     const mainScene = document.getElementById('mainScene');
     const openGiftBtn = document.getElementById('openGiftBtn');
 
     openGiftBtn.addEventListener('click', () => {
-      // موجة شرارات من مكان الزر
       const rect = openGiftBtn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      spawnBurst(cx, cy, 28);
+      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28);
 
       introScreen.classList.add('fade-out');
       setTimeout(() => {
@@ -654,17 +645,13 @@
       }, 650);
     });
 
-    // ================== 4. تسلسل نمو الوردة ==================
+    // ================== نمو الوردة ==================
     const roseSvg = document.querySelector('.rose-svg');
     let roseTimers = [];
 
-    function clearRoseTimers() {
+    function resetRose() {
       roseTimers.forEach(t => clearTimeout(t));
       roseTimers = [];
-    }
-
-    function resetRose() {
-      clearRoseTimers();
       roseSvg.classList.remove(
         'show-stem', 'show-leaves', 'show-bud',
         'show-outer', 'show-mid', 'show-inner', 'show-core'
@@ -673,28 +660,26 @@
 
     function startRoseSequence() {
       resetRose();
-      // إعادة تدفق المتصفح لضمان إعادة الأنيميشن
       void roseSvg.offsetWidth;
 
       const steps = [
-        { time: 200, cls: 'show-stem' },
-        { time: 1200, cls: 'show-leaves' },
-        { time: 2200, cls: 'show-bud' },
-        { time: 3000, cls: 'show-outer' },
-        { time: 4000, cls: 'show-mid' },
-        { time: 5000, cls: 'show-inner' },
-        { time: 5900, cls: 'show-core' }
+        { time: 150, cls: 'show-stem' },
+        { time: 1050, cls: 'show-leaves' },
+        { time: 1950, cls: 'show-bud' },
+        { time: 2650, cls: 'show-outer' },
+        { time: 3550, cls: 'show-mid' },
+        { time: 4450, cls: 'show-inner' },
+        { time: 5250, cls: 'show-core' }
       ];
 
       steps.forEach(step => {
-        const t = setTimeout(() => {
+        roseTimers.push(setTimeout(() => {
           roseSvg.classList.add(step.cls);
-        }, step.time);
-        roseTimers.push(t);
+        }, step.time));
       });
     }
 
-    // ================== 5. الرسائل الرومانسية (Typewriter) ==================
+    // ================== العبارات ==================
     const messages = [
       "هجورتي، وجودك في حياتي أجمل صدفة وأحلى أقداري.",
       "لو كان للحب اسم آخر، لاخترت أن يكون اسمك.",
@@ -720,7 +705,8 @@
       function typeNext() {
         if (index < text.length) {
           typewriterText.textContent += text.charAt(index);
-          typingTimer = setTimeout(typeNext, 42);
+          index++;
+          typingTimer = setTimeout(typeNext, 38);
         }
       }
       typeNext();
