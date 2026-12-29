@@ -21,8 +21,8 @@
       --rose-soft: #E5A6B4;
       --ink: #352025;
       --ink-muted: #7C5D63;
-      --shadow-soft: 0 28px 70px rgba(59, 16, 27, 0.14);
-      --shadow-card: 0 18px 45px rgba(59, 16, 27, 0.09);
+      --shadow-soft: 0 24px 60px rgba(59, 16, 27, 0.14);
+      --shadow-card: 0 18px 45px rgba(59, 16, 27, 0.1);
     }
 
     * {
@@ -37,14 +37,13 @@
       min-height: 100%;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 15% 15%, rgba(216, 184, 136, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(201, 106, 126, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 15%, rgba(216, 184, 136, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(201, 106, 126, 0.18), transparent 45%),
         linear-gradient(145deg, var(--ivory) 0%, var(--cream) 55%, #EFE2D3 100%);
       color: var(--ink);
       font-family: 'Tajawal', sans-serif;
     }
 
-    /* خلفية الجسيمات الناعمة */
     #ambientCanvas {
       position: fixed;
       inset: 0;
@@ -54,7 +53,6 @@
       pointer-events: none;
     }
 
-    /* إطار الصفحة الذهبي المزدوج */
     .page-frame {
       position: fixed;
       inset: 12px;
@@ -65,22 +63,57 @@
     .page-frame::before {
       content: "";
       position: absolute;
-      inset: 5px;
+      inset: 6px;
       border: 1px solid rgba(181, 142, 82, 0.14);
     }
-    .page-frame .frame-corner {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-color: rgba(181, 142, 82, 0.45);
-      border-style: solid;
-    }
-    .frame-corner.tl { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
-    .frame-corner.tr { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-    .frame-corner.bl { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
-    .frame-corner.br { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
 
-    /* ================= شاشة الاستقبال السينمائية (الظرف الفاخر) ================= */
+    /* أزرار التحكم العائمة (موسيقى + همسة سرية) */
+    .floating-controls {
+      position: fixed;
+      top: 22px;
+      left: 22px;
+      z-index: 40;
+      display: flex;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    .floating-controls.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(181, 142, 82, 0.45);
+      background: rgba(255, 253, 249, 0.88);
+      color: var(--burgundy);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(59, 16, 27, 0.12);
+      transition: all 0.25s ease;
+      backdrop-filter: blur(6px);
+    }
+    .icon-pill:hover, .icon-pill:focus-visible {
+      background: var(--paper);
+      border-color: var(--burgundy);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .icon-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* ================= شاشة الاستقبال السينمائية (الظرف والختم) ================= */
     #introScreen {
       position: fixed;
       inset: 0;
@@ -88,286 +121,216 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 22px;
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 253, 249, 0.86), rgba(243, 233, 220, 0.95) 60%, rgba(232, 217, 200, 0.99));
-      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
+        radial-gradient(circle at 50% 42%, rgba(255, 253, 249, 0.86), rgba(243, 233, 220, 0.95) 60%, rgba(232, 217, 200, 0.99));
+      transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), transform 1.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     #introScreen.is-leaving {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.06);
       pointer-events: none;
     }
 
-    .envelope-scene {
+    .envelope-stage {
       position: relative;
-      width: min(92vw, 470px);
+      width: min(92vw, 500px);
+      perspective: 1300px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      perspective: 1500px;
     }
 
-    .envelope {
+    .envelope-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.42 / 1;
+      height: clamp(270px, 60vw, 340px);
+      background: linear-gradient(145deg, #FFFDF9 0%, #F4EADF 100%);
+      border: 1px solid rgba(181, 142, 82, 0.5);
+      border-radius: 8px;
+      box-shadow: var(--shadow-soft), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.22);
       transform-style: preserve-3d;
-      transform: rotateX(8deg);
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
     }
 
-    #introScreen.flap-open .envelope {
-      transform: rotateX(2deg) translateY(12px);
+    #introScreen.is-opening .envelope-box {
+      transform: translateY(12px) scale(0.97);
     }
 
-    /* الجزء الخلفي للظرف */
-    .env-back {
+    /* الرسالة الداخلية التي تخرج من الظرف */
+    .inner-letter {
       position: absolute;
-      inset: 0;
-      border-radius: 6px;
-      background: linear-gradient(160deg, #E9DAC5 0%, #D8B888 100%);
-      border: 1px solid rgba(181, 142, 82, 0.55);
-      box-shadow: var(--shadow-soft);
-      z-index: 1;
-    }
-    .env-back::after {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(255, 253, 249, 0.55);
-      border-radius: 3px;
-    }
-
-    /* بطاقة الدعوة داخل الظرف */
-    .env-letter {
-      position: absolute;
-      left: 7%;
-      right: 7%;
-      bottom: 6%;
+      left: 6%;
+      right: 6%;
+      top: 12%;
       background: var(--paper);
-      border: 1px solid rgba(181, 142, 82, 0.42);
+      border: 1px solid rgba(181, 142, 82, 0.35);
       border-radius: 4px;
-      padding: clamp(18px, 4.5vw, 28px) clamp(14px, 4vw, 24px);
+      padding: 20px 16px;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(59, 16, 27, 0.12);
-      z-index: 2;
-      transform: translateY(8%) scale(0.96);
-      opacity: 0.92;
-      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, box-shadow 0.8s ease;
-      pointer-events: none;
-    }
-
-    .env-letter::before {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(181, 142, 82, 0.22);
-      pointer-events: none;
-    }
-
-    #introScreen.letter-out .env-letter {
-      z-index: 5;
-      transform: translateY(-48%) scale(1.03);
-      opacity: 1;
-      box-shadow: 0 26px 60px rgba(59, 16, 27, 0.2);
-    }
-
-    #introScreen.is-leaving .env-letter {
-      transform: translateY(-52%) scale(1.16);
+      box-shadow: 0 10px 28px rgba(59, 16, 27, 0.12);
+      z-index: 4;
+      transform: translateY(26px) scale(0.96);
       opacity: 0;
-      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.65s ease;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.7s ease 0.3s;
+      pointer-events: none;
     }
 
-    .letter-eyebrow {
-      font-size: 0.76rem;
+    #introScreen.is-opening .inner-letter {
+      transform: translateY(-76px) scale(1);
+      opacity: 1;
+    }
+
+    .inner-letter .eyebrow {
+      font-size: 0.78rem;
       letter-spacing: 3px;
       color: var(--gold);
       margin-bottom: 6px;
-      font-weight: 500;
+      animation: none;
+      opacity: 1;
     }
 
-    .letter-name {
+    .inner-letter h1 {
       font-family: 'Amiri', serif;
-      font-size: clamp(2.3rem, 9vw, 3.6rem);
-      line-height: 1.15;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--burgundy-deep) 0%, var(--burgundy) 50%, var(--gold) 100%);
+      font-size: clamp(2.2rem, 8vw, 3.2rem);
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy) 50%, var(--gold));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       margin-bottom: 8px;
     }
 
-    .letter-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 66%;
-      margin: 0 auto 10px;
-    }
-    .letter-divider span {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
-    }
-    .letter-divider i {
-      width: 6px;
-      height: 6px;
-      border: 1px solid var(--gold);
-      transform: rotate(45deg);
-      display: inline-block;
-    }
-
-    .letter-text {
-      font-size: clamp(0.9rem, 3.4vw, 1.02rem);
-      line-height: 1.85;
+    .inner-letter p {
+      font-size: clamp(0.92rem, 3.4vw, 1.04rem);
+      line-height: 1.8;
       color: var(--ink-muted);
-      max-width: 320px;
-      margin: 0 auto;
     }
 
-    /* جيب الظرف الأمامي */
-    .env-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      border-radius: 6px;
-      background:
-        linear-gradient(135deg, rgba(255, 253, 249, 0.28), transparent 45%),
-        linear-gradient(170deg, #F7EFE4 0%, #EBDCC8 65%, #DFC8A9 100%);
-      clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
-      border: 1px solid rgba(181, 142, 82, 0.48);
-      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.6), 0 -6px 18px rgba(59, 16, 27, 0.06);
-      pointer-events: none;
-    }
-    .env-pocket::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-      border-top: 1px solid rgba(181, 142, 82, 0.35);
-      pointer-events: none;
-    }
-
-    /* غطاء الظرف العلوي */
-    .env-flap {
+    /* غطاء الظرف (الفلاب) */
+    .envelope-flap {
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
+      width: 100%;
       height: 56%;
-      z-index: 4;
       transform-origin: top center;
-      transform: rotateX(0deg);
-      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.45s;
-      backface-visibility: visible;
+      transform-style: preserve-3d;
+      z-index: 6;
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
       pointer-events: none;
     }
 
-    .env-flap-shape {
+    .envelope-flap svg {
       width: 100%;
       height: 100%;
-      background: linear-gradient(180deg, #FFFDF9 0%, #F4E9DA 70%, #E4D0B4 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(181, 142, 82, 0.4);
-      filter: drop-shadow(0 8px 14px rgba(59, 16, 27, 0.1));
+      display: block;
+      filter: drop-shadow(0 6px 10px rgba(59, 16, 27, 0.08));
     }
 
-    .env-flap-lining {
+    #introScreen.is-opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* جيب الظرف الأمامي */
+    .envelope-front {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, var(--burgundy-deep) 0%, var(--burgundy) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      opacity: 0;
-      transform: rotateY(180deg);
-      transition: opacity 0.4s ease 0.35s;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .envelope-front svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    #introScreen.flap-open .env-flap {
-      transform: rotateX(-168deg);
-      z-index: 1;
-    }
-    #introScreen.flap-open .env-flap-lining {
-      opacity: 1;
-    }
-
-    /* زر الختم الشمعي الفاخر */
-    .seal-btn {
+    /* الختم الشمعي على شكل قلب */
+    .wax-seal-btn {
       position: absolute;
       left: 50%;
       top: 52%;
       transform: translate(-50%, -50%);
-      z-index: 6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-family: 'Tajawal', sans-serif;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
-    }
-
-    .seal-btn:hover .wax-seal,
-    .seal-btn:focus-visible .wax-seal {
-      transform: scale(1.06);
-      box-shadow:
-        0 12px 28px rgba(59, 16, 27, 0.45),
-        inset 0 2px 4px rgba(255, 255, 255, 0.35),
-        0 0 0 6px rgba(216, 184, 136, 0.32);
-    }
-
-    .seal-btn:focus-visible {
-      outline: none;
-    }
-
-    .wax-seal {
-      width: 74px;
-      height: 74px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 32% 28%, #9E3650 0%, var(--burgundy) 48%, var(--burgundy-deep) 100%);
-      border: 2px solid rgba(234, 211, 174, 0.72);
+      border: none;
+      background: radial-gradient(circle at 35% 30%, #8A263D 0%, var(--burgundy) 55%, var(--burgundy-deep) 100%);
       box-shadow:
-        0 10px 24px rgba(59, 16, 27, 0.4),
-        inset 0 2px 4px rgba(255, 255, 255, 0.28),
-        0 0 0 4px rgba(216, 184, 136, 0.2);
+        0 10px 24px rgba(59, 16, 27, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.25),
+        0 0 0 4px rgba(216, 184, 136, 0.45);
+      cursor: pointer;
+      z-index: 8;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, box-shadow 0.3s ease;
     }
 
-    .wax-seal span {
-      font-family: 'Amiri', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-      line-height: 1;
+    .wax-seal-btn:hover, .wax-seal-btn:focus-visible {
+      transform: translate(-50%, -50%) scale(1.07);
+      box-shadow:
+        0 14px 28px rgba(59, 16, 27, 0.42),
+        inset 0 2px 4px rgba(255, 255, 255, 0.3),
+        0 0 0 5px rgba(216, 184, 136, 0.65);
+      outline: none;
     }
 
-    .seal-label {
-      background: rgba(255, 253, 249, 0.92);
-      border: 1px solid rgba(181, 142, 82, 0.45);
-      color: var(--burgundy);
-      font-size: clamp(0.86rem, 3.2vw, 0.98rem);
-      font-weight: 500;
-      padding: 8px 18px;
-      border-radius: 2px;
-      box-shadow: 0 6px 18px rgba(59, 16, 27, 0.14);
-      white-space: nowrap;
-    }
-
-    #introScreen.is-opening .seal-btn {
-      transform: translate(-50%, -75%) scale(1.15);
+    #introScreen.is-opening .wax-seal-btn {
+      transform: translate(-50%, -120%) scale(1.18) rotate(14deg);
       opacity: 0;
       pointer-events: none;
+    }
+
+    .wax-seal-btn svg {
+      width: 34px;
+      height: 34px;
+      fill: var(--gold-light);
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+    }
+
+    .intro-cta-wrap {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .open-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(234, 211, 174, 0.75);
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--ivory);
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.98rem, 3.6vw, 1.08rem);
+      font-weight: 500;
+      padding: 14px 32px;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(59, 16, 27, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+    }
+
+    .open-btn:hover, .open-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(59, 16, 27, 0.35), 0 0 0 3px rgba(216, 184, 136, 0.35);
+      outline: none;
+    }
+
+    #introScreen.is-opening .open-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .open-btn .seal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold));
     }
 
     /* ================= المشهد الرئيسي ================= */
@@ -378,25 +341,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(26px, 5vw, 54px) clamp(16px, 4vw, 44px);
+      padding: clamp(58px, 7vw, 68px) clamp(16px, 4vw, 44px) clamp(28px, 5vw, 48px);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(18px);
-      transition: opacity 1.1s ease, visibility 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 1.15s ease, visibility 1.15s ease;
     }
 
     #mainScene.is-visible {
       opacity: 1;
       visibility: visible;
-      transform: translateY(0);
     }
 
     .editorial-layout {
       width: min(1120px, 100%);
       display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.06fr);
+      grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.05fr);
       align-items: center;
-      gap: clamp(22px, 5vw, 64px);
+      gap: clamp(22px, 5vw, 60px);
     }
 
     /* عمود الوردة الفنية */
@@ -410,36 +371,59 @@
 
     .halo-disc {
       position: absolute;
-      top: 42%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(78vw, 395px);
+      width: min(76vw, 390px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(234, 211, 174, 0.45) 0%, rgba(229, 166, 180, 0.2) 45%, transparent 72%);
-      filter: blur(8px);
+      background: radial-gradient(circle, rgba(234, 211, 174, 0.45) 0%, rgba(229, 166, 180, 0.22) 45%, transparent 72%);
+      filter: blur(6px);
       pointer-events: none;
       animation: breatheHalo 6s ease-in-out infinite;
     }
 
+    #mainScene.finale-active .halo-disc {
+      background: radial-gradient(circle, rgba(234, 211, 174, 0.68) 0%, rgba(201, 106, 126, 0.36) 48%, transparent 74%);
+      animation: breatheHalo 3.2s ease-in-out infinite;
+    }
+
     @keyframes breatheHalo {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.82; }
-      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+      0%, 100% { transform: scale(0.96); opacity: 0.82; }
+      50% { transform: scale(1.06); opacity: 1; }
     }
 
     .rose-art {
       position: relative;
-      width: min(76vw, 350px);
+      width: min(76vw, 355px);
       height: auto;
       overflow: visible;
-      filter: drop-shadow(0 20px 28px rgba(90, 30, 46, 0.18));
+      filter: drop-shadow(0 18px 26px rgba(90, 30, 46, 0.18));
       animation: gentleFloat 6.5s ease-in-out infinite;
-      z-index: 2;
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(0.6deg); }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .bloom-whisper {
+      position: absolute;
+      bottom: 2px;
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      color: var(--burgundy);
+      background: rgba(255, 253, 249, 0.9);
+      border: 1px solid rgba(181, 142, 82, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .bloom-whisper.show {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* طبقات الوردة للأنيميشن */
@@ -447,82 +431,31 @@
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center bottom;
-      transition: opacity 0.95s ease, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--d, 0s);
+      transition: opacity 0.85s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .r-stem { transform-origin: bottom center; transform: scaleY(0); }
-    .r-leaf-l { transform-origin: right center; transform: scale(0) rotate(-20deg); }
-    .r-leaf-r { transform-origin: left center; transform: scale(0) rotate(20deg); }
-    .r-calyx { transform-origin: center top; transform: scale(0.3); }
-    .r-petal-outer { transform-origin: 50% 82%; transform: scale(0.18) rotate(var(--rot, 0deg)); }
-    .r-petal-mid { transform-origin: 50% 82%; transform: scale(0.12) rotate(var(--rot, 0deg)); }
-    .r-petal-inner { transform-origin: 50% 82%; transform: scale(0.06) rotate(var(--rot, 0deg)); }
+    .r-leaf-l { transform-origin: right center; transform: scale(0) rotate(-18deg); }
+    .r-leaf-r { transform-origin: left center; transform: scale(0) rotate(18deg); }
+    .r-calyx { transform-origin: center top; transform: scale(0.35); }
+    .r-bud { transform-origin: center bottom; transform: scale(0.25); }
+    .r-petal-outer { transform-origin: 50% 82%; transform: scale(0.18); }
+    .r-petal-mid { transform-origin: 50% 82%; transform: scale(0.1); }
+    .r-petal-inner { transform-origin: 50% 82%; transform: scale(0.05); }
     .r-core { transform-origin: center; transform: scale(0); }
 
     .stage-stem .r-stem { opacity: 1; transform: scaleY(1); }
     .stage-leaves .r-leaf-l,
     .stage-leaves .r-leaf-r { opacity: 1; transform: scale(1) rotate(0deg); }
     .stage-calyx .r-calyx { opacity: 1; transform: scale(1); }
-    .stage-outer .r-petal-outer { opacity: 1; transform: scale(1) rotate(0deg); }
-    .stage-mid .r-petal-mid { opacity: 1; transform: scale(1) rotate(0deg); }
-    .stage-inner .r-petal-inner { opacity: 1; transform: scale(1) rotate(0deg); }
+    .stage-bud .r-bud { opacity: 1; transform: scale(1); }
+    .stage-outer .r-petal-outer { opacity: 1; transform: scale(1); }
+    .stage-outer .r-bud { opacity: 0; transform: scale(0.4); }
+    .stage-mid .r-petal-mid { opacity: 1; transform: scale(1); }
+    .stage-inner .r-petal-inner { opacity: 1; transform: scale(1); }
     .stage-core .r-core { opacity: 1; transform: scale(1); }
 
-    /* تنفس خفيف للبتلات بعد الاكتمال */
-    .bloom-complete .r-petal-outer {
-      animation: swayOuter 5.5s ease-in-out infinite;
-    }
-    .bloom-complete .r-petal-mid {
-      animation: swayMid 5.5s ease-in-out 0.3s infinite;
-    }
-    .bloom-complete .r-petal-inner {
-      animation: swayInner 5.5s ease-in-out 0.6s infinite;
-    }
-
-    @keyframes swayOuter {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(0.8deg) scale(1.012); }
-    }
-    @keyframes swayMid {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(-0.9deg) scale(1.018); }
-    }
-    @keyframes swayInner {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(1deg) scale(1.025); }
-    }
-
-    /* عبارة الإهداء تحت الوردة عند اكتمال التفتح */
-    .rose-dedication {
-      position: relative;
-      z-index: 3;
-      margin-top: -10px;
-      padding: 6px 16px;
-      font-family: 'Amiri', serif;
-      font-size: clamp(0.98rem, 3.6vw, 1.15rem);
-      color: var(--burgundy);
-      text-align: center;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 1s ease, transform 1s ease;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .rose-dedication::before,
-    .rose-dedication::after {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--champagne), transparent);
-    }
-    .bloom-complete + .rose-dedication {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* عمود بطاقة الرسالة الفاخرة */
+    /* بطاقة الرسالة الفاخرة */
     .card-column {
       width: 100%;
     }
@@ -532,53 +465,16 @@
       background: var(--paper);
       border: 1px solid rgba(181, 142, 82, 0.42);
       border-radius: 4px;
-      padding: clamp(26px, 5vw, 44px) clamp(20px, 4.5vw, 42px);
+      padding: clamp(26px, 5vw, 44px) clamp(18px, 4.5vw, 40px);
       box-shadow: var(--shadow-card), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.2);
       text-align: center;
       overflow: hidden;
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
-    /* مونوغرام مائي خفيف في الخلفية */
-    .card-watermark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      font-family: 'Amiri', serif;
-      font-size: 13rem;
-      font-weight: 700;
-      color: rgba(181, 142, 82, 0.045);
-      pointer-events: none;
-      user-select: none;
-      line-height: 1;
-      z-index: 0;
-    }
-
-    /* وميض ذهبي يمر على البطاقة عند اكتمال الوردة */
-    .card-shimmer {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(234, 211, 174, 0.35) 50%, transparent 65%);
-      transform: translateX(-120%);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .luxury-card.shimmering .card-shimmer {
-      animation: shimmerSweep 1.4s ease-out forwards;
-    }
-    @keyframes shimmerSweep {
-      from { transform: translateX(-120%); }
-      to { transform: translateX(120%); }
-    }
-
-    .card-header,
-    .card-title,
-    .ornament-line,
-    .quote-box,
-    .progress-dots,
-    .card-actions {
-      position: relative;
-      z-index: 3;
+    #mainScene.finale-active .luxury-card {
+      border-color: rgba(90, 30, 46, 0.5);
+      box-shadow: 0 24px 60px rgba(90, 30, 46, 0.18), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.45);
     }
 
     .card-header {
@@ -586,7 +482,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 18px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--gold);
       letter-spacing: 1px;
     }
@@ -603,7 +499,7 @@
 
     .card-title {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.48rem, 5vw, 1.95rem);
+      font-size: clamp(1.45rem, 5vw, 1.95rem);
       color: var(--burgundy);
       margin-bottom: 14px;
     }
@@ -613,7 +509,7 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .ornament-line span {
       height: 1px;
@@ -641,11 +537,17 @@
 
     .message-text {
       font-family: 'Amiri', serif;
-      font-size: clamp(1.26rem, 4.8vw, 1.66rem);
+      font-size: clamp(1.26rem, 4.7vw, 1.66rem);
       line-height: 1.95;
       color: var(--ink);
       font-weight: 700;
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      user-select: text;
+    }
+
+    .message-text.final-quote {
+      font-size: clamp(1.2rem, 4.4vw, 1.52rem);
+      color: var(--burgundy-deep);
     }
 
     .message-text.switching {
@@ -672,13 +574,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 16px 0 24px;
+      gap: 9px;
+      margin: 16px 0 22px;
     }
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       border: 1px solid var(--champagne);
       background: transparent;
@@ -687,21 +589,10 @@
       padding: 0;
     }
 
-    .dot:hover {
-      border-color: var(--gold);
-      transform: scale(1.15);
-    }
-
     .dot.active {
       background: var(--burgundy);
       border-color: var(--burgundy);
       transform: scale(1.25);
-      box-shadow: 0 0 0 3px rgba(216, 184, 136, 0.35);
-    }
-
-    .dot:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
     }
 
     .card-actions {
@@ -714,9 +605,9 @@
     .btn-primary,
     .btn-secondary {
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.98rem;
+      font-size: 0.97rem;
       font-weight: 500;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 2px;
       cursor: pointer;
       transition: all 0.28s ease;
@@ -748,42 +639,87 @@
       outline: none;
     }
 
-    .btn-primary:active, .btn-secondary:active {
-      transform: translateY(0) scale(0.98);
+    /* نافذة الهمسة السرية */
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(59, 16, 27, 0.42);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
-    /* التجاوب مع الجوال والأجهزة اللوحية */
+    .secret-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .secret-card {
+      position: relative;
+      width: min(90vw, 440px);
+      background: var(--paper);
+      border: 1px solid rgba(181, 142, 82, 0.55);
+      border-radius: 4px;
+      padding: 32px 26px 26px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(59, 16, 27, 0.35), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.25);
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .secret-modal.is-open .secret-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .secret-card h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      color: var(--burgundy);
+      margin-bottom: 12px;
+    }
+
+    .secret-card p {
+      font-family: 'Amiri', serif;
+      font-size: 1.22rem;
+      line-height: 1.9;
+      color: var(--ink);
+      margin-bottom: 22px;
+      user-select: text;
+    }
+
     @media (max-width: 860px) {
       .editorial-layout {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
       .rose-art {
-        width: min(64vw, 260px);
+        width: min(64vw, 255px);
       }
       .halo-disc {
-        width: min(72vw, 305px);
+        width: min(70vw, 300px);
       }
       .luxury-card {
         padding: 24px 18px 22px;
       }
       .quote-box {
-        min-height: 104px;
+        min-height: 102px;
       }
-      .card-watermark {
-        font-size: 10rem;
+      .floating-controls {
+        top: 16px;
+        left: 16px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .rose-art, .halo-disc, .bloom-complete .r-petal-outer,
-      .bloom-complete .r-petal-mid, .bloom-complete .r-petal-inner {
+      .rose-art, .halo-disc {
         animation: none !important;
       }
-      .r-part {
-        transition-duration: 0.25s !important;
-      }
-      #introScreen, .env-flap, .env-letter {
+      .r-part, .envelope-flap, .inner-letter, .wax-seal-btn {
         transition-duration: 0.25s !important;
       }
     }
@@ -792,42 +728,68 @@
 <body>
 
   <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-  <div class="page-frame" aria-hidden="true">
-    <span class="frame-corner tl"></span>
-    <span class="frame-corner tr"></span>
-    <span class="frame-corner bl"></span>
-    <span class="frame-corner br"></span>
+  <div class="page-frame" aria-hidden="true"></div>
+
+  <!-- عناصر تحكم عائمة بعد فتح الهدية -->
+  <div class="floating-controls" id="floatingControls">
+    <button class="icon-pill" id="musicToggleBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+      <span id="musicBtnLabel">موسيقى هادئة</span>
+    </button>
+    <button class="icon-pill" id="secretBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>همسة سرية</span>
+    </button>
   </div>
 
-  <!-- شاشة الاستقبال: الظرف السينمائي -->
+  <!-- شاشة الاستقبال السينمائية -->
   <section id="introScreen" aria-label="افتتاحية الهدية">
-    <div class="envelope-scene">
-      <div class="envelope" id="envelope">
-        <div class="env-back"></div>
+    <div class="envelope-stage">
+      <div class="envelope-box" id="envelopeBox">
 
-        <div class="env-letter" id="envLetter">
-          <p class="letter-eyebrow">دعوة خاصة</p>
-          <h1 class="letter-name">هجورتي</h1>
-          <div class="letter-divider" aria-hidden="true">
-            <span></span><i></i><span></span>
-          </div>
-          <p class="letter-text">
-            هناك هدية صغيرة... لكنها تحمل بداخلي عالماً كاملاً من الحب لكِ.
-          </p>
+        <!-- الرسالة الداخلية -->
+        <div class="inner-letter">
+          <p class="eyebrow">دعوة خاصة</p>
+          <h1>هجورتي</h1>
+          <p>هناك هدية صغيرة... لكنها تحمل بداخلي عالماً كاملاً من الحب لكِ.</p>
         </div>
 
-        <div class="env-pocket"></div>
-
-        <div class="env-flap">
-          <div class="env-flap-shape"></div>
-          <div class="env-flap-lining"></div>
+        <!-- غطاء الظرف -->
+        <div class="envelope-flap" aria-hidden="true">
+          <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+            <path d="M0 0 L250 155 L500 0 Z" fill="#FFFDF9" stroke="#D8B888" stroke-width="2"/>
+            <path d="M16 10 L250 143 L484 10" fill="none" stroke="rgba(181,142,82,0.25)" stroke-width="1"/>
+          </svg>
         </div>
+
+        <!-- جيب الظرف الأمامي -->
+        <div class="envelope-front" aria-hidden="true">
+          <svg viewBox="0 0 500 340" preserveAspectRatio="none">
+            <path d="M0 0 L250 190 L500 0 L500 340 L0 340 Z" fill="url(#envGrad)" stroke="rgba(181,142,82,0.4)" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFDF9"/>
+                <stop offset="100%" stop-color="#EFE2D3"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 340 L190 180 M500 340 L310 180" stroke="rgba(181,142,82,0.22)" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+
+        <!-- الختم الشمعي على شكل قلب -->
+        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="فك الختم الشمعي وفتح الهدية">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
       </div>
 
-      <button id="openGiftBtn" class="seal-btn" type="button" aria-label="افتحي هديتك يا هجورتي">
-        <span class="wax-seal" aria-hidden="true"><span>هـ</span></span>
-        <span class="seal-label">افتحي هديتك يا هجورتي</span>
-      </button>
+      <div class="intro-cta-wrap">
+        <button id="openGiftBtn" class="open-btn" type="button">
+          <span class="seal-dot" aria-hidden="true"></span>
+          افتحي هديتك يا هجورتي
+        </button>
+      </div>
     </div>
   </section>
 
@@ -835,169 +797,146 @@
   <main id="mainScene">
     <div class="editorial-layout">
 
-      <!-- الوردة الفنية الواقعية -->
+      <!-- الوردة الفنية -->
       <div class="rose-column">
         <div class="halo-disc" aria-hidden="true"></div>
-        <svg class="rose-art" id="roseSvg" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="وردة متفتحة">
+        <svg class="rose-art" id="roseSvg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="وردة متفتحة">
           <defs>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3B101B" flood-opacity="0.16"/>
+            </filter>
             <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#2C4632"/>
-              <stop offset="50%" stop-color="#4A7452"/>
-              <stop offset="100%" stop-color="#709E79"/>
+              <stop offset="0%" stop-color="#2E4A34"/>
+              <stop offset="55%" stop-color="#4C7654"/>
+              <stop offset="100%" stop-color="#6C9A75"/>
             </linearGradient>
             <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#7DA886"/>
-              <stop offset="52%" stop-color="#4C7554"/>
-              <stop offset="100%" stop-color="#2B4531"/>
+              <stop offset="0%" stop-color="#6D9C76"/>
+              <stop offset="55%" stop-color="#476E4F"/>
+              <stop offset="100%" stop-color="#2E4A34"/>
             </linearGradient>
-            <radialGradient id="petalOuterDeep" cx="50%" cy="76%" r="74%">
-              <stop offset="0%" stop-color="#B53C58"/>
-              <stop offset="48%" stop-color="#821E38"/>
-              <stop offset="100%" stop-color="#4A0D1C"/>
+            <radialGradient id="petalOuter" cx="50%" cy="72%" r="72%">
+              <stop offset="0%" stop-color="#C9546D"/>
+              <stop offset="52%" stop-color="#982B46"/>
+              <stop offset="100%" stop-color="#5E1328"/>
             </radialGradient>
-            <radialGradient id="petalOuterRose" cx="50%" cy="76%" r="74%">
-              <stop offset="0%" stop-color="#D56880"/>
-              <stop offset="46%" stop-color="#A12E4B"/>
-              <stop offset="100%" stop-color="#5C1125"/>
+            <radialGradient id="petalOuterAlt" cx="50%" cy="72%" r="72%">
+              <stop offset="0%" stop-color="#D66A81"/>
+              <stop offset="50%" stop-color="#A6334F"/>
+              <stop offset="100%" stop-color="#68172D"/>
             </radialGradient>
-            <radialGradient id="petalMidGrad" cx="50%" cy="78%" r="74%">
-              <stop offset="0%" stop-color="#E792A6"/>
-              <stop offset="44%" stop-color="#C14864"/>
-              <stop offset="100%" stop-color="#781932"/>
+            <radialGradient id="petalMid" cx="50%" cy="74%" r="72%">
+              <stop offset="0%" stop-color="#E28CA0"/>
+              <stop offset="48%" stop-color="#BF4863"/>
+              <stop offset="100%" stop-color="#7C1D36"/>
             </radialGradient>
-            <radialGradient id="petalInnerGrad" cx="50%" cy="76%" r="72%">
-              <stop offset="0%" stop-color="#FCE1E8"/>
-              <stop offset="40%" stop-color="#DD738B"/>
-              <stop offset="100%" stop-color="#8B203B"/>
+            <radialGradient id="petalInner" cx="50%" cy="72%" r="72%">
+              <stop offset="0%" stop-color="#F6C7D2"/>
+              <stop offset="46%" stop-color="#D4667F"/>
+              <stop offset="100%" stop-color="#8D233E"/>
             </radialGradient>
             <radialGradient id="coreGold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF8E8"/>
-              <stop offset="42%" stop-color="#EAD3AE"/>
+              <stop offset="0%" stop-color="#FFF7E4"/>
+              <stop offset="45%" stop-color="#EAD3AE"/>
               <stop offset="100%" stop-color="#C99B56" stop-opacity="0"/>
             </radialGradient>
-            <linearGradient id="petalSheen" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
           </defs>
 
-          <!-- الساق مع أشواك ناعمة -->
-          <path class="r-part r-stem" d="M210 536 C204 465, 216 375, 210 286"
-                fill="none" stroke="url(#stemGrad)" stroke-width="8" stroke-linecap="round"/>
-          <path class="r-part r-stem" style="--d:0.15s;" d="M207 462 L194 452" stroke="#395A40" stroke-width="4" stroke-linecap="round"/>
-          <path class="r-part r-stem" style="--d:0.2s;" d="M213 396 L226 386" stroke="#395A40" stroke-width="4" stroke-linecap="round"/>
+          <!-- الساق -->
+          <path class="r-part r-stem" d="M200 495 C194 420, 206 340, 200 250"
+                fill="none" stroke="url(#stemGrad)" stroke-width="7.5" stroke-linecap="round"/>
 
-          <!-- الورقة اليسرى بتفاصيل العروق -->
-          <g class="r-part r-leaf-l">
-            <path d="M207 430 C165 400, 116 406, 80 452 C126 470, 174 460, 207 430 Z" fill="url(#leafGrad)"/>
-            <path d="M207 430 C168 432, 124 440, 80 452" fill="none" stroke="#B9D6BE" stroke-width="1.8" opacity="0.75"/>
-            <path d="M172 431 C156 420, 140 414, 124 416" fill="none" stroke="#B9D6BE" stroke-width="1.2" opacity="0.45"/>
-            <path d="M148 437 C134 446, 118 448, 104 447" fill="none" stroke="#B9D6BE" stroke-width="1.2" opacity="0.45"/>
+          <!-- الأوراق -->
+          <g class="r-part r-leaf-l" filter="url(#softShadow)">
+            <path d="M197 385 C154 356, 112 364, 92 394 C128 420, 168 414, 197 385 Z" fill="url(#leafGrad)"/>
+            <path d="M197 385 C164 382, 128 386, 92 394" fill="none" stroke="#A8C9AE" stroke-width="1.6" opacity="0.7"/>
+          </g>
+          <g class="r-part r-leaf-r" filter="url(#softShadow)">
+            <path d="M203 342 C246 313, 288 321, 308 351 C272 377, 232 371, 203 342 Z" fill="url(#leafGrad)"/>
+            <path d="M203 342 C236 339, 272 343, 308 351" fill="none" stroke="#A8C9AE" stroke-width="1.6" opacity="0.7"/>
           </g>
 
-          <!-- الورقة اليمنى -->
-          <g class="r-part r-leaf-r">
-            <path d="M213 372 C255 342, 304 348, 340 394 C294 412, 246 402, 213 372 Z" fill="url(#leafGrad)"/>
-            <path d="M213 372 C252 374, 296 382, 340 394" fill="none" stroke="#B9D6BE" stroke-width="1.8" opacity="0.75"/>
-            <path d="M248 375 C264 364, 280 358, 296 360" fill="none" stroke="#B9D6BE" stroke-width="1.2" opacity="0.45"/>
-            <path d="M272 381 C286 390, 302 392, 316 391" fill="none" stroke="#B9D6BE" stroke-width="1.2" opacity="0.45"/>
-          </g>
-
-          <!-- كأس الوردة (Sepals) -->
+          <!-- كأس الوردة -->
           <g class="r-part r-calyx">
-            <path d="M210 288 C184 290, 168 312, 164 338 C178 318, 192 304, 210 300 C228 304, 242 318, 256 338 C252 312, 236 290, 210 288 Z" fill="#3B6043"/>
-            <path d="M210 292 C198 306, 192 322, 192 340" fill="none" stroke="#7DA886" stroke-width="1.5" opacity="0.5"/>
-            <path d="M210 292 C222 306, 228 322, 228 340" fill="none" stroke="#7DA886" stroke-width="1.5" opacity="0.5"/>
+            <path d="M200 252 C174 256, 156 280, 156 306 C170 288, 184 274, 200 270 C216 274, 230 288, 244 306 C244 280, 226 256, 200 252 Z" fill="#3E6446"/>
           </g>
 
-          <!-- البتلات الخارجية (6 بتلات واسعة مخملية) -->
-          <g class="r-part r-petal-outer" style="--d:0.04s; --rot:-6deg;">
-            <path d="M210 292 C138 298, 90 236, 118 170 C154 186, 190 228, 210 268 Z" fill="url(#petalOuterDeep)"/>
-            <path d="M132 184 C156 214, 184 244, 206 274" fill="none" stroke="#F4B6C4" stroke-width="1.4" opacity="0.28"/>
-          </g>
-          <g class="r-part r-petal-outer" style="--d:0.12s; --rot:6deg;">
-            <path d="M210 292 C282 298, 330 236, 302 170 C266 186, 230 228, 210 268 Z" fill="url(#petalOuterDeep)"/>
-            <path d="M288 184 C264 214, 236 244, 214 274" fill="none" stroke="#F4B6C4" stroke-width="1.4" opacity="0.28"/>
-          </g>
-          <g class="r-part r-petal-outer" style="--d:0.20s; --rot:-8deg;">
-            <path d="M210 268 C140 212, 124 130, 172 100 C204 120, 216 170, 210 248 Z" fill="url(#petalOuterRose)"/>
-            <path d="M164 118 C176 158, 194 204, 208 246" fill="none" stroke="#FCE1E8" stroke-width="1.4" opacity="0.32"/>
-          </g>
-          <g class="r-part r-petal-outer" style="--d:0.28s; --rot:8deg;">
-            <path d="M210 268 C280 212, 296 130, 248 100 C216 120, 204 170, 210 248 Z" fill="url(#petalOuterRose)"/>
-            <path d="M256 118 C244 158, 226 204, 212 246" fill="none" stroke="#FCE1E8" stroke-width="1.4" opacity="0.32"/>
-          </g>
-          <g class="r-part r-petal-outer" style="--d:0.36s;">
-            <path d="M210 286 C162 282, 134 240, 154 200 C178 216, 198 244, 210 266 C222 244, 242 216, 266 200 C286 240, 258 282, 210 286 Z" fill="url(#petalOuterDeep)"/>
-          </g>
-          <g class="r-part r-petal-outer" style="--d:0.44s;">
-            <path d="M210 280 C170 264, 152 224, 170 188 C186 202, 200 226, 210 254 C220 226, 234 202, 250 188 C268 224, 250 264, 210 280 Z" fill="url(#petalSheen)" opacity="0.7"/>
+          <!-- البرعم المغلق في البداية -->
+          <g class="r-part r-bud" filter="url(#softShadow)">
+            <path d="M200 258 C174 250, 164 214, 186 180 C196 198, 204 198, 214 180 C236 214, 226 250, 200 258 Z" fill="url(#petalInner)"/>
+            <path d="M200 258 C184 244, 180 214, 192 190 C198 204, 202 204, 208 190 C220 214, 216 244, 200 258 Z" fill="url(#petalMid)" opacity="0.85"/>
           </g>
 
-          <!-- البتلات الوسطى (5 بتلات) -->
-          <g class="r-part r-petal-mid" style="--d:0.05s; --rot:-5deg;">
-            <path d="M210 278 C158 274, 128 224, 146 176 C172 190, 196 224, 210 258 Z" fill="url(#petalMidGrad)"/>
-            <path d="M152 190 C168 214, 190 240, 206 266" fill="none" stroke="#FFF0F4" stroke-width="1.3" opacity="0.35"/>
+          <!-- البتلات الخارجية -->
+          <g class="r-part r-petal-outer" style="transition-delay:0.04s;" filter="url(#softShadow)">
+            <path d="M200 258 C134 262, 96 204, 122 146 C154 160, 182 196, 200 230 Z" fill="url(#petalOuter)"/>
           </g>
-          <g class="r-part r-petal-mid" style="--d:0.15s; --rot:5deg;">
-            <path d="M210 278 C262 274, 292 224, 274 176 C248 190, 224 224, 210 258 Z" fill="url(#petalMidGrad)"/>
-            <path d="M268 190 C252 214, 230 240, 214 266" fill="none" stroke="#FFF0F4" stroke-width="1.3" opacity="0.35"/>
+          <g class="r-part r-petal-outer" style="transition-delay:0.12s;" filter="url(#softShadow)">
+            <path d="M200 258 C266 262, 304 204, 278 146 C246 160, 218 196, 200 230 Z" fill="url(#petalOuter)"/>
           </g>
-          <g class="r-part r-petal-mid" style="--d:0.25s; --rot:-6deg;">
-            <path d="M210 250 C176 180, 170 138, 198 128 C216 140, 220 178, 210 238 Z" fill="url(#petalMidGrad)"/>
+          <g class="r-part r-petal-outer" style="transition-delay:0.20s;" filter="url(#softShadow)">
+            <path d="M200 238 C142 182, 132 118, 172 98 C198 114, 208 154, 200 216 Z" fill="url(#petalOuterAlt)"/>
           </g>
-          <g class="r-part r-petal-mid" style="--d:0.35s; --rot:6deg;">
-            <path d="M210 250 C244 180, 250 138, 222 128 C204 140, 200 178, 210 238 Z" fill="url(#petalMidGrad)"/>
+          <g class="r-part r-petal-outer" style="transition-delay:0.28s;" filter="url(#softShadow)">
+            <path d="M200 238 C258 182, 268 118, 228 98 C202 114, 192 154, 200 216 Z" fill="url(#petalOuterAlt)"/>
           </g>
-          <g class="r-part r-petal-mid" style="--d:0.45s;">
-            <path d="M210 274 C174 264, 160 224, 178 192 C192 204, 204 226, 210 250 C216 226, 228 204, 242 192 C260 224, 246 264, 210 274 Z" fill="url(#petalMidGrad)"/>
-            <path d="M184 202 C194 220, 202 238, 208 256" fill="none" stroke="#FFF0F4" stroke-width="1.2" opacity="0.38"/>
+          <g class="r-part r-petal-outer" style="transition-delay:0.36s;" filter="url(#softShadow)">
+            <path d="M200 252 C152 250, 132 214, 150 182 C172 196, 186 218, 200 236 C214 218, 228 196, 250 182 C268 214, 248 250, 200 252 Z" fill="url(#petalOuter)"/>
           </g>
 
-          <!-- البتلات الداخلية المتداخلة (4 بتلات) -->
-          <g class="r-part r-petal-inner" style="--d:0.06s; --rot:-4deg;">
-            <path d="M210 266 C176 260, 156 220, 174 182 C190 194, 202 220, 210 246 Z" fill="url(#petalInnerGrad)"/>
+          <!-- البتلات الوسطى -->
+          <g class="r-part r-petal-mid" style="transition-delay:0.05s;" filter="url(#softShadow)">
+            <path d="M200 244 C156 242, 132 204, 148 166 C170 178, 188 204, 200 228 Z" fill="url(#petalMid)"/>
           </g>
-          <g class="r-part r-petal-inner" style="--d:0.18s; --rot:4deg;">
-            <path d="M210 266 C244 260, 264 220, 246 182 C230 194, 218 220, 210 246 Z" fill="url(#petalInnerGrad)"/>
+          <g class="r-part r-petal-mid" style="transition-delay:0.15s;" filter="url(#softShadow)">
+            <path d="M200 244 C244 242, 268 204, 252 166 C230 178, 212 204, 200 228 Z" fill="url(#petalMid)"/>
           </g>
-          <g class="r-part r-petal-inner" style="--d:0.30s;">
-            <path d="M210 258 C188 246, 176 208, 194 180 C202 188, 207 208, 210 232 C213 208, 218 188, 226 180 C244 208, 232 246, 210 258 Z" fill="url(#petalInnerGrad)"/>
+          <g class="r-part r-petal-mid" style="transition-delay:0.25s;" filter="url(#softShadow)">
+            <path d="M200 220 C172 158, 168 132, 190 124 C204 134, 208 164, 200 210 Z" fill="url(#petalMid)"/>
           </g>
-          <g class="r-part r-petal-inner" style="--d:0.40s;">
-            <path d="M210 248 C194 238, 188 210, 202 190 C207 196, 209 212, 210 226 C211 212, 213 196, 218 190 C232 210, 226 238, 210 248 Z" fill="url(#petalInnerGrad)"/>
-            <path d="M210 246 C204 226, 204 206, 210 192" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.45"/>
+          <g class="r-part r-petal-mid" style="transition-delay:0.35s;" filter="url(#softShadow)">
+            <path d="M200 220 C228 158, 232 132, 210 124 C196 134, 192 164, 200 210 Z" fill="url(#petalMid)"/>
+          </g>
+          <g class="r-part r-petal-mid" style="transition-delay:0.45s;" filter="url(#softShadow)">
+            <path d="M200 242 C170 234, 158 204, 172 178 C184 188, 194 204, 200 222 C206 204, 216 188, 228 178 C242 204, 230 234, 200 242 Z" fill="url(#petalMid)"/>
+          </g>
+
+          <!-- البتلات الداخلية -->
+          <g class="r-part r-petal-inner" style="transition-delay:0.06s;">
+            <path d="M200 236 C170 232, 154 200, 168 168 C182 178, 194 200, 200 220 Z" fill="url(#petalInner)"/>
+          </g>
+          <g class="r-part r-petal-inner" style="transition-delay:0.18s;">
+            <path d="M200 236 C230 232, 246 200, 232 168 C218 178, 206 200, 200 220 Z" fill="url(#petalInner)"/>
+          </g>
+          <g class="r-part r-petal-inner" style="transition-delay:0.30s;">
+            <path d="M200 228 C182 218, 174 186, 188 164 C196 170, 199 188, 200 208 C201 188, 204 170, 212 164 C226 186, 218 218, 200 228 Z" fill="url(#petalInner)"/>
+          </g>
+          <g class="r-part r-petal-inner" style="transition-delay:0.40s;">
+            <path d="M200 220 C186 212, 182 188, 192 172 C197 178, 199 190, 200 204 C201 190, 203 178, 208 172 C218 188, 214 212, 200 220 Z" fill="url(#petalInner)"/>
           </g>
 
           <!-- قلب الوردة الذهبي -->
-          <g class="r-part r-core" style="--d:0.08s;">
-            <circle cx="210" cy="218" r="44" fill="url(#coreGold)"/>
-            <circle cx="210" cy="218" r="13" fill="#FFF8E8" opacity="0.95"/>
-            <circle cx="205" cy="213" r="2.2" fill="#C99B56"/>
-            <circle cx="215" cy="216" r="2.4" fill="#C99B56"/>
-            <circle cx="210" cy="224" r="2.1" fill="#C99B56"/>
-            <circle cx="216" cy="209" r="1.5" fill="#D8B888"/>
-            <circle cx="203" cy="221" r="1.5" fill="#D8B888"/>
+          <g class="r-part r-core">
+            <circle cx="200" cy="196" r="42" fill="url(#coreGold)"/>
+            <circle cx="200" cy="196" r="11" fill="#FFF7E4" opacity="0.95"/>
+            <circle cx="196" cy="192" r="2" fill="#C99B56"/>
+            <circle cx="205" cy="195" r="2.2" fill="#C99B56"/>
+            <circle cx="200" cy="202" r="2" fill="#C99B56"/>
           </g>
         </svg>
 
-        <p class="rose-dedication" aria-live="polite">
-          تفتّحت الوردة... وكل بتلة فيها تشبهكِ
-        </p>
+        <div class="bloom-whisper" id="bloomWhisper">أجمل وردة تليق بكِ</div>
       </div>
 
-      <!-- بطاقة الرسائل الفاخرة -->
+      <!-- بطاقة الرسائل -->
       <div class="card-column">
-        <article class="luxury-card" id="luxuryCard">
-          <span class="card-watermark" aria-hidden="true">هـ</span>
-          <div class="card-shimmer" aria-hidden="true"></div>
-
+        <article class="luxury-card">
           <div class="card-header">
-            <span>صُنعت خصيصاً لهجورتي</span>
+            <span id="cardHeaderLabel">رسالة من القلب</span>
             <span class="counter-badge" id="msgCounter">1 / 6</span>
           </div>
 
-          <h2 class="card-title">رسالة من القلب</h2>
+          <h2 class="card-title" id="cardTitle">إلى هجورتي</h2>
 
           <div class="ornament-line" aria-hidden="true">
             <span></span><b></b><span></span>
@@ -1019,11 +958,27 @@
     </div>
   </main>
 
+  <!-- نافذة الهمسة السرية -->
+  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+    <div class="secret-card">
+      <h3 id="secretTitle">همسة سرية لهجورتي</h3>
+      <p>
+        حتى لو دارت الدنيا وابتعدت المسافات، يبقى قلبك هو البيت الوحيد الذي أعود إليه دائماً، وابتسامتك هي أجمل ما يضيء أيامي.
+      </p>
+      <button class="btn-primary" id="closeSecretBtn" type="button">إغلاق الهمسة</button>
+    </div>
+  </div>
+
+  <!-- عنصر صوتي اختياري إن أضفت music.mp3 لاحقاً -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
   <script>
     (function () {
       'use strict';
 
-      /* ================= 1. الرسائل الأصلية (كما هي دون تغيير) ================= */
+      /* ================= 1. النصوص الأصلية كما هي ================= */
       const MESSAGES = [
         "هجورتي، وجودك في حياتي أجمل صدفة وأحلى أقداري.",
         "لو كان للحب اسم آخر، لاخترت أن يكون اسمك.",
@@ -1033,20 +988,25 @@
         "مهما حاولت أن أصف مكانتك في قلبي، ستبقى الكلمات أقل من شعوري."
       ];
 
+      const FINALE_QUOTE = "هجورتي، مهما أهديتك من ورود، لن تكون أجمل منكِ، فأنتِ الهدية الأجمل في حياتي.";
+
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ================= 2. خلفية الجسيمات والبتلات الناعمة (محسّنة للأداء) ================= */
+      /* ================= 2. نظام الجسيمات والبتلات والقلوب على Canvas ================= */
       const canvas = document.getElementById('ambientCanvas');
       const ctx = canvas.getContext('2d');
       let W = 0, H = 0;
       const dust = [];
       const petals = [];
       const bursts = [];
-      let rafId = null;
-      let isPaused = false;
+      let isPageVisible = true;
+
+      document.addEventListener('visibilitychange', function () {
+        isPageVisible = !document.hidden;
+      });
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = W * dpr;
@@ -1055,31 +1015,28 @@
         canvas.style.height = H + 'px';
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      window.addEventListener('resize', function () {
-        resize();
-        initParticles();
-      });
+      window.addEventListener('resize', resize);
       resize();
 
       function initParticles() {
         dust.length = 0;
         petals.length = 0;
-        const area = W * H;
-        const dustCount = reduceMotion ? 14 : Math.min(36, Math.floor(area / 28000));
+        const isSmall = W < 640;
+        const dustCount = Math.min(isSmall ? 22 : 40, Math.floor(W / 28));
         for (let i = 0; i < dustCount; i++) {
           dust.push({
             x: Math.random() * W,
             y: Math.random() * H,
-            r: Math.random() * 2.0 + 0.6,
+            r: Math.random() * 2.1 + 0.6,
             vx: (Math.random() - 0.5) * 0.22,
-            vy: -Math.random() * 0.25 - 0.06,
-            alpha: Math.random() * 0.45 + 0.18,
+            vy: -Math.random() * 0.25 - 0.07,
+            alpha: Math.random() * 0.45 + 0.2,
             phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.018 + 0.007
+            speed: Math.random() * 0.02 + 0.008
           });
         }
 
-        const petalCount = reduceMotion ? 0 : Math.min(10, Math.floor(W / 130));
+        const petalCount = Math.min(isSmall ? 7 : 12, Math.floor(W / 100));
         for (let i = 0; i < petalCount; i++) {
           petals.push(createPetal());
         }
@@ -1089,44 +1046,78 @@
         return {
           x: x !== undefined ? x : Math.random() * W,
           y: y !== undefined ? y : -20,
-          size: Math.random() * 6.2 + 5,
-          vy: Math.random() * 0.52 + 0.28,
-          vx: (Math.random() - 0.5) * 0.42,
+          size: Math.random() * 6.5 + 5,
+          vy: Math.random() * 0.55 + 0.3,
+          vx: (Math.random() - 0.5) * 0.45,
           rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.016,
-          alpha: Math.random() * 0.34 + 0.28,
+          vr: (Math.random() - 0.5) * 0.018,
+          alpha: Math.random() * 0.35 + 0.3,
           color: Math.random() > 0.45 ? '#D98A9C' : '#E8C3A5'
         };
       }
 
-      function spawnBurst(x, y, count, roseTone) {
-        if (reduceMotion) return;
-        const n = Math.min(count || 12, 26);
-        const maxBursts = 70;
+      function spawnBurst(x, y, count, withHearts) {
+        const n = count || 12;
+        const hearts = withHearts !== false;
         for (let i = 0; i < n; i++) {
-          if (bursts.length >= maxBursts) break;
           const a = Math.random() * Math.PI * 2;
-          const s = Math.random() * 2.0 + 0.5;
+          const s = Math.random() * 2.1 + 0.5;
           bursts.push({
             x: x,
             y: y,
             vx: Math.cos(a) * s,
-            vy: Math.sin(a) * s - 0.55,
-            size: Math.random() * 4.2 + 1.8,
+            vy: Math.sin(a) * s - 0.5,
+            size: Math.random() * 4.8 + 2.2,
             life: 1,
             decay: Math.random() * 0.02 + 0.014,
-            color: roseTone
-              ? (Math.random() > 0.45 ? '#D8B888' : '#C96A7E')
-              : (Math.random() > 0.4 ? '#C99B56' : '#C96A7E')
+            color: Math.random() > 0.4 ? '#C99B56' : '#C96A7E',
+            isHeart: hearts && Math.random() > 0.55
           });
         }
       }
 
+      function spawnCelebrationShower() {
+        const count = W < 640 ? 34 : 60;
+        for (let i = 0; i < count; i++) {
+          const x = Math.random() * W;
+          const y = Math.random() * H * 0.65;
+          bursts.push({
+            x: x,
+            y: y,
+            vx: (Math.random() - 0.5) * 1.8,
+            vy: -Math.random() * 1.4 - 0.3,
+            size: Math.random() * 6 + 3.5,
+            life: 1,
+            decay: Math.random() * 0.011 + 0.007,
+            color: Math.random() > 0.5 ? '#C9546D' : '#D8B888',
+            isHeart: Math.random() > 0.45
+          });
+        }
+      }
+
+      function drawHeartShape(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const topCurve = size * 0.3;
+        ctx.moveTo(x, y + topCurve);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurve);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topCurve) / 2, x, y + (size + topCurve) / 1.4, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topCurve) / 1.4, x + size / 2, y + (size + topCurve) / 2, x + size / 2, y + topCurve);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurve);
+        ctx.fill();
+        ctx.restore();
+      }
+
       let lastTs = 0;
       function render(ts) {
-        if (isPaused) return;
+        requestAnimationFrame(render);
+        if (!isPageVisible) return;
+
         const delta = Math.min(32, ts - lastTs || 16);
         lastTs = ts;
+        const dt = delta / 16;
 
         ctx.clearRect(0, 0, W, H);
 
@@ -1134,9 +1125,9 @@
         for (let i = 0; i < dust.length; i++) {
           const d = dust[i];
           if (!reduceMotion) {
-            d.x += d.vx;
-            d.y += d.vy;
-            d.phase += d.speed;
+            d.x += d.vx * dt;
+            d.y += d.vy * dt;
+            d.phase += d.speed * dt;
             if (d.y < -10) d.y = H + 10;
             if (d.x < -10) d.x = W + 10;
             if (d.x > W + 10) d.x = -10;
@@ -1148,13 +1139,13 @@
           ctx.fill();
         }
 
-        // بتلات متناثرة بهدوء
+        // بتلات متناثرة
         if (!reduceMotion) {
           for (let i = 0; i < petals.length; i++) {
             const p = petals[i];
-            p.y += p.vy;
-            p.x += p.vx + Math.sin(p.y * 0.015) * 0.18;
-            p.rot += p.vr;
+            p.y += p.vy * dt;
+            p.x += (p.vx + Math.sin(p.y * 0.015) * 0.2) * dt;
+            p.rot += p.vr * dt;
             if (p.y > H + 20 || p.x < -30 || p.x > W + 30) {
               petals[i] = createPetal();
             }
@@ -1164,199 +1155,152 @@
             ctx.globalAlpha = p.alpha;
             ctx.fillStyle = p.color;
             ctx.beginPath();
-            ctx.ellipse(0, 0, p.size * 0.44, p.size, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, p.size * 0.45, p.size, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
           }
         }
 
-        // انفجارات اللمس والمفاجأة
+        // انفجارات التفاعل والقلوب
         for (let i = bursts.length - 1; i >= 0; i--) {
           const b = bursts[i];
-          b.x += b.vx * (delta / 16);
-          b.y += b.vy * (delta / 16);
-          b.vy += 0.024;
-          b.life -= b.decay * (delta / 16);
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.vy += 0.025 * dt;
+          b.life -= b.decay * dt;
           if (b.life <= 0) {
             bursts.splice(i, 1);
             continue;
           }
-          ctx.save();
-          ctx.globalAlpha = b.life;
-          ctx.fillStyle = b.color;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        rafId = requestAnimationFrame(render);
-      }
-
-      function startRender() {
-        if (!rafId) {
-          lastTs = 0;
-          rafId = requestAnimationFrame(render);
-        }
-      }
-
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          isPaused = true;
-          if (rafId) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
+          if (b.isHeart) {
+            drawHeartShape(b.x, b.y, b.size * 1.25, b.color, b.life);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = b.life;
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
           }
-        } else {
-          isPaused = false;
-          startRender();
+        }
+      }
+
+      initParticles();
+      requestAnimationFrame(render);
+
+      /* ================= 3. التفاعل مع اللمس (قلوب صغيرة تتطاير) ================= */
+      let lastTap = 0;
+      window.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button') || e.target.closest('.dot')) return;
+        const now = Date.now();
+        if (now - lastTap < 140) return;
+        lastTap = now;
+        spawnBurst(e.clientX, e.clientY, 9, true);
+        if (petals.length < 20) {
+          petals.push(createPetal(e.clientX, e.clientY));
         }
       });
 
-      initParticles();
-      startRender();
-
-      /* ================= 3. التفاعل مع اللمس (مع حماية من التكرار السريع) ================= */
-      let lastTap = 0;
-      window.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button, .dot, #openGiftBtn')) return;
-        const now = Date.now();
-        if (now - lastTap < 180) return;
-        lastTap = now;
-        spawnBurst(e.clientX, e.clientY, 8, false);
-        if (!reduceMotion && petals.length < 18) {
-          petals.push(createPetal(e.clientX, e.clientY));
-        }
-      }, { passive: true });
-
-      /* ================= 4. تسلسل فتح الظرف السينمائي ================= */
+      /* ================= 4. الافتتاحية السينمائية (الظرف والختم) ================= */
       const introScreen = document.getElementById('introScreen');
       const mainScene = document.getElementById('mainScene');
+      const floatingControls = document.getElementById('floatingControls');
       const openGiftBtn = document.getElementById('openGiftBtn');
-      const roseSvg = document.getElementById('roseSvg');
-      const luxuryCard = document.getElementById('luxuryCard');
+      const waxSealBtn = document.getElementById('waxSealBtn');
 
-      let introState = 'closed'; // closed | opening | done
-      let introTimers = [];
+      let isOpening = false;
+      let hasEnteredMain = false;
 
-      function clearIntroTimers() {
-        introTimers.forEach(function (t) { clearTimeout(t); });
-        introTimers = [];
-      }
+      function triggerEnvelopeOpening(clientX, clientY) {
+        if (isOpening) return;
+        isOpening = true;
 
-      openGiftBtn.addEventListener('click', function () {
-        if (introState !== 'closed') return;
-        introState = 'opening';
-        clearIntroTimers();
-
-        const rect = openGiftBtn.getBoundingClientRect();
-        const sealX = rect.left + rect.width / 2;
-        const sealY = rect.top + rect.height / 2;
-        spawnBurst(sealX, sealY, 18, true);
+        const bx = clientX || window.innerWidth / 2;
+        const by = clientY || window.innerHeight / 2;
+        spawnBurst(bx, by, 22, true);
 
         introScreen.classList.add('is-opening');
 
-        const tFlap = reduceMotion ? 60 : 240;
-        const tLetter = reduceMotion ? 180 : 620;
-        const tLeave = reduceMotion ? 320 : 1850;
-        const tMain = reduceMotion ? 480 : 2350;
-
-        introTimers.push(setTimeout(function () {
-          introScreen.classList.add('flap-open');
-        }, tFlap));
-
-        introTimers.push(setTimeout(function () {
-          introScreen.classList.add('letter-out');
-          spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 12, true);
-        }, tLetter));
-
-        introTimers.push(setTimeout(function () {
+        setTimeout(function () {
           introScreen.classList.add('is-leaving');
-        }, tLeave));
+        }, 1250);
 
-        introTimers.push(setTimeout(function () {
-          introState = 'done';
-          introScreen.style.display = 'none';
+        setTimeout(function () {
+          if (hasEnteredMain) return;
+          hasEnteredMain = true;
           mainScene.classList.add('is-visible');
-          startRoseBloom(true);
-          setTimeout(function () {
-            showMessage(0, false);
-          }, reduceMotion ? 150 : 900);
-        }, tMain));
+          floatingControls.classList.add('is-visible');
+          startRoseBloom();
+          showMessage(0, false);
+        }, 1850);
+      }
+
+      openGiftBtn.addEventListener('click', function (e) {
+        const r = openGiftBtn.getBoundingClientRect();
+        triggerEnvelopeOpening(r.left + r.width / 2, r.top + r.height / 2);
       });
 
-      /* ================= 5. تفتّح الوردة بالتدريج والمفاجأة ================= */
+      waxSealBtn.addEventListener('click', function (e) {
+        const r = waxSealBtn.getBoundingClientRect();
+        triggerEnvelopeOpening(r.left + r.width / 2, r.top + r.height / 2);
+      });
+
+      /* ================= 5. تفتّح الوردة واللمسة العاطفية عند الاكتمال ================= */
+      const roseSvg = document.getElementById('roseSvg');
+      const bloomWhisper = document.getElementById('bloomWhisper');
       const roseStages = [
         'stage-stem',
         'stage-leaves',
         'stage-calyx',
+        'stage-bud',
         'stage-outer',
         'stage-mid',
         'stage-inner',
         'stage-core'
       ];
       let roseTimers = [];
-      let bloomToken = 0;
 
       function resetRose() {
         roseTimers.forEach(function (t) { clearTimeout(t); });
         roseTimers = [];
-        roseSvg.classList.remove('bloom-complete');
-        luxuryCard.classList.remove('shimmering');
         roseStages.forEach(function (cls) { roseSvg.classList.remove(cls); });
+        bloomWhisper.classList.remove('show');
       }
 
-      function triggerBloomSurprise() {
-        roseSvg.classList.add('bloom-complete');
-
-        luxuryCard.classList.remove('shimmering');
-        void luxuryCard.offsetWidth;
-        luxuryCard.classList.add('shimmering');
-
-        // انفجار ذهبي ووردي من مركز الوردة على الشاشة
-        if (!reduceMotion) {
-          const rect = roseSvg.getBoundingClientRect();
-          const cx = rect.left + rect.width / 2;
-          const cy = rect.top + rect.height * 0.42;
-          spawnBurst(cx, cy, 22, true);
-          setTimeout(function () { spawnBurst(cx, cy - 10, 14, true); }, 240);
-        }
-      }
-
-      function startRoseBloom(withSurprise) {
-        const myToken = ++bloomToken;
+      function startRoseBloom() {
         resetRose();
         void roseSvg.offsetWidth;
 
-        if (reduceMotion) {
-          roseStages.forEach(function (cls) { roseSvg.classList.add(cls); });
-          roseSvg.classList.add('bloom-complete');
-          return;
-        }
-
-        const delays = [120, 720, 1280, 1760, 2360, 2960, 3540];
+        const delays = [100, 600, 1050, 1300, 1750, 2450, 3150, 3750];
         roseStages.forEach(function (cls, idx) {
           const timer = setTimeout(function () {
-            if (myToken !== bloomToken) return;
             roseSvg.classList.add(cls);
-            if (cls === 'stage-core' && withSurprise) {
-              setTimeout(function () {
-                if (myToken === bloomToken) triggerBloomSurprise();
-              }, 850);
-            }
           }, delays[idx]);
           roseTimers.push(timer);
         });
+
+        // اللمسة العاطفية عند اكتمال تفتّح الوردة
+        const finishTimer = setTimeout(function () {
+          bloomWhisper.classList.add('show');
+          const rect = roseSvg.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.4, 18, true);
+        }, 4550);
+        roseTimers.push(finishTimer);
       }
 
-      /* ================= 6. نظام الرسائل والكتابة التدريجية ================= */
+      /* ================= 6. نظام الرسائل والمفاجأة الختامية ================= */
       const messageText = document.getElementById('messageText');
       const msgCounter = document.getElementById('msgCounter');
+      const cardHeaderLabel = document.getElementById('cardHeaderLabel');
+      const cardTitle = document.getElementById('cardTitle');
       const progressDots = document.getElementById('progressDots');
+      const nextMsgBtn = document.getElementById('nextMsgBtn');
+
       let currentIndex = 0;
+      let isFinale = false;
       let typeTimer = null;
-      let switchTimer = null;
-      let isTyping = false;
+      let isSwitching = false;
 
       function buildDots() {
         progressDots.innerHTML = '';
@@ -1364,11 +1308,10 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'dot' + (idx === 0 ? ' active' : '');
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
           btn.setAttribute('aria-label', 'الرسالة رقم ' + (idx + 1));
           btn.addEventListener('click', function () {
-            if (idx === currentIndex && !isTyping) return;
+            if (isSwitching) return;
+            if (isFinale) exitFinale();
             showMessage(idx, true);
           });
           progressDots.appendChild(btn);
@@ -1376,30 +1319,35 @@
       }
 
       function updateIndicators() {
-        msgCounter.textContent = (currentIndex + 1) + ' / ' + MESSAGES.length;
-        const dots = progressDots.querySelectorAll('.dot');
-        dots.forEach(function (d, i) {
-          const active = i === currentIndex;
-          d.classList.toggle('active', active);
-          d.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
+        if (isFinale) {
+          msgCounter.textContent = 'الختام';
+          cardHeaderLabel.textContent = 'المفاجأة الختامية';
+          cardTitle.textContent = 'إلى أغلى هدية';
+          messageText.classList.add('final-quote');
+          nextMsgBtn.textContent = 'العودة للرسائل';
+          const dots = progressDots.querySelectorAll('.dot');
+          dots.forEach(function (d) { d.classList.remove('active'); });
+        } else {
+          msgCounter.textContent = (currentIndex + 1) + ' / ' + MESSAGES.length;
+          cardHeaderLabel.textContent = 'رسالة من القلب';
+          cardTitle.textContent = 'إلى هجورتي';
+          messageText.classList.remove('final-quote');
+          nextMsgBtn.textContent = (currentIndex === MESSAGES.length - 1) ? 'المفاجأة الختامية' : 'رسالة أخرى';
+          const dots = progressDots.querySelectorAll('.dot');
+          dots.forEach(function (d, i) {
+            d.classList.toggle('active', i === currentIndex);
+          });
+        }
       }
 
-      function clearMessageTimers() {
-        clearTimeout(typeTimer);
-        clearTimeout(switchTimer);
-        typeTimer = null;
-        switchTimer = null;
-        isTyping = false;
-      }
-
-      function typeOut(text) {
+      function typeOut(text, isFinal) {
         clearTimeout(typeTimer);
         messageText.classList.remove('switching');
+        messageText.classList.toggle('final-quote', !!isFinal);
 
         if (reduceMotion) {
           messageText.textContent = text;
-          isTyping = false;
+          isSwitching = false;
           return;
         }
 
@@ -1411,7 +1359,6 @@
         messageText.appendChild(span);
         messageText.appendChild(caret);
 
-        isTyping = true;
         let i = 0;
         function step() {
           if (i < text.length) {
@@ -1419,43 +1366,190 @@
             i++;
             typeTimer = setTimeout(step, 36);
           } else {
-            isTyping = false;
+            isSwitching = false;
           }
         }
         step();
       }
 
       function showMessage(index, withBurst) {
-        clearMessageTimers();
+        if (isSwitching) return;
+        isFinale = false;
+        mainScene.classList.remove('finale-active');
         currentIndex = (index + MESSAGES.length) % MESSAGES.length;
         updateIndicators();
 
         if (withBurst) {
           const rect = messageText.getBoundingClientRect();
-          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, false);
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
         }
 
         if (reduceMotion) {
-          typeOut(MESSAGES[currentIndex]);
+          typeOut(MESSAGES[currentIndex], false);
           return;
         }
 
+        isSwitching = true;
+        clearTimeout(typeTimer);
         messageText.classList.add('switching');
-        switchTimer = setTimeout(function () {
-          typeOut(MESSAGES[currentIndex]);
+        setTimeout(function () {
+          typeOut(MESSAGES[currentIndex], false);
         }, 200);
       }
 
-      document.getElementById('nextMsgBtn').addEventListener('click', function (e) {
-        showMessage(currentIndex + 1, false);
+      function showFinale() {
+        if (isSwitching) return;
+        isSwitching = true;
+        isFinale = true;
+
+        mainScene.classList.add('finale-active');
+        updateIndicators();
+        startRoseBloom();
+        spawnCelebrationShower();
+
+        // رشة احتفالية ثانية
+        setTimeout(function () {
+          spawnCelebrationShower();
+        }, 700);
+
+        clearTimeout(typeTimer);
+        messageText.classList.add('switching');
+        setTimeout(function () {
+          typeOut(FINALE_QUOTE, true);
+        }, 240);
+      }
+
+      function exitFinale() {
+        isFinale = false;
+        mainScene.classList.remove('finale-active');
+        showMessage(0, true);
+      }
+
+      nextMsgBtn.addEventListener('click', function (e) {
         const rect = e.currentTarget.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, false);
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
+
+        if (isFinale) {
+          exitFinale();
+          return;
+        }
+
+        if (currentIndex >= MESSAGES.length - 1) {
+          showFinale();
+        } else {
+          showMessage(currentIndex + 1, false);
+        }
       });
 
       document.getElementById('replayRoseBtn').addEventListener('click', function (e) {
-        startRoseBloom(true);
+        startRoseBloom();
         const rect = e.currentTarget.getBoundingClientRect();
         spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
+      });
+
+      /* ================= 7. الهمسة السرية ================= */
+      const secretModal = document.getElementById('secretModal');
+      const secretBtn = document.getElementById('secretBtn');
+      const closeSecretBtn = document.getElementById('closeSecretBtn');
+
+      function openSecret() {
+        secretModal.classList.add('is-open');
+        closeSecretBtn.focus();
+      }
+
+      function closeSecret() {
+        secretModal.classList.remove('is-open');
+        secretBtn.focus();
+      }
+
+      secretBtn.addEventListener('click', openSecret);
+      closeSecretBtn.addEventListener('click', closeSecret);
+      secretModal.addEventListener('click', function (e) {
+        if (e.target === secretModal) closeSecret();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && secretModal.classList.contains('is-open')) {
+          closeSecret();
+        }
+      });
+
+      /* ================= 8. الموسيقى الاختيارية (ملف أو نغمة مولدة) ================= */
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicBtnLabel = document.getElementById('musicBtnLabel');
+      const bgAudio = document.getElementById('bgAudio');
+      let isMusicOn = false;
+      let audioCtx = null;
+      let musicInterval = null;
+
+      function playSynthRomanticNote() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // نغمة هادئة رومانسية (أربيجيو حالم)
+        const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        let step = 0;
+
+        function playNote(freq) {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 1.5);
+        }
+
+        playNote(notes[step % notes.length]);
+        step++;
+        musicInterval = setInterval(function () {
+          playNote(notes[step % notes.length]);
+          step++;
+        }, 620);
+      }
+
+      function stopSynthMusic() {
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', function () {
+        if (!isMusicOn) {
+          isMusicOn = true;
+          musicToggleBtn.setAttribute('aria-pressed', 'true');
+          musicBtnLabel.textContent = 'إيقاف الموسيقى';
+
+          // نحاول تشغيل music.mp3 إن وجد، وإلا نستخدم النغمة الهادئة
+          const playPromise = bgAudio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.catch(function () {
+              playSynthRomanticNote();
+            });
+          } else {
+            playSynthRomanticNote();
+          }
+        } else {
+          isMusicOn = false;
+          musicToggleBtn.setAttribute('aria-pressed', 'false');
+          musicBtnLabel.textContent = 'موسيقى هادئة';
+          bgAudio.pause();
+          stopSynthMusic();
+        }
       });
 
       buildDots();
