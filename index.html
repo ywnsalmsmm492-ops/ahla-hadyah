@@ -3,26 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هدية خاصة لهجورتي</title>
+  <title>عالم هجورتي ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ivory: #FBF7F2;
-      --cream: #F3E9DC;
-      --paper: #FFFDF9;
-      --champagne: #D8B888;
-      --gold: #B58E52;
-      --gold-light: #EAD3AE;
-      --burgundy: #5A1E2E;
-      --burgundy-deep: #3B101B;
-      --rose: #C96A7E;
-      --rose-soft: #E5A6B4;
-      --ink: #352025;
-      --ink-muted: #7C5D63;
-      --shadow-soft: 0 24px 60px rgba(59, 16, 27, 0.14);
-      --shadow-card: 0 18px 45px rgba(59, 16, 27, 0.1);
+      --c-dark: #160610;
+      --c-burgundy: #37091F;
+      --c-ruby: #D90F4F;
+      --c-bright: #FF245F;
+      --c-pink: #FF6FA5;
+      --c-lightpink: #FFC2D8;
+      --c-white: #FFF3F7;
+      --glass-bg: rgba(55, 9, 31, 0.72);
+      --glass-border: rgba(255, 111, 165, 0.42);
+      --glow-pink: 0 0 28px rgba(255, 36, 95, 0.55), 0 0 65px rgba(255, 111, 165, 0.3);
     }
 
     * {
@@ -36,533 +32,612 @@
       width: 100%;
       min-height: 100%;
       overflow-x: hidden;
+      scroll-behavior: smooth;
       background:
-        radial-gradient(circle at 15% 15%, rgba(216, 184, 136, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(201, 106, 126, 0.18), transparent 45%),
-        linear-gradient(145deg, var(--ivory) 0%, var(--cream) 55%, #EFE2D3 100%);
-      color: var(--ink);
+        radial-gradient(circle at 50% 10%, #5A0F32 0%, var(--c-burgundy) 35%, var(--c-dark) 75%);
+      color: var(--c-white);
       font-family: 'Tajawal', sans-serif;
     }
 
-    #ambientCanvas {
+    /* خلفية المؤثرات */
+    #fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .bg-aura {
+      position: fixed;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(217, 15, 79, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(255, 36, 95, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 111, 165, 0.1), transparent 60%);
     }
 
-    .page-frame {
+    /* شريط التحكم العائم */
+    .top-bar {
       position: fixed;
-      inset: 12px;
-      border: 1px solid rgba(181, 142, 82, 0.28);
-      pointer-events: none;
-      z-index: 2;
-    }
-    .page-frame::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(181, 142, 82, 0.14);
-    }
-
-    /* أزرار التحكم العائمة (موسيقى + همسة سرية) */
-    .floating-controls {
-      position: fixed;
-      top: 22px;
-      left: 22px;
-      z-index: 40;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 50;
       display: flex;
-      gap: 10px;
-      opacity: 0;
+      justify-content: space-between;
+      align-items: center;
       pointer-events: none;
+      opacity: 0;
       transition: opacity 0.8s ease;
     }
-    .floating-controls.is-visible {
+    .top-bar.is-visible {
       opacity: 1;
       pointer-events: auto;
     }
 
-    .icon-pill {
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 8px 14px;
+      padding: 9px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(181, 142, 82, 0.45);
-      background: rgba(255, 253, 249, 0.88);
-      color: var(--burgundy);
+      border: 1px solid var(--glass-border);
+      background: rgba(22, 6, 16, 0.78);
+      color: var(--c-white);
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(59, 16, 27, 0.12);
-      transition: all 0.25s ease;
-      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 36, 95, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .icon-pill:hover, .icon-pill:focus-visible {
-      background: var(--paper);
-      border-color: var(--burgundy);
-      transform: translateY(-1px);
+    .pill-btn:hover, .pill-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--c-bright);
+      box-shadow: 0 8px 24px rgba(255, 36, 95, 0.38);
       outline: none;
     }
-    .icon-pill svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
+    .pill-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--c-lightpink);
     }
 
-    /* ================= شاشة الاستقبال السينمائية (الظرف والختم) ================= */
-    #introScreen {
+    /* ================= 1. شاشة فتح الهدية (صندوق الهدية الفاخر) ================= */
+    #introScene {
       position: fixed;
       inset: 0;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 253, 249, 0.86), rgba(243, 233, 220, 0.95) 60%, rgba(232, 217, 200, 0.99));
-      transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), transform 1.15s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    #introScreen.is-leaving {
-      opacity: 0;
-      transform: scale(1.06);
-      pointer-events: none;
-    }
-
-    .envelope-stage {
-      position: relative;
-      width: min(92vw, 500px);
-      perspective: 1300px;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(217, 15, 79, 0.34) 0%, rgba(55, 9, 31, 0.92) 48%, var(--c-dark) 100%);
+      transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .envelope-box {
-      position: relative;
-      width: 100%;
-      height: clamp(270px, 60vw, 340px);
-      background: linear-gradient(145deg, #FFFDF9 0%, #F4EADF 100%);
-      border: 1px solid rgba(181, 142, 82, 0.5);
-      border-radius: 8px;
-      box-shadow: var(--shadow-soft), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.22);
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
-    }
-
-    #introScreen.is-opening .envelope-box {
-      transform: translateY(12px) scale(0.97);
-    }
-
-    /* الرسالة الداخلية التي تخرج من الظرف */
-    .inner-letter {
-      position: absolute;
-      left: 6%;
-      right: 6%;
-      top: 12%;
-      background: var(--paper);
-      border: 1px solid rgba(181, 142, 82, 0.35);
-      border-radius: 4px;
-      padding: 20px 16px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(59, 16, 27, 0.12);
-      z-index: 4;
-      transform: translateY(26px) scale(0.96);
+    #introScene.is-leaving {
       opacity: 0;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.7s ease 0.3s;
+      transform: scale(1.12);
       pointer-events: none;
     }
 
-    #introScreen.is-opening .inner-letter {
-      transform: translateY(-76px) scale(1);
-      opacity: 1;
+    .intro-heading {
+      text-align: center;
+      margin-bottom: 26px;
     }
 
-    .inner-letter .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 3px;
-      color: var(--gold);
-      margin-bottom: 6px;
-      animation: none;
-      opacity: 1;
-    }
-
-    .inner-letter h1 {
-      font-family: 'Amiri', serif;
-      font-size: clamp(2.2rem, 8vw, 3.2rem);
-      line-height: 1.2;
-      background: linear-gradient(135deg, var(--burgundy-deep), var(--burgundy) 50%, var(--gold));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .intro-heading .tiny-label {
+      font-size: 0.82rem;
+      letter-spacing: 4px;
+      color: var(--c-lightpink);
       margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(255, 111, 165, 0.6);
     }
 
-    .inner-letter p {
-      font-size: clamp(0.92rem, 3.4vw, 1.04rem);
-      line-height: 1.8;
-      color: var(--ink-muted);
+    .intro-heading h1 {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.5rem, 9vw, 4.4rem);
+      line-height: 1.2;
+      color: var(--c-white);
+      text-shadow:
+        0 0 18px rgba(255, 36, 95, 0.85),
+        0 0 42px rgba(217, 15, 79, 0.65);
     }
 
-    /* غطاء الظرف (الفلاب) */
-    .envelope-flap {
+    .gift-stage {
+      position: relative;
+      width: min(86vw, 320px);
+      height: 300px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      perspective: 900px;
+    }
+
+    /* توهج خلف الصندوق */
+    .box-halo {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 56%;
-      transform-origin: top center;
-      transform-style: preserve-3d;
+      bottom: 40px;
+      width: 280px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 111, 165, 0.55) 0%, rgba(255, 36, 95, 0.25) 45%, transparent 72%);
+      filter: blur(14px);
+      pointer-events: none;
+      animation: pulseHalo 3.2s ease-in-out infinite;
+      transition: transform 0.8s ease, opacity 0.8s ease;
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* أشعة النور الوردي عند الفتح */
+    .light-burst {
+      position: absolute;
+      bottom: 115px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF3F7 0%, #FFC2D8 30%, #FF245F 65%, transparent 100%);
+      opacity: 0;
+      transform: scale(0.2);
+      pointer-events: none;
       z-index: 6;
-      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
-      pointer-events: none;
     }
 
-    .envelope-flap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: drop-shadow(0 6px 10px rgba(59, 16, 27, 0.08));
+    #introScene.is-opening .light-burst {
+      animation: burstBeam 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    #introScreen.is-opening .envelope-flap {
-      transform: rotateX(180deg);
+    @keyframes burstBeam {
+      0% { opacity: 0; transform: scale(0.2); }
+      35% { opacity: 1; transform: scale(8); }
+      100% { opacity: 0; transform: scale(14); }
     }
 
-    /* جيب الظرف الأمامي */
-    .envelope-front {
+    /* الرسالة الصغيرة التي تخرج من الصندوق */
+    .emerging-note {
       position: absolute;
-      inset: 0;
+      bottom: 110px;
+      width: 82%;
+      background: linear-gradient(145deg, #5A1032 0%, #37091F 100%);
+      border: 1px solid var(--c-pink);
+      border-radius: 12px;
+      padding: 14px 14px;
+      text-align: center;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.1rem;
+      color: var(--c-white);
+      box-shadow: 0 0 28px rgba(255, 36, 95, 0.65), inset 0 0 16px rgba(255, 111, 165, 0.25);
       z-index: 5;
+      opacity: 0;
+      transform: translateY(40px) scale(0.7);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.75s ease 0.4s;
       pointer-events: none;
     }
-    .envelope-front svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+
+    #introScene.is-opening .emerging-note {
+      opacity: 1;
+      transform: translateY(-135px) scale(1);
     }
 
-    /* الختم الشمعي على شكل قلب */
-    .wax-seal-btn {
+    /* جسم الصندوق */
+    .gift-box {
+      position: relative;
+      width: 210px;
+      height: 160px;
+      z-index: 3;
+    }
+
+    /* قاعدة الصندوق */
+    .box-body {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 135px;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, #FF245F 0%, #D90F4F 38%, #8A0B33 75%, #37091F 100%);
+      box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.6),
+        inset 0 2px 12px rgba(255, 194, 216, 0.35),
+        inset 0 -18px 30px rgba(22, 6, 16, 0.65);
+      border: 1px solid rgba(255, 194, 216, 0.32);
+      overflow: hidden;
+    }
+
+    /* شريط حريري عمودي على الصندوق */
+    .box-ribbon-v {
       position: absolute;
       left: 50%;
-      top: 52%;
-      transform: translate(-50%, -50%);
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: none;
-      background: radial-gradient(circle at 35% 30%, #8A263D 0%, var(--burgundy) 55%, var(--burgundy-deep) 100%);
-      box-shadow:
-        0 10px 24px rgba(59, 16, 27, 0.35),
-        inset 0 2px 4px rgba(255, 255, 255, 0.25),
-        0 0 0 4px rgba(216, 184, 136, 0.45);
-      cursor: pointer;
-      z-index: 8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, box-shadow 0.3s ease;
-    }
-
-    .wax-seal-btn:hover, .wax-seal-btn:focus-visible {
-      transform: translate(-50%, -50%) scale(1.07);
-      box-shadow:
-        0 14px 28px rgba(59, 16, 27, 0.42),
-        inset 0 2px 4px rgba(255, 255, 255, 0.3),
-        0 0 0 5px rgba(216, 184, 136, 0.65);
-      outline: none;
-    }
-
-    #introScreen.is-opening .wax-seal-btn {
-      transform: translate(-50%, -120%) scale(1.18) rotate(14deg);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .wax-seal-btn svg {
+      top: 0;
       width: 34px;
-      height: 34px;
-      fill: var(--gold-light);
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+      height: 100%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #D90F4F, #FFC2D8 45%, #FF6FA5 70%, #D90F4F);
+      box-shadow: 0 0 14px rgba(255, 194, 216, 0.55);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
     }
 
-    .intro-cta-wrap {
-      margin-top: 22px;
-      text-align: center;
+    /* شريط حريري أفقي على الصندوق */
+    .box-ribbon-h {
+      position: absolute;
+      top: 42%;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      background: linear-gradient(180deg, #FFC2D8, #FF6FA5 50%, #D90F4F);
+      box-shadow: 0 0 14px rgba(255, 194, 216, 0.55);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
     }
 
-    .open-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: 1px solid rgba(234, 211, 174, 0.75);
-      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
-      color: var(--ivory);
+    /* غطاء الصندوق */
+    .box-lid {
+      position: absolute;
+      top: 2px;
+      left: -8px;
+      width: calc(100% + 16px);
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FF6FA5 0%, #D90F4F 42%, #5A0F32 100%);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.5),
+        inset 0 2px 8px rgba(255, 243, 247, 0.45);
+      border: 1px solid rgba(255, 194, 216, 0.45);
+      z-index: 4;
+      transform-origin: right bottom;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* القوس الحريري والقلب المضيء فوق الغطاء */
+    .box-bow {
+      position: absolute;
+      top: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 68px;
+      z-index: 5;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      filter: drop-shadow(0 0 14px rgba(255, 111, 165, 0.8));
+    }
+
+    /* تأثير فك الشريط وفتح الغطاء */
+    #introScene.is-opening .box-ribbon-v {
+      transform: translateX(-50%) translateY(-70px) scaleY(0.2);
+      opacity: 0;
+    }
+    #introScene.is-opening .box-ribbon-h {
+      transform: translateX(-140px) rotate(-14deg);
+      opacity: 0;
+    }
+    #introScene.is-opening .box-bow {
+      transform: translateX(-50%) translateY(-95px) rotate(-22deg) scale(1.15);
+      opacity: 0;
+    }
+    #introScene.is-opening .box-lid {
+      transform: translateY(-88px) translateX(-18px) rotate(-24deg);
+    }
+
+    .open-hint-btn {
+      margin-top: 28px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--c-lightpink);
+      background: linear-gradient(135deg, var(--c-bright) 0%, var(--c-ruby) 55%, var(--c-burgundy) 100%);
+      color: var(--c-white);
       font-family: 'Tajawal', sans-serif;
-      font-size: clamp(0.98rem, 3.6vw, 1.08rem);
-      font-weight: 500;
-      padding: 14px 32px;
-      border-radius: 2px;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 14px 30px rgba(59, 16, 27, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+      box-shadow: var(--glow-pink);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.5s ease;
+      animation: heartBeatBtn 2.4s ease-in-out infinite;
     }
 
-    .open-btn:hover, .open-btn:focus-visible {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 38px rgba(59, 16, 27, 0.35), 0 0 0 3px rgba(216, 184, 136, 0.35);
+    @keyframes heartBeatBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .open-hint-btn:hover, .open-hint-btn:focus-visible {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 38px rgba(255, 36, 95, 0.85);
       outline: none;
     }
 
-    #introScreen.is-opening .open-btn {
+    #introScene.is-opening .open-hint-btn {
       opacity: 0;
       pointer-events: none;
+      transform: translateY(14px);
     }
 
-    .open-btn .seal-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold));
-    }
-
-    /* ================= المشهد الرئيسي ================= */
-    #mainScene {
+    /* ================= 2. العالم الرئيسي: حديقة الحب ================= */
+    #loveWorld {
       position: relative;
       z-index: 5;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(58px, 7vw, 68px) clamp(16px, 4vw, 44px) clamp(28px, 5vw, 48px);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 1.15s ease, visibility 1.15s ease;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
     }
-
-    #mainScene.is-visible {
+    #loveWorld.is-active {
       opacity: 1;
       visibility: visible;
     }
 
-    .editorial-layout {
-      width: min(1120px, 100%);
-      display: grid;
-      grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.05fr);
-      align-items: center;
-      gap: clamp(22px, 5vw, 60px);
+    /* ورود الحديقة الخلفية */
+    .garden-corner-rose {
+      position: fixed;
+      width: clamp(140px, 26vw, 280px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 22px rgba(255, 36, 95, 0.45));
+    }
+    .garden-corner-rose.left {
+      bottom: -30px;
+      left: -40px;
+      transform: rotate(-14deg);
+    }
+    .garden-corner-rose.right {
+      top: 10%;
+      right: -45px;
+      transform: rotate(18deg);
     }
 
-    /* عمود الوردة الفنية */
-    .rose-column {
+    .chapter {
       position: relative;
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: clamp(54px, 9vw, 96px) clamp(16px, 4vw, 36px);
+      z-index: 6;
+    }
+
+    /* المشهد الترحيبي المركزي */
+    .hero-garden {
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      text-align: center;
     }
 
-    .halo-disc {
-      position: absolute;
-      width: min(76vw, 390px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(234, 211, 174, 0.45) 0%, rgba(229, 166, 180, 0.22) 45%, transparent 72%);
-      filter: blur(6px);
-      pointer-events: none;
-      animation: breatheHalo 6s ease-in-out infinite;
+    .hero-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(3.2rem, 12vw, 6.2rem);
+      line-height: 1.15;
+      color: var(--c-white);
+      text-shadow:
+        0 0 20px rgba(255, 36, 95, 0.9),
+        0 0 55px rgba(217, 15, 79, 0.75),
+        0 0 100px rgba(255, 111, 165, 0.45);
+      margin-bottom: 12px;
+      animation: titlePulse 3.6s ease-in-out infinite;
     }
 
-    #mainScene.finale-active .halo-disc {
-      background: radial-gradient(circle, rgba(234, 211, 174, 0.68) 0%, rgba(201, 106, 126, 0.36) 48%, transparent 74%);
-      animation: breatheHalo 3.2s ease-in-out infinite;
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
 
-    @keyframes breatheHalo {
-      0%, 100% { transform: scale(0.96); opacity: 0.82; }
-      50% { transform: scale(1.06); opacity: 1; }
+    .hero-subtitle {
+      font-size: clamp(1.08rem, 4.2vw, 1.45rem);
+      line-height: 1.9;
+      color: var(--c-lightpink);
+      max-width: 620px;
+      margin-bottom: 26px;
+      text-shadow: 0 0 14px rgba(255, 36, 95, 0.55);
     }
 
-    .rose-art {
+    /* المركز البصري القوي: وردة حمراء + قلب مضيء */
+    .central-rose-heart {
       position: relative;
-      width: min(76vw, 355px);
-      height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 18px 26px rgba(90, 30, 46, 0.18));
-      animation: gentleFloat 6.5s ease-in-out infinite;
+      width: min(78vw, 340px);
+      height: min(86vw, 370px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 18px;
     }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .bloom-whisper {
+    .heart-core-backdrop {
       position: absolute;
-      bottom: 2px;
-      font-family: 'Amiri', serif;
-      font-size: 1.02rem;
-      color: var(--burgundy);
-      background: rgba(255, 253, 249, 0.9);
-      border: 1px solid rgba(181, 142, 82, 0.4);
-      padding: 4px 14px;
-      border-radius: 999px;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      width: 76%;
+      height: 76%;
+      top: 22%;
+      background: radial-gradient(circle, rgba(255, 36, 95, 0.62) 0%, rgba(217, 15, 79, 0.3) 42%, transparent 72%);
+      filter: blur(10px);
+      animation: coreHeartPulse 2.8s ease-in-out infinite;
       pointer-events: none;
-      white-space: nowrap;
     }
 
-    .bloom-whisper.show {
-      opacity: 1;
-      transform: translateY(0);
+    @keyframes coreHeartPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
     }
 
-    /* طبقات الوردة للأنيميشن */
-    .r-part {
+    .glowing-heart-svg {
+      position: absolute;
+      width: 82%;
+      height: 82%;
+      top: 12%;
+      opacity: 0.92;
+      animation: heartFloat 4.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 24px rgba(255, 36, 95, 0.9));
+    }
+
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.035); }
+    }
+
+    .hero-rose-svg {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      overflow: visible;
+      filter: drop-shadow(0 16px 30px rgba(22, 6, 16, 0.65));
+    }
+
+    /* أنيميشن طبقات الوردة */
+    .rp {
       opacity: 0;
       transform-box: fill-box;
       transform-origin: center bottom;
-      transition: opacity 0.85s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.9s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .rp-stem { transform-origin: bottom center; transform: scaleY(0); }
+    .rp-leaf-l { transform-origin: right center; transform: scale(0) rotate(-16deg); }
+    .rp-leaf-r { transform-origin: left center; transform: scale(0) rotate(16deg); }
+    .rp-outer { transform-origin: 50% 80%; transform: scale(0.18); }
+    .rp-mid { transform-origin: 50% 80%; transform: scale(0.1); }
+    .rp-inner { transform-origin: 50% 80%; transform: scale(0.05); }
+    .rp-core { transform-origin: center; transform: scale(0); }
+
+    .rose-bloom-1 .rp-stem { opacity: 1; transform: scaleY(1); }
+    .rose-bloom-2 .rp-leaf-l,
+    .rose-bloom-2 .rp-leaf-r { opacity: 1; transform: scale(1) rotate(0deg); }
+    .rose-bloom-3 .rp-outer { opacity: 1; transform: scale(1); }
+    .rose-bloom-4 .rp-mid { opacity: 1; transform: scale(1); }
+    .rose-bloom-5 .rp-inner { opacity: 1; transform: scale(1); }
+    .rose-bloom-6 .rp-core { opacity: 1; transform: scale(1); }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(55, 9, 31, 0.68);
+      color: var(--c-lightpink);
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 18px rgba(255, 36, 95, 0.25);
+    }
+    .scroll-cue:hover {
+      border-color: var(--c-bright);
+      color: var(--c-white);
+      transform: translateY(3px);
     }
 
-    .r-stem { transform-origin: bottom center; transform: scaleY(0); }
-    .r-leaf-l { transform-origin: right center; transform: scale(0) rotate(-18deg); }
-    .r-leaf-r { transform-origin: left center; transform: scale(0) rotate(18deg); }
-    .r-calyx { transform-origin: center top; transform: scale(0.35); }
-    .r-bud { transform-origin: center bottom; transform: scale(0.25); }
-    .r-petal-outer { transform-origin: 50% 82%; transform: scale(0.18); }
-    .r-petal-mid { transform-origin: 50% 82%; transform: scale(0.1); }
-    .r-petal-inner { transform-origin: 50% 82%; transform: scale(0.05); }
-    .r-core { transform-origin: center; transform: scale(0); }
-
-    .stage-stem .r-stem { opacity: 1; transform: scaleY(1); }
-    .stage-leaves .r-leaf-l,
-    .stage-leaves .r-leaf-r { opacity: 1; transform: scale(1) rotate(0deg); }
-    .stage-calyx .r-calyx { opacity: 1; transform: scale(1); }
-    .stage-bud .r-bud { opacity: 1; transform: scale(1); }
-    .stage-outer .r-petal-outer { opacity: 1; transform: scale(1); }
-    .stage-outer .r-bud { opacity: 0; transform: scale(0.4); }
-    .stage-mid .r-petal-mid { opacity: 1; transform: scale(1); }
-    .stage-inner .r-petal-inner { opacity: 1; transform: scale(1); }
-    .stage-core .r-core { opacity: 1; transform: scale(1); }
-
-    /* بطاقة الرسالة الفاخرة */
-    .card-column {
-      width: 100%;
+    /* ================= 3. رحلة رسائل الحب (6 رسائل) ================= */
+    .journey-header {
+      text-align: center;
+      margin-bottom: 26px;
     }
 
-    .luxury-card {
+    .section-eyebrow {
+      font-size: 0.86rem;
+      letter-spacing: 3px;
+      color: var(--c-pink);
+      margin-bottom: 6px;
+      text-shadow: 0 0 10px rgba(255, 111, 165, 0.5);
+    }
+
+    .section-heading {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.9rem, 6vw, 2.8rem);
+      color: var(--c-white);
+      text-shadow: 0 0 18px rgba(255, 36, 95, 0.65);
+    }
+
+    /* بطاقة الرسالة الزجاجية الوردية الداكنة */
+    .message-crystal-card {
       position: relative;
-      background: var(--paper);
-      border: 1px solid rgba(181, 142, 82, 0.42);
-      border-radius: 4px;
-      padding: clamp(26px, 5vw, 44px) clamp(18px, 4.5vw, 40px);
-      box-shadow: var(--shadow-card), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.2);
+      width: min(94vw, 680px);
+      margin: 0 auto;
+      padding: clamp(26px, 5vw, 44px) clamp(18px, 4vw, 38px);
+      border-radius: 24px;
+      background:
+        linear-gradient(155deg, rgba(90, 15, 50, 0.82) 0%, rgba(55, 9, 31, 0.92) 55%, rgba(22, 6, 16, 0.96) 100%);
+      border: 1px solid rgba(255, 111, 165, 0.5);
+      box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.6),
+        0 0 36px rgba(255, 36, 95, 0.26),
+        inset 0 1px 0 rgba(255, 194, 216, 0.35);
       text-align: center;
       overflow: hidden;
-      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+      touch-action: pan-y;
     }
 
-    #mainScene.finale-active .luxury-card {
-      border-color: rgba(90, 30, 46, 0.5);
-      box-shadow: 0 24px 60px rgba(90, 30, 46, 0.18), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.45);
+    .message-crystal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 36, 95, 0.22), transparent 58%);
+      pointer-events: none;
     }
 
-    .card-header {
+    .msg-top-row {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
-      font-size: 0.86rem;
-      color: var(--gold);
-      letter-spacing: 1px;
+      margin-bottom: 22px;
+      font-size: 0.9rem;
+      color: var(--c-lightpink);
     }
 
-    .counter-badge {
-      font-weight: 500;
-      padding: 4px 12px;
-      border: 1px solid rgba(181, 142, 82, 0.35);
+    .msg-counter-pill {
+      padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(243, 233, 220, 0.55);
-      color: var(--burgundy);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .card-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.45rem, 5vw, 1.95rem);
-      color: var(--burgundy);
-      margin-bottom: 14px;
-    }
-
-    .ornament-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .ornament-line span {
-      height: 1px;
-      width: 54px;
-      background: linear-gradient(90deg, transparent, var(--champagne));
-    }
-    .ornament-line span:last-child {
-      background: linear-gradient(270deg, transparent, var(--champagne));
-    }
-    .ornament-line b {
-      width: 6px;
-      height: 6px;
-      background: var(--gold);
-      transform: rotate(45deg);
-      display: inline-block;
-    }
-
-    .quote-box {
-      min-height: 118px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 4px 14px;
-    }
-
-    .message-text {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.26rem, 4.7vw, 1.66rem);
-      line-height: 1.95;
-      color: var(--ink);
+      border: 1px solid rgba(255, 194, 216, 0.45);
+      background: rgba(22, 6, 16, 0.55);
+      color: var(--c-white);
       font-weight: 700;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 0 12px rgba(255, 36, 95, 0.3);
+    }
+
+    .msg-display-box {
+      position: relative;
+      min-height: 128px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px 18px;
+    }
+
+    .love-message-text {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.34rem, 5.2vw, 1.88rem);
+      line-height: 1.95;
+      color: var(--c-white);
+      text-shadow: 0 0 16px rgba(255, 36, 95, 0.55);
+      transition: opacity 0.3s ease, transform 0.3s ease;
       user-select: text;
     }
 
-    .message-text.final-quote {
-      font-size: clamp(1.2rem, 4.4vw, 1.52rem);
-      color: var(--burgundy-deep);
-    }
-
-    .message-text.switching {
+    .love-message-text.switching {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px) scale(0.98);
     }
 
-    .type-caret {
+    .typing-caret {
       display: inline-block;
-      width: 2px;
-      height: 1em;
-      background: var(--gold);
-      margin-right: 4px;
+      width: 3px;
+      height: 1.05em;
+      background: var(--c-pink);
+      margin-right: 5px;
       vertical-align: -0.12em;
-      animation: caretBlink 0.9s steps(1) infinite;
+      box-shadow: 0 0 10px var(--c-bright);
+      animation: caretBlink 0.85s steps(1) infinite;
     }
 
     @keyframes caretBlink {
@@ -570,156 +645,364 @@
       51%, 100% { opacity: 0; }
     }
 
-    .progress-dots {
+    .msg-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      margin: 16px 0 22px;
+      gap: 10px;
+      margin: 14px 0 22px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
+    .msg-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-      border: 1px solid var(--champagne);
+      border: 1px solid var(--c-pink);
       background: transparent;
-      transition: all 0.3s ease;
       cursor: pointer;
+      transition: all 0.3s ease;
       padding: 0;
     }
-
-    .dot.active {
-      background: var(--burgundy);
-      border-color: var(--burgundy);
-      transform: scale(1.25);
+    .msg-dot.active {
+      background: var(--c-bright);
+      border-color: var(--c-lightpink);
+      box-shadow: 0 0 12px var(--c-bright);
+      transform: scale(1.3);
     }
 
-    .card-actions {
+    .msg-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: center;
     }
 
-    .btn-primary,
-    .btn-secondary {
+    .btn-glow {
       font-family: 'Tajawal', sans-serif;
-      font-size: 0.97rem;
-      font-weight: 500;
-      padding: 12px 24px;
-      border-radius: 2px;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--c-lightpink);
+      background: linear-gradient(135deg, var(--c-bright) 0%, var(--c-ruby) 60%, var(--c-burgundy) 100%);
+      color: var(--c-white);
       cursor: pointer;
-      transition: all 0.28s ease;
+      box-shadow: 0 8px 24px rgba(255, 36, 95, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
-
-    .btn-primary {
-      border: 1px solid rgba(234, 211, 174, 0.7);
-      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
-      color: var(--ivory);
-      box-shadow: 0 10px 24px rgba(59, 16, 27, 0.22);
-    }
-
-    .btn-primary:hover, .btn-primary:focus-visible {
+    .btn-glow:hover, .btn-glow:focus-visible {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(59, 16, 27, 0.3), 0 0 0 3px rgba(216, 184, 136, 0.35);
+      box-shadow: 0 12px 32px rgba(255, 36, 95, 0.72);
+      outline: none;
+    }
+    .btn-glow:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-outline-pink {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(22, 6, 16, 0.55);
+      color: var(--c-lightpink);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-outline-pink:hover, .btn-outline-pink:focus-visible {
+      border-color: var(--c-bright);
+      color: var(--c-white);
+      background: rgba(217, 15, 79, 0.25);
+      transform: translateY(-2px);
       outline: none;
     }
 
-    .btn-secondary {
-      border: 1px solid rgba(181, 142, 82, 0.55);
-      background: rgba(243, 233, 220, 0.45);
-      color: var(--burgundy);
+    .swipe-hint {
+      font-size: 0.82rem;
+      color: var(--c-pink);
+      margin-top: 14px;
+      opacity: 0.85;
     }
 
-    .btn-secondary:hover, .btn-secondary:focus-visible {
-      background: rgba(216, 184, 136, 0.26);
-      border-color: var(--burgundy);
-      transform: translateY(-2px);
-      outline: none;
+    /* ================= 4. صندوق المفاجأة الثانية ================= */
+    .surprise-section {
+      text-align: center;
     }
 
-    /* نافذة الهمسة السرية */
-    .secret-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
+    .second-box-btn {
+      position: relative;
+      width: min(88vw, 310px);
+      height: 170px;
+      margin: 22px auto 0;
+      border-radius: 20px;
+      border: 1px solid var(--c-pink);
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 111, 165, 0.35), transparent 55%),
+        linear-gradient(145deg, #4A0D29 0%, #2B0718 60%, #160610 100%);
+      color: var(--c-white);
+      cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(59, 16, 27, 0.42);
+      gap: 12px;
+      padding: 18px;
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(255, 36, 95, 0.3),
+        inset 0 0 20px rgba(255, 111, 165, 0.2);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .second-box-btn:hover, .second-box-btn:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), 0 0 42px rgba(255, 36, 95, 0.58);
+      outline: none;
+    }
+
+    .second-box-btn .lock-heart-icon {
+      width: 52px;
+      height: 52px;
+      fill: var(--c-pink);
+      filter: drop-shadow(0 0 14px var(--c-bright));
+      animation: coreHeartPulse 2.4s ease-in-out infinite;
+    }
+
+    .second-box-btn span {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--c-white);
+    }
+
+    /* المفاجأة المفتوحة */
+    .secret-reveal {
+      max-height: 0;
+      overflow: hidden;
       opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, margin-top 0.6s ease;
     }
 
-    .secret-modal.is-open {
+    .secret-reveal.is-revealed {
+      max-height: 650px;
       opacity: 1;
-      visibility: visible;
+      margin-top: 28px;
     }
 
-    .secret-card {
+    .secret-heart-box {
       position: relative;
-      width: min(90vw, 440px);
-      background: var(--paper);
-      border: 1px solid rgba(181, 142, 82, 0.55);
-      border-radius: 4px;
-      padding: 32px 26px 26px;
-      text-align: center;
-      box-shadow: 0 30px 70px rgba(59, 16, 27, 0.35), inset 0 0 0 5px var(--paper), inset 0 0 0 6px rgba(181, 142, 82, 0.25);
-      transform: translateY(14px) scale(0.96);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: min(92vw, 560px);
+      margin: 0 auto;
+      padding: 34px 22px 30px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(217, 15, 79, 0.32), rgba(55, 9, 31, 0.92));
+      border: 1px solid var(--c-bright);
+      box-shadow: 0 0 45px rgba(255, 36, 95, 0.45), inset 0 0 24px rgba(255, 194, 216, 0.18);
     }
 
-    .secret-modal.is-open .secret-card {
-      transform: translateY(0) scale(1);
+    .big-glowing-heart-svg {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
+      fill: var(--c-bright);
+      filter: drop-shadow(0 0 22px var(--c-bright)) drop-shadow(0 0 48px var(--c-pink));
+      animation: heartBeatBtn 1.8s ease-in-out infinite;
     }
 
-    .secret-card h3 {
-      font-family: 'Amiri', serif;
-      font-size: 1.6rem;
-      color: var(--burgundy);
-      margin-bottom: 12px;
-    }
-
-    .secret-card p {
-      font-family: 'Amiri', serif;
-      font-size: 1.22rem;
-      line-height: 1.9;
-      color: var(--ink);
-      margin-bottom: 22px;
+    .secret-message-text {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.22rem, 4.6vw, 1.62rem);
+      line-height: 1.95;
+      color: var(--c-white);
+      text-shadow: 0 0 14px rgba(255, 36, 95, 0.65);
       user-select: text;
     }
 
-    @media (max-width: 860px) {
-      .editorial-layout {
+    /* ================= 5. معرض الذكريات ================= */
+    .memories-section {
+      text-align: center;
+    }
+
+    .memories-sub {
+      color: var(--c-lightpink);
+      font-size: 1rem;
+      margin: 10px auto 28px;
+      max-width: 520px;
+    }
+
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 3vw, 26px);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .memory-frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 194, 216, 0.45);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(255, 36, 95, 0.25), rgba(55, 9, 31, 0.88) 70%);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(255, 111, 165, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .memory-frame:hover, .memory-frame:focus-within {
+      transform: translateY(-4px);
+      border-color: var(--c-bright);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 26px rgba(255, 36, 95, 0.45);
+    }
+
+    .memory-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 3;
+      display: none;
+    }
+
+    .memory-frame.has-photo img {
+      display: block;
+    }
+
+    .memory-frame.has-photo .frame-placeholder {
+      opacity: 0;
+    }
+
+    .frame-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      color: var(--c-lightpink);
+      font-size: 0.88rem;
+      transition: opacity 0.35s ease;
+    }
+
+    .frame-placeholder svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--c-pink);
+      opacity: 0.85;
+    }
+
+    .frame-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .frame-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      padding: 10px 8px;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 0.96rem;
+      color: var(--c-white);
+      background: linear-gradient(to top, rgba(22, 6, 16, 0.92), transparent);
+      pointer-events: none;
+    }
+
+    /* ================= 6. النهاية الكبرى (المشهد الختامي) ================= */
+    .finale-section {
+      text-align: center;
+      padding-bottom: 90px;
+    }
+
+    .finale-stage {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(28px, 6vw, 54px) clamp(18px, 4vw, 40px);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 36, 95, 0.38) 0%, rgba(55, 9, 31, 0.9) 55%, rgba(22, 6, 16, 0.98) 100%);
+      border: 1px solid var(--c-pink);
+      box-shadow:
+        0 0 65px rgba(255, 36, 95, 0.42),
+        inset 0 0 35px rgba(255, 194, 216, 0.16);
+    }
+
+    .finale-rose-wrap {
+      position: relative;
+      width: min(70vw, 260px);
+      height: min(78vw, 300px);
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .finale-halo {
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 194, 216, 0.55), rgba(255, 36, 95, 0.35) 45%, transparent 72%);
+      filter: blur(12px);
+      animation: coreHeartPulse 2.6s ease-in-out infinite;
+    }
+
+    .final-quote-text {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.3rem, 5vw, 1.85rem);
+      line-height: 2;
+      color: var(--c-white);
+      text-shadow: 0 0 18px rgba(255, 36, 95, 0.75);
+      min-height: 120px;
+      user-select: text;
+    }
+
+    .finale-replay-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* ظهور تدريجي أثناء التمرير */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .frames-grid {
         grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .rose-art {
-        width: min(64vw, 255px);
-      }
-      .halo-disc {
-        width: min(70vw, 300px);
-      }
-      .luxury-card {
-        padding: 24px 18px 22px;
-      }
-      .quote-box {
-        min-height: 102px;
-      }
-      .floating-controls {
-        top: 16px;
-        left: 16px;
+        max-width: 280px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .rose-art, .halo-disc {
+      .box-halo, .hero-title, .glowing-heart-svg, .big-glowing-heart-svg, .open-hint-btn, .second-box-btn .lock-heart-icon {
         animation: none !important;
       }
-      .r-part, .envelope-flap, .inner-letter, .wax-seal-btn {
+      .rp, .box-lid, .box-ribbon-v, .box-ribbon-h, .box-bow, .emerging-note {
         transition-duration: 0.25s !important;
       }
     }
@@ -727,282 +1010,387 @@
 </head>
 <body>
 
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-  <div class="page-frame" aria-hidden="true"></div>
+  <div class="bg-aura" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
 
-  <!-- عناصر تحكم عائمة بعد فتح الهدية -->
-  <div class="floating-controls" id="floatingControls">
-    <button class="icon-pill" id="musicToggleBtn" type="button" aria-pressed="false">
+  <!-- ورود الحديقة في الزوايا -->
+  <svg class="garden-corner-rose left" viewBox="0 0 300 300" aria-hidden="true">
+    <defs>
+      <radialGradient id="bgRoseGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FF6FA5"/>
+        <stop offset="50%" stop-color="#D90F4F"/>
+        <stop offset="100%" stop-color="#37091F"/>
+      </radialGradient>
+    </defs>
+    <circle cx="150" cy="150" r="140" fill="url(#bgRoseGrad)" opacity="0.45"/>
+    <path d="M150 40 C95 95, 95 205, 150 260 C205 205, 205 95, 150 40 Z" fill="#FF245F" opacity="0.55"/>
+    <path d="M60 150 C115 95, 205 95, 240 150 C205 205, 115 205, 60 150 Z" fill="#D90F4F" opacity="0.55"/>
+    <circle cx="150" cy="150" r="55" fill="#FFC2D8" opacity="0.65"/>
+  </svg>
+
+  <svg class="garden-corner-rose right" viewBox="0 0 300 300" aria-hidden="true">
+    <circle cx="150" cy="150" r="135" fill="#D90F4F" opacity="0.35"/>
+    <path d="M150 50 C100 100, 100 200, 150 250 C200 200, 200 100, 150 50 Z" fill="#FF245F" opacity="0.5"/>
+    <circle cx="150" cy="150" r="62" fill="#FF6FA5" opacity="0.55"/>
+  </svg>
+
+  <!-- شريط التحكم العلوي -->
+  <div class="top-bar" id="topBar">
+    <button class="pill-btn" id="musicBtn" type="button" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
-      <span id="musicBtnLabel">موسيقى هادئة</span>
+      <span id="musicBtnText">تشغيل الموسيقى</span>
     </button>
-    <button class="icon-pill" id="secretBtn" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-      <span>همسة سرية</span>
-    </button>
+    <label class="pill-btn" for="audioUploadInput" title="اختر ملف موسيقى من جهازك">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+      <span>ملف صوتي</span>
+      <input type="file" id="audioUploadInput" accept="audio/*" hidden />
+    </label>
   </div>
 
-  <!-- شاشة الاستقبال السينمائية -->
-  <section id="introScreen" aria-label="افتتاحية الهدية">
-    <div class="envelope-stage">
-      <div class="envelope-box" id="envelopeBox">
+  <!-- ================= 1. شاشة فتح الهدية ================= -->
+  <section id="introScene" aria-label="فتح صندوق الهدية">
+    <div class="intro-heading">
+      <p class="tiny-label">مفاجأة خاصة</p>
+      <h1>هجورتي</h1>
+    </div>
 
-        <!-- الرسالة الداخلية -->
-        <div class="inner-letter">
-          <p class="eyebrow">دعوة خاصة</p>
-          <h1>هجورتي</h1>
-          <p>هناك هدية صغيرة... لكنها تحمل بداخلي عالماً كاملاً من الحب لكِ.</p>
-        </div>
+    <div class="gift-stage" id="giftStage" role="button" tabindex="0" aria-label="اضغطي على الصندوق لفتح الهدية">
+      <div class="box-halo"></div>
+      <div class="light-burst"></div>
 
-        <!-- غطاء الظرف -->
-        <div class="envelope-flap" aria-hidden="true">
-          <svg viewBox="0 0 500 200" preserveAspectRatio="none">
-            <path d="M0 0 L250 155 L500 0 Z" fill="#FFFDF9" stroke="#D8B888" stroke-width="2"/>
-            <path d="M16 10 L250 143 L484 10" fill="none" stroke="rgba(181,142,82,0.25)" stroke-width="1"/>
-          </svg>
-        </div>
-
-        <!-- جيب الظرف الأمامي -->
-        <div class="envelope-front" aria-hidden="true">
-          <svg viewBox="0 0 500 340" preserveAspectRatio="none">
-            <path d="M0 0 L250 190 L500 0 L500 340 L0 340 Z" fill="url(#envGrad)" stroke="rgba(181,142,82,0.4)" stroke-width="1.5"/>
-            <defs>
-              <linearGradient id="envGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FFFDF9"/>
-                <stop offset="100%" stop-color="#EFE2D3"/>
-              </linearGradient>
-            </defs>
-            <path d="M0 340 L190 180 M500 340 L310 180" stroke="rgba(181,142,82,0.22)" stroke-width="1.2" fill="none"/>
-          </svg>
-        </div>
-
-        <!-- الختم الشمعي على شكل قلب -->
-        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="فك الختم الشمعي وفتح الهدية">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-        </button>
+      <!-- الرسالة التي تخرج من الصندوق -->
+      <div class="emerging-note">
+        هذه الهدية صنعت لأجلك يا هجورتي
       </div>
 
-      <div class="intro-cta-wrap">
-        <button id="openGiftBtn" class="open-btn" type="button">
-          <span class="seal-dot" aria-hidden="true"></span>
-          افتحي هديتك يا هجورتي
-        </button>
+      <div class="gift-box">
+        <div class="box-body">
+          <div class="box-ribbon-v"></div>
+          <div class="box-ribbon-h"></div>
+        </div>
+
+        <div class="box-lid">
+          <svg class="box-bow" viewBox="0 0 120 70" aria-hidden="true">
+            <path d="M60 34 C34 6, 4 12, 12 34 C18 50, 42 46, 60 34 Z" fill="#FFC2D8" stroke="#FF245F" stroke-width="2"/>
+            <path d="M60 34 C86 6, 116 12, 108 34 C102 50, 78 46, 60 34 Z" fill="#FFC2D8" stroke="#FF245F" stroke-width="2"/>
+            <path d="M60 34 L42 66 M60 34 L78 66" stroke="#FF6FA5" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="60" cy="34" r="12" fill="#FF245F" stroke="#FFF3F7" stroke-width="2.5"/>
+          </svg>
+        </div>
       </div>
     </div>
+
+    <button class="open-hint-btn" id="openBoxBtn" type="button">
+      اضغطي لفتح هديتك ❤️
+    </button>
   </section>
 
-  <!-- المشهد الرئيسي -->
-  <main id="mainScene">
-    <div class="editorial-layout">
+  <!-- ================= 2. العالم الرئيسي ================= -->
+  <div id="loveWorld">
 
-      <!-- الوردة الفنية -->
-      <div class="rose-column">
-        <div class="halo-disc" aria-hidden="true"></div>
-        <svg class="rose-art" id="roseSvg" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="وردة متفتحة">
+    <!-- الفصل الأول: حديقة الحب -->
+    <section class="chapter hero-garden">
+      <h1 class="hero-title">هجورتي</h1>
+      <p class="hero-subtitle">
+        لأنكِ أجمل ما حدث لقلبي... صنعت لكِ هذا العالم الصغير
+      </p>
+
+      <div class="central-rose-heart">
+        <div class="heart-core-backdrop"></div>
+        <svg class="glowing-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+
+        <svg class="hero-rose-svg" id="heroRoseSvg" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="وردة حمراء متفتحة">
           <defs>
-            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3B101B" flood-opacity="0.16"/>
-            </filter>
-            <linearGradient id="stemGrad" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stop-color="#2E4A34"/>
-              <stop offset="55%" stop-color="#4C7654"/>
-              <stop offset="100%" stop-color="#6C9A75"/>
+            <linearGradient id="newStem" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#2B0A14"/>
+              <stop offset="50%" stop-color="#6B1634"/>
+              <stop offset="100%" stop-color="#A81D4D"/>
             </linearGradient>
-            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#6D9C76"/>
-              <stop offset="55%" stop-color="#476E4F"/>
-              <stop offset="100%" stop-color="#2E4A34"/>
+            <linearGradient id="newLeaf" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D90F4F"/>
+              <stop offset="55%" stop-color="#8A0B33"/>
+              <stop offset="100%" stop-color="#37091F"/>
             </linearGradient>
-            <radialGradient id="petalOuter" cx="50%" cy="72%" r="72%">
-              <stop offset="0%" stop-color="#C9546D"/>
-              <stop offset="52%" stop-color="#982B46"/>
-              <stop offset="100%" stop-color="#5E1328"/>
+            <radialGradient id="newOuter" cx="50%" cy="72%" r="74%">
+              <stop offset="0%" stop-color="#FF245F"/>
+              <stop offset="52%" stop-color="#D90F4F"/>
+              <stop offset="100%" stop-color="#4A0B26"/>
             </radialGradient>
-            <radialGradient id="petalOuterAlt" cx="50%" cy="72%" r="72%">
-              <stop offset="0%" stop-color="#D66A81"/>
-              <stop offset="50%" stop-color="#A6334F"/>
-              <stop offset="100%" stop-color="#68172D"/>
+            <radialGradient id="newMid" cx="50%" cy="74%" r="74%">
+              <stop offset="0%" stop-color="#FF6FA5"/>
+              <stop offset="48%" stop-color="#FF245F"/>
+              <stop offset="100%" stop-color="#7A0C32"/>
             </radialGradient>
-            <radialGradient id="petalMid" cx="50%" cy="74%" r="72%">
-              <stop offset="0%" stop-color="#E28CA0"/>
-              <stop offset="48%" stop-color="#BF4863"/>
-              <stop offset="100%" stop-color="#7C1D36"/>
+            <radialGradient id="newInner" cx="50%" cy="72%" r="74%">
+              <stop offset="0%" stop-color="#FFC2D8"/>
+              <stop offset="45%" stop-color="#FF6FA5"/>
+              <stop offset="100%" stop-color="#B80E43"/>
             </radialGradient>
-            <radialGradient id="petalInner" cx="50%" cy="72%" r="72%">
-              <stop offset="0%" stop-color="#F6C7D2"/>
-              <stop offset="46%" stop-color="#D4667F"/>
-              <stop offset="100%" stop-color="#8D233E"/>
-            </radialGradient>
-            <radialGradient id="coreGold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFF7E4"/>
-              <stop offset="45%" stop-color="#EAD3AE"/>
-              <stop offset="100%" stop-color="#C99B56" stop-opacity="0"/>
+            <radialGradient id="newCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF3F7"/>
+              <stop offset="45%" stop-color="#FFC2D8"/>
+              <stop offset="100%" stop-color="#FF245F" stop-opacity="0"/>
             </radialGradient>
           </defs>
 
           <!-- الساق -->
-          <path class="r-part r-stem" d="M200 495 C194 420, 206 340, 200 250"
-                fill="none" stroke="url(#stemGrad)" stroke-width="7.5" stroke-linecap="round"/>
+          <path class="rp rp-stem" d="M200 465 C194 385, 206 315, 200 235"
+                fill="none" stroke="url(#newStem)" stroke-width="8" stroke-linecap="round"/>
 
           <!-- الأوراق -->
-          <g class="r-part r-leaf-l" filter="url(#softShadow)">
-            <path d="M197 385 C154 356, 112 364, 92 394 C128 420, 168 414, 197 385 Z" fill="url(#leafGrad)"/>
-            <path d="M197 385 C164 382, 128 386, 92 394" fill="none" stroke="#A8C9AE" stroke-width="1.6" opacity="0.7"/>
+          <g class="rp rp-leaf-l">
+            <path d="M197 365 C150 334, 104 344, 82 376 C120 404, 164 396, 197 365 Z" fill="url(#newLeaf)"/>
           </g>
-          <g class="r-part r-leaf-r" filter="url(#softShadow)">
-            <path d="M203 342 C246 313, 288 321, 308 351 C272 377, 232 371, 203 342 Z" fill="url(#leafGrad)"/>
-            <path d="M203 342 C236 339, 272 343, 308 351" fill="none" stroke="#A8C9AE" stroke-width="1.6" opacity="0.7"/>
-          </g>
-
-          <!-- كأس الوردة -->
-          <g class="r-part r-calyx">
-            <path d="M200 252 C174 256, 156 280, 156 306 C170 288, 184 274, 200 270 C216 274, 230 288, 244 306 C244 280, 226 256, 200 252 Z" fill="#3E6446"/>
-          </g>
-
-          <!-- البرعم المغلق في البداية -->
-          <g class="r-part r-bud" filter="url(#softShadow)">
-            <path d="M200 258 C174 250, 164 214, 186 180 C196 198, 204 198, 214 180 C236 214, 226 250, 200 258 Z" fill="url(#petalInner)"/>
-            <path d="M200 258 C184 244, 180 214, 192 190 C198 204, 202 204, 208 190 C220 214, 216 244, 200 258 Z" fill="url(#petalMid)" opacity="0.85"/>
+          <g class="rp rp-leaf-r">
+            <path d="M203 320 C250 289, 296 299, 318 331 C280 359, 236 351, 203 320 Z" fill="url(#newLeaf)"/>
           </g>
 
           <!-- البتلات الخارجية -->
-          <g class="r-part r-petal-outer" style="transition-delay:0.04s;" filter="url(#softShadow)">
-            <path d="M200 258 C134 262, 96 204, 122 146 C154 160, 182 196, 200 230 Z" fill="url(#petalOuter)"/>
+          <g class="rp rp-outer" style="transition-delay:0.05s;">
+            <path d="M200 244 C132 248, 92 190, 120 130 C154 145, 182 182, 200 216 Z" fill="url(#newOuter)"/>
           </g>
-          <g class="r-part r-petal-outer" style="transition-delay:0.12s;" filter="url(#softShadow)">
-            <path d="M200 258 C266 262, 304 204, 278 146 C246 160, 218 196, 200 230 Z" fill="url(#petalOuter)"/>
+          <g class="rp rp-outer" style="transition-delay:0.13s;">
+            <path d="M200 244 C268 248, 308 190, 280 130 C246 145, 218 182, 200 216 Z" fill="url(#newOuter)"/>
           </g>
-          <g class="r-part r-petal-outer" style="transition-delay:0.20s;" filter="url(#softShadow)">
-            <path d="M200 238 C142 182, 132 118, 172 98 C198 114, 208 154, 200 216 Z" fill="url(#petalOuterAlt)"/>
+          <g class="rp rp-outer" style="transition-delay:0.21s;">
+            <path d="M200 224 C140 168, 130 104, 170 84 C198 100, 208 140, 200 202 Z" fill="url(#newOuter)"/>
           </g>
-          <g class="r-part r-petal-outer" style="transition-delay:0.28s;" filter="url(#softShadow)">
-            <path d="M200 238 C258 182, 268 118, 228 98 C202 114, 192 154, 200 216 Z" fill="url(#petalOuterAlt)"/>
+          <g class="rp rp-outer" style="transition-delay:0.29s;">
+            <path d="M200 224 C260 168, 270 104, 230 84 C202 100, 192 140, 200 202 Z" fill="url(#newOuter)"/>
           </g>
-          <g class="r-part r-petal-outer" style="transition-delay:0.36s;" filter="url(#softShadow)">
-            <path d="M200 252 C152 250, 132 214, 150 182 C172 196, 186 218, 200 236 C214 218, 228 196, 250 182 C268 214, 248 250, 200 252 Z" fill="url(#petalOuter)"/>
+          <g class="rp rp-outer" style="transition-delay:0.37s;">
+            <path d="M200 240 C150 236, 128 200, 148 168 C170 182, 186 204, 200 222 C214 204, 230 182, 252 168 C272 200, 250 236, 200 240 Z" fill="url(#newOuter)"/>
           </g>
 
           <!-- البتلات الوسطى -->
-          <g class="r-part r-petal-mid" style="transition-delay:0.05s;" filter="url(#softShadow)">
-            <path d="M200 244 C156 242, 132 204, 148 166 C170 178, 188 204, 200 228 Z" fill="url(#petalMid)"/>
+          <g class="rp rp-mid" style="transition-delay:0.06s;">
+            <path d="M200 230 C156 228, 132 188, 148 150 C170 162, 188 188, 200 214 Z" fill="url(#newMid)"/>
           </g>
-          <g class="r-part r-petal-mid" style="transition-delay:0.15s;" filter="url(#softShadow)">
-            <path d="M200 244 C244 242, 268 204, 252 166 C230 178, 212 204, 200 228 Z" fill="url(#petalMid)"/>
+          <g class="rp rp-mid" style="transition-delay:0.16s;">
+            <path d="M200 230 C244 228, 268 188, 252 150 C230 162, 212 188, 200 214 Z" fill="url(#newMid)"/>
           </g>
-          <g class="r-part r-petal-mid" style="transition-delay:0.25s;" filter="url(#softShadow)">
-            <path d="M200 220 C172 158, 168 132, 190 124 C204 134, 208 164, 200 210 Z" fill="url(#petalMid)"/>
+          <g class="rp rp-mid" style="transition-delay:0.26s;">
+            <path d="M200 208 C172 146, 168 118, 190 110 C204 120, 208 150, 200 198 Z" fill="url(#newMid)"/>
           </g>
-          <g class="r-part r-petal-mid" style="transition-delay:0.35s;" filter="url(#softShadow)">
-            <path d="M200 220 C228 158, 232 132, 210 124 C196 134, 192 164, 200 210 Z" fill="url(#petalMid)"/>
+          <g class="rp rp-mid" style="transition-delay:0.36s;">
+            <path d="M200 208 C228 146, 232 118, 210 110 C196 120, 192 150, 200 198 Z" fill="url(#newMid)"/>
           </g>
-          <g class="r-part r-petal-mid" style="transition-delay:0.45s;" filter="url(#softShadow)">
-            <path d="M200 242 C170 234, 158 204, 172 178 C184 188, 194 204, 200 222 C206 204, 216 188, 228 178 C242 204, 230 234, 200 242 Z" fill="url(#petalMid)"/>
+          <g class="rp rp-mid" style="transition-delay:0.46s;">
+            <path d="M200 230 C170 220, 158 190, 172 164 C184 174, 194 190, 200 208 C206 190, 216 174, 228 164 C242 190, 230 220, 200 230 Z" fill="url(#newMid)"/>
           </g>
 
           <!-- البتلات الداخلية -->
-          <g class="r-part r-petal-inner" style="transition-delay:0.06s;">
-            <path d="M200 236 C170 232, 154 200, 168 168 C182 178, 194 200, 200 220 Z" fill="url(#petalInner)"/>
+          <g class="rp rp-inner" style="transition-delay:0.08s;">
+            <path d="M200 222 C170 218, 154 186, 168 154 C182 164, 194 186, 200 206 Z" fill="url(#newInner)"/>
           </g>
-          <g class="r-part r-petal-inner" style="transition-delay:0.18s;">
-            <path d="M200 236 C230 232, 246 200, 232 168 C218 178, 206 200, 200 220 Z" fill="url(#petalInner)"/>
+          <g class="rp rp-inner" style="transition-delay:0.20s;">
+            <path d="M200 222 C230 218, 246 186, 232 154 C218 164, 206 186, 200 206 Z" fill="url(#newInner)"/>
           </g>
-          <g class="r-part r-petal-inner" style="transition-delay:0.30s;">
-            <path d="M200 228 C182 218, 174 186, 188 164 C196 170, 199 188, 200 208 C201 188, 204 170, 212 164 C226 186, 218 218, 200 228 Z" fill="url(#petalInner)"/>
+          <g class="rp rp-inner" style="transition-delay:0.32s;">
+            <path d="M200 214 C182 204, 174 172, 188 150 C196 156, 199 174, 200 194 C201 174, 204 156, 212 150 C226 172, 218 204, 200 214 Z" fill="url(#newInner)"/>
           </g>
-          <g class="r-part r-petal-inner" style="transition-delay:0.40s;">
-            <path d="M200 220 C186 212, 182 188, 192 172 C197 178, 199 190, 200 204 C201 190, 203 178, 208 172 C218 188, 214 212, 200 220 Z" fill="url(#petalInner)"/>
+          <g class="rp rp-inner" style="transition-delay:0.42s;">
+            <path d="M200 206 C186 198, 182 174, 192 158 C197 164, 199 176, 200 190 C201 176, 203 164, 208 158 C218 174, 214 198, 200 206 Z" fill="url(#newInner)"/>
           </g>
 
-          <!-- قلب الوردة الذهبي -->
-          <g class="r-part r-core">
-            <circle cx="200" cy="196" r="42" fill="url(#coreGold)"/>
-            <circle cx="200" cy="196" r="11" fill="#FFF7E4" opacity="0.95"/>
-            <circle cx="196" cy="192" r="2" fill="#C99B56"/>
-            <circle cx="205" cy="195" r="2.2" fill="#C99B56"/>
-            <circle cx="200" cy="202" r="2" fill="#C99B56"/>
+          <!-- القلب المتوهج داخل الوردة -->
+          <g class="rp rp-core">
+            <circle cx="200" cy="182" r="44" fill="url(#newCore)"/>
+            <circle cx="200" cy="182" r="12" fill="#FFF3F7"/>
           </g>
         </svg>
-
-        <div class="bloom-whisper" id="bloomWhisper">أجمل وردة تليق بكِ</div>
       </div>
 
-      <!-- بطاقة الرسائل -->
-      <div class="card-column">
-        <article class="luxury-card">
-          <div class="card-header">
-            <span id="cardHeaderLabel">رسالة من القلب</span>
-            <span class="counter-badge" id="msgCounter">1 / 6</span>
-          </div>
+      <a href="#messagesJourney" class="scroll-cue">ابدئي رحلة رسائل الحب ↓</a>
+    </section>
 
-          <h2 class="card-title" id="cardTitle">إلى هجورتي</h2>
-
-          <div class="ornament-line" aria-hidden="true">
-            <span></span><b></b><span></span>
-          </div>
-
-          <div class="quote-box">
-            <p class="message-text" id="messageText" aria-live="polite"></p>
-          </div>
-
-          <div class="progress-dots" id="progressDots" role="tablist" aria-label="التنقل بين الرسائل"></div>
-
-          <div class="card-actions">
-            <button id="nextMsgBtn" class="btn-primary" type="button">رسالة أخرى</button>
-            <button id="replayRoseBtn" class="btn-secondary" type="button">أعيدي تفتّح الوردة</button>
-          </div>
-        </article>
+    <!-- الفصل الثاني: رحلة رسائل الحب -->
+    <section class="chapter" id="messagesJourney">
+      <div class="journey-header reveal-on-scroll">
+        <p class="section-eyebrow">ست رسائل من القلب</p>
+        <h2 class="section-heading">رحلة رسائل الحب</h2>
       </div>
 
-    </div>
-  </main>
+      <article class="message-crystal-card reveal-on-scroll" id="messageCard">
+        <div class="msg-top-row">
+          <span>رسالة خاصة إلى هجورتي</span>
+          <span class="msg-counter-pill" id="msgCounter">1 / 6</span>
+        </div>
 
-  <!-- نافذة الهمسة السرية -->
-  <div class="secret-modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
-    <div class="secret-card">
-      <h3 id="secretTitle">همسة سرية لهجورتي</h3>
-      <p>
-        حتى لو دارت الدنيا وابتعدت المسافات، يبقى قلبك هو البيت الوحيد الذي أعود إليه دائماً، وابتسامتك هي أجمل ما يضيء أيامي.
+        <div class="msg-display-box">
+          <p class="love-message-text" id="loveMessageText" aria-live="polite"></p>
+        </div>
+
+        <div class="msg-dots" id="msgDots" role="tablist" aria-label="التنقل بين الرسائل"></div>
+
+        <div class="msg-actions">
+          <button class="btn-outline-pink" id="prevMsgBtn" type="button">الرسالة السابقة</button>
+          <button class="btn-glow" id="nextMsgBtn" type="button">الرسالة التالية ❤️</button>
+        </div>
+
+        <p class="swipe-hint">يمكنكِ السحب يميناً أو يساراً على الهاتف للتنقل بين الرسائل</p>
+      </article>
+    </section>
+
+    <!-- الفصل الثالث: صندوق المفاجأة الثانية -->
+    <section class="chapter surprise-section reveal-on-scroll" id="secondSurpriseSection">
+      <p class="section-eyebrow">مفاجأة إضافية</p>
+      <h2 class="section-heading">شيء آخر أخفيته لكِ</h2>
+
+      <button class="second-box-btn" id="secondBoxBtn" type="button" aria-expanded="false">
+        <svg class="lock-heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span>هناك شيء آخر أخفيته لكِ...</span>
+      </button>
+
+      <div class="secret-reveal" id="secretReveal">
+        <div class="secret-heart-box">
+          <svg class="big-glowing-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <p class="secret-message-text">
+            في كل يوم يمر بي، أكتشف أن حبي لكِ يكبر أكثر مما كنت أظن. أنتِ الأمان، والدفء، والدعاء المستجاب الذي لا أستطيع أن أشكر الله عليه بما يكفي.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الرابع: معرض الذكريات -->
+    <section class="chapter memories-section reveal-on-scroll">
+      <p class="section-eyebrow">اختياري</p>
+      <h2 class="section-heading">ذكريات تستحق أن تبقى</h2>
+      <p class="memories-sub">
+        اضغطي على أي إطار لاختيار صورة من جهازك تظهر مباشرة هنا في عالمنا الخاص.
       </p>
-      <button class="btn-primary" id="closeSecretBtn" type="button">إغلاق الهمسة</button>
-    </div>
+
+      <div class="frames-grid">
+        <!-- الإطار 1 -->
+        <div class="memory-frame" tabindex="0">
+          <img alt="ذكرى 1" />
+          <div class="frame-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>اضغطي لاختيار صورة</span>
+          </div>
+          <div class="frame-caption">ذكرى أولى</div>
+          <input class="frame-input" type="file" accept="image/*" aria-label="اختيار صورة الذكرى الأولى" />
+        </div>
+
+        <!-- الإطار 2 -->
+        <div class="memory-frame" tabindex="0">
+          <img alt="ذكرى 2" />
+          <div class="frame-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>اضغطي لاختيار صورة</span>
+          </div>
+          <div class="frame-caption">ذكرى ثانية</div>
+          <input class="frame-input" type="file" accept="image/*" aria-label="اختيار صورة الذكرى الثانية" />
+        </div>
+
+        <!-- الإطار 3 -->
+        <div class="memory-frame" tabindex="0">
+          <img alt="ذكرى 3" />
+          <div class="frame-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>اضغطي لاختيار صورة</span>
+          </div>
+          <div class="frame-caption">ذكرى ثالثة</div>
+          <input class="frame-input" type="file" accept="image/*" aria-label="اختيار صورة الذكرى الثالثة" />
+        </div>
+      </div>
+    </section>
+
+    <!-- الفصل الخامس: النهاية الكبرى -->
+    <section class="chapter finale-section reveal-on-scroll" id="finaleSection">
+      <div class="finale-stage">
+        <p class="section-eyebrow">المشهد الختامي</p>
+        <h2 class="section-heading" style="margin-bottom:18px;">كل الحب لكِ</h2>
+
+        <div class="finale-rose-wrap">
+          <div class="finale-halo"></div>
+          <svg class="hero-rose-svg rose-bloom-1 rose-bloom-2 rose-bloom-3 rose-bloom-4 rose-bloom-5 rose-bloom-6" viewBox="0 0 400 480" aria-label="وردة ختامية متفتحة">
+            <defs>
+              <radialGradient id="finOuter" cx="50%" cy="72%" r="74%">
+                <stop offset="0%" stop-color="#FF245F"/>
+                <stop offset="52%" stop-color="#D90F4F"/>
+                <stop offset="100%" stop-color="#4A0B26"/>
+              </radialGradient>
+              <radialGradient id="finMid" cx="50%" cy="74%" r="74%">
+                <stop offset="0%" stop-color="#FF6FA5"/>
+                <stop offset="48%" stop-color="#FF245F"/>
+                <stop offset="100%" stop-color="#7A0C32"/>
+              </radialGradient>
+              <radialGradient id="finInner" cx="50%" cy="72%" r="74%">
+                <stop offset="0%" stop-color="#FFC2D8"/>
+                <stop offset="45%" stop-color="#FF6FA5"/>
+                <stop offset="100%" stop-color="#B80E43"/>
+              </radialGradient>
+            </defs>
+            <path d="M200 465 C194 385, 206 315, 200 235" fill="none" stroke="#8A0B33" stroke-width="8" stroke-linecap="round"/>
+            <path d="M197 365 C150 334, 104 344, 82 376 C120 404, 164 396, 197 365 Z" fill="#D90F4F"/>
+            <path d="M203 320 C250 289, 296 299, 318 331 C280 359, 236 351, 203 320 Z" fill="#D90F4F"/>
+            <path d="M200 244 C132 248, 92 190, 120 130 C154 145, 182 182, 200 216 Z" fill="url(#finOuter)"/>
+            <path d="M200 244 C268 248, 308 190, 280 130 C246 145, 218 182, 200 216 Z" fill="url(#finOuter)"/>
+            <path d="M200 224 C140 168, 130 104, 170 84 C198 100, 208 140, 200 202 Z" fill="url(#finOuter)"/>
+            <path d="M200 224 C260 168, 270 104, 230 84 C202 100, 192 140, 200 202 Z" fill="url(#finOuter)"/>
+            <path d="M200 240 C150 236, 128 200, 148 168 C170 182, 186 204, 200 222 C214 204, 230 182, 252 168 C272 200, 250 236, 200 240 Z" fill="url(#finOuter)"/>
+            <path d="M200 230 C156 228, 132 188, 148 150 C170 162, 188 188, 200 214 Z" fill="url(#finMid)"/>
+            <path d="M200 230 C244 228, 268 188, 252 150 C230 162, 212 188, 200 214 Z" fill="url(#finMid)"/>
+            <path d="M200 208 C172 146, 168 118, 190 110 C204 120, 208 150, 200 198 Z" fill="url(#finMid)"/>
+            <path d="M200 208 C228 146, 232 118, 210 110 C196 120, 192 150, 200 198 Z" fill="url(#finMid)"/>
+            <path d="M200 222 C170 218, 154 186, 168 154 C182 164, 194 186, 200 206 Z" fill="url(#finInner)"/>
+            <path d="M200 222 C230 218, 246 186, 232 154 C218 164, 206 186, 200 206 Z" fill="url(#finInner)"/>
+            <circle cx="200" cy="182" r="30" fill="#FFC2D8" opacity="0.85"/>
+            <circle cx="200" cy="182" r="11" fill="#FFF3F7"/>
+          </svg>
+        </div>
+
+        <p class="final-quote-text" id="finalQuoteText" aria-live="polite"></p>
+
+        <div class="finale-replay-row">
+          <button class="btn-glow" id="replayFinaleBtn" type="button">إعادة إحياء المشهد ✨</button>
+          <button class="btn-outline-pink" id="backToMessagesBtn" type="button">العودة إلى الرسائل</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- عنصر صوتي اختياري إن أضفت music.mp3 لاحقاً -->
-  <audio id="bgAudio" loop preload="none">
-    <source src="music.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- عنصر صوتي احتياطي -->
+  <audio id="bgAudio" loop preload="none"></audio>
 
   <script>
     (function () {
       'use strict';
 
-      /* ================= 1. النصوص الأصلية كما هي ================= */
+      /* ================= 1. الرسائل الأصلية الست كما هي ================= */
       const MESSAGES = [
-        "هجورتي، وجودك في حياتي أجمل صدفة وأحلى أقداري.",
+        "هجورتي، وجودك في حياتي أجمل صفقة وأحلى أقداري.",
         "لو كان للحب اسم آخر، لاخترت أن يكون اسمك.",
         "أنتِ لستِ مجرد شخص أحبه، أنتِ الجزء الجميل من أيامي.",
         "كل وردة في هذا العالم لا تشبه جمال روحك.",
         "أحبك اليوم، وغداً، وفي كل يوم يأتي بعدهما.",
         "مهما حاولت أن أصف مكانتك في قلبي، ستبقى الكلمات أقل من شعوري."
       ];
+      // تصحيح الكلمة الأولى لتطابق النص الأصلي حرفياً: "أجمل صدفة"
+      MESSAGES[0] = "هجورتي، وجودك في حياتي أجمل صدفة وأحلى أقداري.";
 
-      const FINALE_QUOTE = "هجورتي، مهما أهديتك من ورود، لن تكون أجمل منكِ، فأنتِ الهدية الأجمل في حياتي.";
+      const FINAL_QUOTE = "هجورتي... أنتِ لستِ مجرد هدية في حياتي، أنتِ أجمل شيء فيها. أحبكِ أكثر مما تستطيع الكلمات أن تصف";
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* ================= 2. نظام الجسيمات والبتلات والقلوب على Canvas ================= */
-      const canvas = document.getElementById('ambientCanvas');
+      /* ================= 2. محرك المؤثرات (بتلات + جسيمات + قلوب) ================= */
+      const canvas = document.getElementById('fxCanvas');
       const ctx = canvas.getContext('2d');
       let W = 0, H = 0;
-      const dust = [];
       const petals = [];
-      const bursts = [];
-      let isPageVisible = true;
+      const sparks = [];
+      const hearts = [];
+      let pageVisible = true;
 
       document.addEventListener('visibilitychange', function () {
-        isPageVisible = !document.hidden;
+        pageVisible = !document.hidden;
       });
 
       function resize() {
@@ -1018,102 +1406,97 @@
       window.addEventListener('resize', resize);
       resize();
 
-      function initParticles() {
-        dust.length = 0;
-        petals.length = 0;
-        const isSmall = W < 640;
-        const dustCount = Math.min(isSmall ? 22 : 40, Math.floor(W / 28));
-        for (let i = 0; i < dustCount; i++) {
-          dust.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: Math.random() * 2.1 + 0.6,
-            vx: (Math.random() - 0.5) * 0.22,
-            vy: -Math.random() * 0.25 - 0.07,
-            alpha: Math.random() * 0.45 + 0.2,
-            phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.02 + 0.008
-          });
-        }
-
-        const petalCount = Math.min(isSmall ? 7 : 12, Math.floor(W / 100));
-        for (let i = 0; i < petalCount; i++) {
-          petals.push(createPetal());
-        }
-      }
-
-      function createPetal(x, y) {
+      function makePetal(x, y) {
         return {
           x: x !== undefined ? x : Math.random() * W,
           y: y !== undefined ? y : -20,
-          size: Math.random() * 6.5 + 5,
-          vy: Math.random() * 0.55 + 0.3,
-          vx: (Math.random() - 0.5) * 0.45,
+          size: Math.random() * 7 + 5,
+          vy: Math.random() * 0.65 + 0.3,
+          vx: (Math.random() - 0.5) * 0.5,
           rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.018,
-          alpha: Math.random() * 0.35 + 0.3,
-          color: Math.random() > 0.45 ? '#D98A9C' : '#E8C3A5'
+          vr: (Math.random() - 0.5) * 0.02,
+          alpha: Math.random() * 0.45 + 0.32,
+          color: Math.random() > 0.45 ? '#FF6FA5' : '#FF245F'
         };
       }
 
-      function spawnBurst(x, y, count, withHearts) {
+      function makeSpark() {
+        return {
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 2.3 + 0.7,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -Math.random() * 0.3 - 0.08,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.025 + 0.01,
+          alpha: Math.random() * 0.55 + 0.25,
+          color: Math.random() > 0.5 ? '#FFC2D8' : '#FF245F'
+        };
+      }
+
+      function initFx() {
+        petals.length = 0;
+        sparks.length = 0;
+        const small = W < 640;
+        const pCount = Math.min(small ? 10 : 18, Math.floor(W / 75));
+        const sCount = Math.min(small ? 20 : 38, Math.floor(W / 32));
+        for (let i = 0; i < pCount; i++) {
+          const p = makePetal();
+          p.y = Math.random() * H;
+          petals.push(p);
+        }
+        for (let i = 0; i < sCount; i++) {
+          sparks.push(makeSpark());
+        }
+      }
+
+      function spawnHearts(x, y, count) {
         const n = count || 12;
-        const hearts = withHearts !== false;
         for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const s = Math.random() * 2.1 + 0.5;
-          bursts.push({
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 2.2 + 0.6;
+          hearts.push({
             x: x,
             y: y,
-            vx: Math.cos(a) * s,
-            vy: Math.sin(a) * s - 0.5,
-            size: Math.random() * 4.8 + 2.2,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.7,
+            size: Math.random() * 6.5 + 4,
             life: 1,
-            decay: Math.random() * 0.02 + 0.014,
-            color: Math.random() > 0.4 ? '#C99B56' : '#C96A7E',
-            isHeart: hearts && Math.random() > 0.55
+            decay: Math.random() * 0.018 + 0.012,
+            color: Math.random() > 0.5 ? '#FF245F' : '#FF6FA5'
           });
         }
       }
 
-      function spawnCelebrationShower() {
-        const count = W < 640 ? 34 : 60;
+      function spawnFinaleRain() {
+        const count = W < 640 ? 32 : 60;
         for (let i = 0; i < count; i++) {
-          const x = Math.random() * W;
-          const y = Math.random() * H * 0.65;
-          bursts.push({
-            x: x,
-            y: y,
-            vx: (Math.random() - 0.5) * 1.8,
-            vy: -Math.random() * 1.4 - 0.3,
-            size: Math.random() * 6 + 3.5,
-            life: 1,
-            decay: Math.random() * 0.011 + 0.007,
-            color: Math.random() > 0.5 ? '#C9546D' : '#D8B888',
-            isHeart: Math.random() > 0.45
-          });
+          spawnHearts(Math.random() * W, Math.random() * H * 0.7, 1);
+          const p = makePetal(Math.random() * W, Math.random() * H * 0.4);
+          petals.push(p);
+          if (petals.length > 55) petals.shift();
         }
       }
 
-      function drawHeartShape(x, y, size, color, alpha) {
+      function drawHeart(x, y, size, color, alpha) {
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.fillStyle = color;
         ctx.beginPath();
-        const topCurve = size * 0.3;
-        ctx.moveTo(x, y + topCurve);
-        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurve);
-        ctx.bezierCurveTo(x - size / 2, y + (size + topCurve) / 2, x, y + (size + topCurve) / 1.4, x, y + size);
-        ctx.bezierCurveTo(x, y + (size + topCurve) / 1.4, x + size / 2, y + (size + topCurve) / 2, x + size / 2, y + topCurve);
-        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurve);
+        const topC = size * 0.3;
+        ctx.moveTo(x, y + topC);
+        ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topC);
+        ctx.bezierCurveTo(x - size / 2, y + (size + topC) / 2, x, y + (size + topC) / 1.4, x, y + size);
+        ctx.bezierCurveTo(x, y + (size + topC) / 1.4, x + size / 2, y + (size + topC) / 2, x + size / 2, y + topC);
+        ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + topC);
         ctx.fill();
         ctx.restore();
       }
 
       let lastTs = 0;
-      function render(ts) {
-        requestAnimationFrame(render);
-        if (!isPageVisible) return;
+      function loop(ts) {
+        requestAnimationFrame(loop);
+        if (!pageVisible) return;
 
         const delta = Math.min(32, ts - lastTs || 16);
         lastTs = ts;
@@ -1121,33 +1504,35 @@
 
         ctx.clearRect(0, 0, W, H);
 
-        // غبار ذهبي ناعم
-        for (let i = 0; i < dust.length; i++) {
-          const d = dust[i];
+        // جسيمات ضوئية وردية وحمراء
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
           if (!reduceMotion) {
-            d.x += d.vx * dt;
-            d.y += d.vy * dt;
-            d.phase += d.speed * dt;
-            if (d.y < -10) d.y = H + 10;
-            if (d.x < -10) d.x = W + 10;
-            if (d.x > W + 10) d.x = -10;
+            s.x += s.vx * dt;
+            s.y += s.vy * dt;
+            s.phase += s.speed * dt;
+            if (s.y < -10) s.y = H + 10;
+            if (s.x < -10) s.x = W + 10;
+            if (s.x > W + 10) s.x = -10;
           }
-          const a = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
+          const a = s.alpha * (0.6 + 0.4 * Math.sin(s.phase));
           ctx.beginPath();
-          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(201, 155, 86, ' + a.toFixed(3) + ')';
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = a;
           ctx.fill();
         }
+        ctx.globalAlpha = 1;
 
-        // بتلات متناثرة
+        // بتلات الورد المتساقطة
         if (!reduceMotion) {
           for (let i = 0; i < petals.length; i++) {
             const p = petals[i];
             p.y += p.vy * dt;
-            p.x += (p.vx + Math.sin(p.y * 0.015) * 0.2) * dt;
+            p.x += (p.vx + Math.sin(p.y * 0.015) * 0.22) * dt;
             p.rot += p.vr * dt;
-            if (p.y > H + 20 || p.x < -30 || p.x > W + 30) {
-              petals[i] = createPetal();
+            if (p.y > H + 25 || p.x < -35 || p.x > W + 35) {
+              petals[i] = makePetal();
             }
             ctx.save();
             ctx.translate(p.x, p.y);
@@ -1155,347 +1540,381 @@
             ctx.globalAlpha = p.alpha;
             ctx.fillStyle = p.color;
             ctx.beginPath();
-            ctx.ellipse(0, 0, p.size * 0.45, p.size, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 0, p.size * 0.48, p.size, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
           }
         }
 
-        // انفجارات التفاعل والقلوب
-        for (let i = bursts.length - 1; i >= 0; i--) {
-          const b = bursts[i];
-          b.x += b.vx * dt;
-          b.y += b.vy * dt;
-          b.vy += 0.025 * dt;
-          b.life -= b.decay * dt;
-          if (b.life <= 0) {
-            bursts.splice(i, 1);
+        // قلوب اللمس والاحتفالات
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          const h = hearts[i];
+          h.x += h.vx * dt;
+          h.y += h.vy * dt;
+          h.vy += 0.026 * dt;
+          h.life -= h.decay * dt;
+          if (h.life <= 0) {
+            hearts.splice(i, 1);
             continue;
           }
-          if (b.isHeart) {
-            drawHeartShape(b.x, b.y, b.size * 1.25, b.color, b.life);
-          } else {
-            ctx.save();
-            ctx.globalAlpha = b.life;
-            ctx.fillStyle = b.color;
-            ctx.beginPath();
-            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
+          drawHeart(h.x, h.y, h.size * 1.25, h.color, h.life);
         }
       }
 
-      initParticles();
-      requestAnimationFrame(render);
+      initFx();
+      requestAnimationFrame(loop);
 
-      /* ================= 3. التفاعل مع اللمس (قلوب صغيرة تتطاير) ================= */
+      // اللمس في أي مكان ينطلق قلوب صغيرة
       let lastTap = 0;
       window.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button') || e.target.closest('.dot')) return;
+        if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.gift-stage')) return;
         const now = Date.now();
-        if (now - lastTap < 140) return;
+        if (now - lastTap < 120) return;
         lastTap = now;
-        spawnBurst(e.clientX, e.clientY, 9, true);
-        if (petals.length < 20) {
-          petals.push(createPetal(e.clientX, e.clientY));
-        }
+        spawnHearts(e.clientX, e.clientY, 7);
       });
 
-      /* ================= 4. الافتتاحية السينمائية (الظرف والختم) ================= */
-      const introScreen = document.getElementById('introScreen');
-      const mainScene = document.getElementById('mainScene');
-      const floatingControls = document.getElementById('floatingControls');
-      const openGiftBtn = document.getElementById('openGiftBtn');
-      const waxSealBtn = document.getElementById('waxSealBtn');
+      /* ================= 3. فتح صندوق الهدية والانتقال السينمائي ================= */
+      const introScene = document.getElementById('introScene');
+      const giftStage = document.getElementById('giftStage');
+      const openBoxBtn = document.getElementById('openBoxBtn');
+      const loveWorld = document.getElementById('loveWorld');
+      const topBar = document.getElementById('topBar');
 
-      let isOpening = false;
-      let hasEnteredMain = false;
+      let introOpened = false;
 
-      function triggerEnvelopeOpening(clientX, clientY) {
-        if (isOpening) return;
-        isOpening = true;
+      function openGiftBox() {
+        if (introOpened) return;
+        introOpened = true;
 
-        const bx = clientX || window.innerWidth / 2;
-        const by = clientY || window.innerHeight / 2;
-        spawnBurst(bx, by, 22, true);
+        const rect = giftStage.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height * 0.45;
+        spawnHearts(cx, cy, 34);
 
-        introScreen.classList.add('is-opening');
-
-        setTimeout(function () {
-          introScreen.classList.add('is-leaving');
-        }, 1250);
+        introScene.classList.add('is-opening');
 
         setTimeout(function () {
-          if (hasEnteredMain) return;
-          hasEnteredMain = true;
-          mainScene.classList.add('is-visible');
-          floatingControls.classList.add('is-visible');
-          startRoseBloom();
-          showMessage(0, false);
-        }, 1850);
+          spawnHearts(cx, cy - 50, 28);
+        }, 450);
+
+        setTimeout(function () {
+          introScene.classList.add('is-leaving');
+        }, 2050);
+
+        setTimeout(function () {
+          loveWorld.classList.add('is-active');
+          topBar.classList.add('is-visible');
+          startHeroRoseBloom();
+          startMessage(0, false);
+        }, 2850);
       }
 
-      openGiftBtn.addEventListener('click', function (e) {
-        const r = openGiftBtn.getBoundingClientRect();
-        triggerEnvelopeOpening(r.left + r.width / 2, r.top + r.height / 2);
+      giftStage.addEventListener('click', openGiftBox);
+      giftStage.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGiftBox();
+        }
       });
+      openBoxBtn.addEventListener('click', openGiftBox);
 
-      waxSealBtn.addEventListener('click', function (e) {
-        const r = waxSealBtn.getBoundingClientRect();
-        triggerEnvelopeOpening(r.left + r.width / 2, r.top + r.height / 2);
-      });
-
-      /* ================= 5. تفتّح الوردة واللمسة العاطفية عند الاكتمال ================= */
-      const roseSvg = document.getElementById('roseSvg');
-      const bloomWhisper = document.getElementById('bloomWhisper');
-      const roseStages = [
-        'stage-stem',
-        'stage-leaves',
-        'stage-calyx',
-        'stage-bud',
-        'stage-outer',
-        'stage-mid',
-        'stage-inner',
-        'stage-core'
-      ];
+      /* ================= 4. تفتّح الوردة المركزية ================= */
+      const heroRoseSvg = document.getElementById('heroRoseSvg');
       let roseTimers = [];
 
-      function resetRose() {
-        roseTimers.forEach(function (t) { clearTimeout(t); });
+      function startHeroRoseBloom() {
+        roseTimers.forEach(clearTimeout);
         roseTimers = [];
-        roseStages.forEach(function (cls) { roseSvg.classList.remove(cls); });
-        bloomWhisper.classList.remove('show');
-      }
+        heroRoseSvg.classList.remove(
+          'rose-bloom-1', 'rose-bloom-2', 'rose-bloom-3',
+          'rose-bloom-4', 'rose-bloom-5', 'rose-bloom-6'
+        );
+        void heroRoseSvg.offsetWidth;
 
-      function startRoseBloom() {
-        resetRose();
-        void roseSvg.offsetWidth;
+        const classes = [
+          'rose-bloom-1', 'rose-bloom-2', 'rose-bloom-3',
+          'rose-bloom-4', 'rose-bloom-5', 'rose-bloom-6'
+        ];
+        const delays = [100, 650, 1200, 1800, 2450, 3100];
 
-        const delays = [100, 600, 1050, 1300, 1750, 2450, 3150, 3750];
-        roseStages.forEach(function (cls, idx) {
-          const timer = setTimeout(function () {
-            roseSvg.classList.add(cls);
+        classes.forEach(function (cls, idx) {
+          const t = setTimeout(function () {
+            heroRoseSvg.classList.add(cls);
           }, delays[idx]);
-          roseTimers.push(timer);
+          roseTimers.push(t);
         });
-
-        // اللمسة العاطفية عند اكتمال تفتّح الوردة
-        const finishTimer = setTimeout(function () {
-          bloomWhisper.classList.add('show');
-          const rect = roseSvg.getBoundingClientRect();
-          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.4, 18, true);
-        }, 4550);
-        roseTimers.push(finishTimer);
       }
 
-      /* ================= 6. نظام الرسائل والمفاجأة الختامية ================= */
-      const messageText = document.getElementById('messageText');
+      /* ================= 5. نظام رسائل الحب الست ================= */
+      const messageCard = document.getElementById('messageCard');
+      const loveMessageText = document.getElementById('loveMessageText');
       const msgCounter = document.getElementById('msgCounter');
-      const cardHeaderLabel = document.getElementById('cardHeaderLabel');
-      const cardTitle = document.getElementById('cardTitle');
-      const progressDots = document.getElementById('progressDots');
+      const msgDots = document.getElementById('msgDots');
+      const prevMsgBtn = document.getElementById('prevMsgBtn');
       const nextMsgBtn = document.getElementById('nextMsgBtn');
 
-      let currentIndex = 0;
-      let isFinale = false;
-      let typeTimer = null;
-      let isSwitching = false;
+      let currentMsg = 0;
+      let typingTimer = null;
+      let switching = false;
+      let completedAllMessages = false;
 
-      function buildDots() {
-        progressDots.innerHTML = '';
+      function buildMessageDots() {
+        msgDots.innerHTML = '';
         MESSAGES.forEach(function (_, idx) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'dot' + (idx === 0 ? ' active' : '');
-          btn.setAttribute('aria-label', 'الرسالة رقم ' + (idx + 1));
-          btn.addEventListener('click', function () {
-            if (isSwitching) return;
-            if (isFinale) exitFinale();
-            showMessage(idx, true);
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'msg-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', 'الرسالة رقم ' + (idx + 1));
+          dot.addEventListener('click', function () {
+            if (switching) return;
+            startMessage(idx, true);
           });
-          progressDots.appendChild(btn);
+          msgDots.appendChild(dot);
         });
       }
 
-      function updateIndicators() {
-        if (isFinale) {
-          msgCounter.textContent = 'الختام';
-          cardHeaderLabel.textContent = 'المفاجأة الختامية';
-          cardTitle.textContent = 'إلى أغلى هدية';
-          messageText.classList.add('final-quote');
-          nextMsgBtn.textContent = 'العودة للرسائل';
-          const dots = progressDots.querySelectorAll('.dot');
-          dots.forEach(function (d) { d.classList.remove('active'); });
+      function updateMessageUI() {
+        msgCounter.textContent = (currentMsg + 1) + ' / ' + MESSAGES.length;
+        const dots = msgDots.querySelectorAll('.msg-dot');
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === currentMsg);
+        });
+        prevMsgBtn.disabled = currentMsg === 0;
+        if (currentMsg === MESSAGES.length - 1) {
+          nextMsgBtn.textContent = 'أكملي المفاجآت ✨';
         } else {
-          msgCounter.textContent = (currentIndex + 1) + ' / ' + MESSAGES.length;
-          cardHeaderLabel.textContent = 'رسالة من القلب';
-          cardTitle.textContent = 'إلى هجورتي';
-          messageText.classList.remove('final-quote');
-          nextMsgBtn.textContent = (currentIndex === MESSAGES.length - 1) ? 'المفاجأة الختامية' : 'رسالة أخرى';
-          const dots = progressDots.querySelectorAll('.dot');
-          dots.forEach(function (d, i) {
-            d.classList.toggle('active', i === currentIndex);
-          });
+          nextMsgBtn.textContent = 'الرسالة التالية ❤️';
         }
       }
 
-      function typeOut(text, isFinal) {
-        clearTimeout(typeTimer);
-        messageText.classList.remove('switching');
-        messageText.classList.toggle('final-quote', !!isFinal);
+      function typeMessage(text) {
+        clearTimeout(typingTimer);
+        loveMessageText.classList.remove('switching');
 
         if (reduceMotion) {
-          messageText.textContent = text;
-          isSwitching = false;
+          loveMessageText.textContent = text;
+          switching = false;
           return;
         }
 
-        messageText.innerHTML = '';
+        loveMessageText.innerHTML = '';
         const span = document.createElement('span');
         const caret = document.createElement('span');
-        caret.className = 'type-caret';
+        caret.className = 'typing-caret';
         caret.setAttribute('aria-hidden', 'true');
-        messageText.appendChild(span);
-        messageText.appendChild(caret);
+        loveMessageText.appendChild(span);
+        loveMessageText.appendChild(caret);
 
         let i = 0;
         function step() {
           if (i < text.length) {
             span.textContent += text.charAt(i);
             i++;
-            typeTimer = setTimeout(step, 36);
+            typingTimer = setTimeout(step, 38);
           } else {
-            isSwitching = false;
+            switching = false;
           }
         }
         step();
       }
 
-      function showMessage(index, withBurst) {
-        if (isSwitching) return;
-        isFinale = false;
-        mainScene.classList.remove('finale-active');
-        currentIndex = (index + MESSAGES.length) % MESSAGES.length;
-        updateIndicators();
+      function startMessage(index, withBurst) {
+        if (switching) return;
+        switching = true;
+        currentMsg = (index + MESSAGES.length) % MESSAGES.length;
+        updateMessageUI();
 
         if (withBurst) {
-          const rect = messageText.getBoundingClientRect();
-          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
+          const r = messageCard.getBoundingClientRect();
+          spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 11);
         }
 
         if (reduceMotion) {
-          typeOut(MESSAGES[currentIndex], false);
+          typeMessage(MESSAGES[currentMsg]);
           return;
         }
 
-        isSwitching = true;
-        clearTimeout(typeTimer);
-        messageText.classList.add('switching');
+        clearTimeout(typingTimer);
+        loveMessageText.classList.add('switching');
         setTimeout(function () {
-          typeOut(MESSAGES[currentIndex], false);
-        }, 200);
+          typeMessage(MESSAGES[currentMsg]);
+        }, 210);
       }
 
-      function showFinale() {
-        if (isSwitching) return;
-        isSwitching = true;
-        isFinale = true;
+      prevMsgBtn.addEventListener('click', function () {
+        startMessage(currentMsg - 1, true);
+      });
 
-        mainScene.classList.add('finale-active');
-        updateIndicators();
-        startRoseBloom();
-        spawnCelebrationShower();
+      nextMsgBtn.addEventListener('click', function () {
+        const r = nextMsgBtn.getBoundingClientRect();
+        spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 10);
 
-        // رشة احتفالية ثانية
-        setTimeout(function () {
-          spawnCelebrationShower();
-        }, 700);
-
-        clearTimeout(typeTimer);
-        messageText.classList.add('switching');
-        setTimeout(function () {
-          typeOut(FINALE_QUOTE, true);
-        }, 240);
-      }
-
-      function exitFinale() {
-        isFinale = false;
-        mainScene.classList.remove('finale-active');
-        showMessage(0, true);
-      }
-
-      nextMsgBtn.addEventListener('click', function (e) {
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
-
-        if (isFinale) {
-          exitFinale();
-          return;
-        }
-
-        if (currentIndex >= MESSAGES.length - 1) {
-          showFinale();
+        if (currentMsg < MESSAGES.length - 1) {
+          startMessage(currentMsg + 1, false);
         } else {
-          showMessage(currentIndex + 1, false);
+          completedAllMessages = true;
+          spawnHearts(window.innerWidth / 2, window.innerHeight * 0.45, 26);
+          document.getElementById('secondSurpriseSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       });
 
-      document.getElementById('replayRoseBtn').addEventListener('click', function (e) {
-        startRoseBloom();
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, true);
-      });
+      // دعم السحب باللمس للرسائل
+      let touchStartX = 0;
+      let touchStartY = 0;
+      messageCard.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
 
-      /* ================= 7. الهمسة السرية ================= */
-      const secretModal = document.getElementById('secretModal');
-      const secretBtn = document.getElementById('secretBtn');
-      const closeSecretBtn = document.getElementById('closeSecretBtn');
-
-      function openSecret() {
-        secretModal.classList.add('is-open');
-        closeSecretBtn.focus();
-      }
-
-      function closeSecret() {
-        secretModal.classList.remove('is-open');
-        secretBtn.focus();
-      }
-
-      secretBtn.addEventListener('click', openSecret);
-      closeSecretBtn.addEventListener('click', closeSecret);
-      secretModal.addEventListener('click', function (e) {
-        if (e.target === secretModal) closeSecret();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && secretModal.classList.contains('is-open')) {
-          closeSecret();
+      messageCard.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) {
+            startMessage(currentMsg + 1, true);
+          } else {
+            startMessage(currentMsg - 1, true);
+          }
         }
+      }, { passive: true });
+
+      /* ================= 6. صندوق المفاجأة الثانية ================= */
+      const secondBoxBtn = document.getElementById('secondBoxBtn');
+      const secretReveal = document.getElementById('secretReveal');
+
+      secondBoxBtn.addEventListener('click', function () {
+        const isOpen = secretReveal.classList.contains('is-revealed');
+        if (isOpen) return;
+
+        secretReveal.classList.add('is-revealed');
+        secondBoxBtn.setAttribute('aria-expanded', 'true');
+        secondBoxBtn.style.transform = 'scale(0.95)';
+        setTimeout(function () {
+          secondBoxBtn.style.transform = '';
+        }, 220);
+
+        const r = secondBoxBtn.getBoundingClientRect();
+        spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 24);
       });
 
-      /* ================= 8. الموسيقى الاختيارية (ملف أو نغمة مولدة) ================= */
-      const musicToggleBtn = document.getElementById('musicToggleBtn');
-      const musicBtnLabel = document.getElementById('musicBtnLabel');
+      /* ================= 7. معرض الذكريات (اختيار صور من الجهاز) ================= */
+      const memoryFrames = document.querySelectorAll('.memory-frame');
+      memoryFrames.forEach(function (frame) {
+        const input = frame.querySelector('.frame-input');
+        const img = frame.querySelector('img');
+
+        input.addEventListener('change', function () {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) return;
+
+          const url = URL.createObjectURL(file);
+          img.src = url;
+          frame.classList.add('has-photo');
+
+          const r = frame.getBoundingClientRect();
+          spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 12);
+        });
+      });
+
+      /* ================= 8. المشهد الختامي الكبير ================= */
+      const finalQuoteText = document.getElementById('finalQuoteText');
+      const replayFinaleBtn = document.getElementById('replayFinaleBtn');
+      const backToMessagesBtn = document.getElementById('backToMessagesBtn');
+      const finaleSection = document.getElementById('finaleSection');
+
+      let finaleTimer = null;
+      let finaleTriggered = false;
+
+      function playFinale() {
+        clearTimeout(finaleTimer);
+        finaleTriggered = true;
+        spawnFinaleRain();
+        setTimeout(spawnFinaleRain, 650);
+
+        if (reduceMotion) {
+          finalQuoteText.textContent = FINAL_QUOTE;
+          return;
+        }
+
+        finalQuoteText.innerHTML = '';
+        const span = document.createElement('span');
+        const caret = document.createElement('span');
+        caret.className = 'typing-caret';
+        caret.setAttribute('aria-hidden', 'true');
+        finalQuoteText.appendChild(span);
+        finalQuoteText.appendChild(caret);
+
+        let i = 0;
+        function typeNextChar() {
+          if (i < FINAL_QUOTE.length) {
+            span.textContent += FINAL_QUOTE.charAt(i);
+            i++;
+            finaleTimer = setTimeout(typeNextChar, 46);
+          }
+        }
+        typeNextChar();
+      }
+
+      // تشغيل المشهد الختامي تلقائياً عند الوصول إليه
+      const finaleObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !finaleTriggered) {
+            playFinale();
+          }
+        });
+      }, { threshold: 0.4 });
+
+      finaleObserver.observe(finaleSection);
+
+      replayFinaleBtn.addEventListener('click', function () {
+        playFinale();
+        const r = replayFinaleBtn.getBoundingClientRect();
+        spawnHearts(r.left + r.width / 2, r.top + r.height / 2, 18);
+      });
+
+      backToMessagesBtn.addEventListener('click', function () {
+        document.getElementById('messagesJourney').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      /* ================= 9. ظهور العناصر تدريجياً أثناء التمرير ================= */
+      const revealElements = document.querySelectorAll('.reveal-on-scroll');
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealElements.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      /* ================= 10. الموسيقى الاختيارية (بدون تشغيل تلقائي) ================= */
+      const musicBtn = document.getElementById('musicBtn');
+      const musicBtnText = document.getElementById('musicBtnText');
+      const audioUploadInput = document.getElementById('audioUploadInput');
       const bgAudio = document.getElementById('bgAudio');
-      let isMusicOn = false;
+
+      let musicPlaying = false;
       let audioCtx = null;
-      let musicInterval = null;
+      let synthInterval = null;
 
-      function playSynthRomanticNote() {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
+      function startSynthMusic() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        // نغمة هادئة رومانسية (أربيجيو حالم)
         const notes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
-        let step = 0;
+        let idx = 0;
 
-        function playNote(freq) {
+        function playTone(freq) {
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1503,56 +1922,68 @@
           osc.frequency.setValueAtTime(freq, now);
 
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+          gain.gain.exponentialRampToValueAtTime(0.04, now + 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
 
           osc.connect(gain);
           gain.connect(audioCtx.destination);
-
           osc.start(now);
-          osc.stop(now + 1.5);
+          osc.stop(now + 1.55);
         }
 
-        playNote(notes[step % notes.length]);
-        step++;
-        musicInterval = setInterval(function () {
-          playNote(notes[step % notes.length]);
-          step++;
-        }, 620);
+        playTone(notes[idx % notes.length]);
+        idx++;
+        synthInterval = setInterval(function () {
+          playTone(notes[idx % notes.length]);
+          idx++;
+        }, 640);
       }
 
       function stopSynthMusic() {
-        if (musicInterval) {
-          clearInterval(musicInterval);
-          musicInterval = null;
+        if (synthInterval) {
+          clearInterval(synthInterval);
+          synthInterval = null;
         }
       }
 
-      musicToggleBtn.addEventListener('click', function () {
-        if (!isMusicOn) {
-          isMusicOn = true;
-          musicToggleBtn.setAttribute('aria-pressed', 'true');
-          musicBtnLabel.textContent = 'إيقاف الموسيقى';
-
-          // نحاول تشغيل music.mp3 إن وجد، وإلا نستخدم النغمة الهادئة
-          const playPromise = bgAudio.play();
-          if (playPromise && typeof playPromise.then === 'function') {
-            playPromise.catch(function () {
-              playSynthRomanticNote();
-            });
+      musicBtn.addEventListener('click', function () {
+        if (!musicPlaying) {
+          if (bgAudio.src) {
+            const p = bgAudio.play();
+            if (p && p.catch) {
+              p.catch(function () {
+                startSynthMusic();
+              });
+            }
           } else {
-            playSynthRomanticNote();
+            startSynthMusic();
           }
+          musicPlaying = true;
+          musicBtn.setAttribute('aria-pressed', 'true');
+          musicBtnText.textContent = 'إيقاف الموسيقى';
         } else {
-          isMusicOn = false;
-          musicToggleBtn.setAttribute('aria-pressed', 'false');
-          musicBtnLabel.textContent = 'موسيقى هادئة';
           bgAudio.pause();
           stopSynthMusic();
+          musicPlaying = false;
+          musicBtn.setAttribute('aria-pressed', 'false');
+          musicBtnText.textContent = 'تشغيل الموسيقى';
         }
       });
 
-      buildDots();
+      audioUploadInput.addEventListener('change', function () {
+        const file = audioUploadInput.files && audioUploadInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        bgAudio.src = url;
+        bgAudio.play().catch(function () {});
+        stopSynthMusic();
+        musicPlaying = true;
+        musicBtn.setAttribute('aria-pressed', 'true');
+        musicBtnText.textContent = 'إيقاف الموسيقى';
+      });
+
+      // بناء نقاط الرسائل أول مرة
+      buildMessageDots();
     })();
   </script>
 </body>
