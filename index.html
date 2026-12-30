@@ -1,9 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAJORTI — عالم من الحب ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --c-dark: #160610;
+      --c-burgundy: #37091F;
+      --c-ruby: #D90F4F;
+      --c-bright: #FF245F;
+      --c-pink: #FF6FA5;
+      --c-lightpink: #FFC2D8;
+      --c-white: #FFF3F7;
+      --glass-bg: rgba(55, 9, 31, 0.72);
+      --glass-border: rgba(255, 111, 165, 0.45);
+      --glow-strong: 0 0 28px rgba(255, 36, 95, 0.65), 0 0 65px rgba(255, 111, 165, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; min-height: 100%; overflow-x: hidden; scroll-behavior: smooth;
+      background: var(--c-dark); color: var(--c-white);
+      font-family: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    .bg-base {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(217, 15, 79, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 15% 55%, rgba(255, 36, 95, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(255, 111, 165, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #2A0718 0%, var(--c-burgundy) 40%, var(--c-dark) 100%);
+    }
+
+    #ambientCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+    /* ===== شريط التقدم ===== */
+    .progress-rail {
+      position: fixed; top: 50%; right: 14px; transform: translateY(-50%); z-index: 60;
+      display: flex; flex-direction: column; gap: 12px; padding: 12px 8px; border-radius: 999px;
+      background: rgba(22, 6, 16, 0.78); border: 1px solid rgba(255, 111, 165, 0.34);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none; transition: opacity 0.8s ease;
+    }
+    .progress-rail.is-visible { opacity: 1; pointer-events: auto; }
+    .rail-dot {
+      position: relative; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--c-pink);
+      background: transparent; cursor: pointer; padding: 0; transition: all 0.3s ease;
+    }
+    .rail-dot:hover { transform: scale(1.25); border-color: var(--c-white); }
+    .rail-dot.active { background: var(--c-bright); border-color: var(--c-lightpink); box-shadow: 0 0 14px var(--c-bright); transform: scale(1.3); }
+    .rail-dot::after {
+      content: attr(data-label); position: absolute; right: 22px; top: 50%; transform: translateY(-50%) translateX(6px);
+      white-space: nowrap; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(22, 6, 16, 0.92); border: 1px solid var(--glass-border); color: var(--c-lightpink);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .rail-dot:hover::after, .rail-dot:focus-visible::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+    .top-reset-btn {
+      position: fixed; top: 16px; left: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--glass-border);
+      background: rgba(22, 6, 16, 0.82); color: var(--c-lightpink); font-family: 'Tajawal', sans-serif;
+      font-size: 0.84rem; font-weight: 500; cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(255, 36, 95, 0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.6s ease;
+      opacity: 0; pointer-events: none;
+    }
+    .top-reset-btn.is-visible { opacity: 1; pointer-events: auto; }
+    .top-reset-btn:hover, .top-reset-btn:focus-visible {
+      transform: translateY(-2px); border-color: var(--c-bright); color: var(--c-white);
+      box-shadow: 0 8px 24px rgba(255, 36, 95, 0.4); outline: none;
+    }
+    .top-reset-btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+    /* ===== افتتاحية صندوق الهدية ===== */
+    #introScene {
+      position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px;
+      background: radial-gradient(circle at 50% 46%, rgba(217, 15, 79, 0.42) 0%, rgba(55, 9, 31, 0.95) 46%, var(--c-dark) 100%);
+      transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1), transform 1.15s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    #introScene.is-leaving { opacity: 0; transform: scale(1.18); pointer-events: none; }
+    .intro-heading { text-align: center; margin-bottom: 24px; z-index: 4; }
+    .intro-heading .tiny-label { font-size: 0.84rem; letter-spacing: 4px; color: var(--c-lightpink); margin-bottom: 8px; text-shadow: 0 0 12px rgba(255, 111, 165, 0.7); }
+    .intro-heading h1 {
+      font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: clamp(2.7rem, 10vw, 4.8rem);
+      line-height: 1.18; color: var(--c-white);
+      text-shadow: 0 0 20px rgba(255, 36, 95, 0.9), 0 0 52px rgba(217, 15, 79, 0.75);
+    }
+    .gift-stage {
+      position: relative; width: min(88vw, 340px); height: 300px; display: flex; align-items: flex-end;
+      justify-content: center; cursor: pointer; perspective: 1000px; z-index: 4;
+      animation: boxBreath 3.4s ease-in-out infinite;
+    }
+    @keyframes boxBreath { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.015); } }
+    .box-halo {
+      position: absolute; bottom: 30px; width: 290px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 111, 165, 0.65) 0%, rgba(255, 36, 95, 0.28) 48%, transparent 72%);
+      filter: blur(14px); pointer-events: none; animation: haloPulse 3.2s ease-in-out infinite;
+    }
+    @keyframes haloPulse { 0%, 100% { transform: scale(0.95); opacity: 0.78; } 50% { transform: scale(1.1); opacity: 1; } }
+    .light-burst {
+      position: absolute; bottom: 112px; width: 24px; height: 24px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF3F7 0%, #FFC2D8 28%, #FF245F 62%, transparent 100%);
+      opacity: 0; transform: scale(0.2); pointer-events: none; z-index: 7;
+    }
+    #introScene.is-opening .light-burst { animation: burstBeam 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes burstBeam { 0% { opacity: 0; transform: scale(0.2); } 30% { opacity: 1; transform: scale(9); } 100% { opacity: 0; transform: scale(16); } }
+    .emerging-note {
+      position: absolute; bottom: 108px; width: 86%;
+      background: linear-gradient(145deg, #6A123A 0%, var(--c-burgundy) 100%);
+      border: 1px solid var(--c-pink); border-radius: 14px; padding: 14px;
+      text-align: center; font-family: 'Aref Ruqaa', serif; font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+      color: var(--c-white); box-shadow: 0 0 32px rgba(255, 36, 95, 0.75), inset 0 0 18px rgba(255, 194, 216, 0.25);
+      z-index: 6; opacity: 0; transform: translateY(42px) scale(0.7);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, opacity 0.75s ease 0.4s; pointer-events: none;
+    }
+    #introScene.is-opening .emerging-note { opacity: 1; transform: translateY(-140px) scale(1); }
+    .gift-box { position: relative; width: 216px; height: 164px; z-index: 3; }
+    .box-body {
+      position: absolute; bottom: 0; width: 100%; height: 138px; border-radius: 12px;
+      background: linear-gradient(135deg, #FF245F 0%, #D90F4F 38%, #8A0B33 74%, #37091F 100%);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), inset 0 2px 12px rgba(255, 194, 216, 0.4), inset 0 -20px 32px rgba(22, 6, 16, 0.7);
+      border: 1px solid rgba(255, 194, 216, 0.35); overflow: hidden;
+    }
+    .box-ribbon-v {
+      position: absolute; left: 50%; top: 0; width: 34px; height: 100%; transform: translateX(-50%);
+      background: linear-gradient(90deg, #D90F4F, #FFC2D8 45%, #FF6FA5 70%, #D90F4F);
+      box-shadow: 0 0 16px rgba(255, 194, 216, 0.6);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .box-ribbon-h {
+      position: absolute; top: 42%; left: 0; width: 100%; height: 28px;
+      background: linear-gradient(180deg, #FFC2D8, #FF6FA5 50%, #D90F4F);
+      box-shadow: 0 0 16px rgba(255, 194, 216, 0.6);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .box-lid {
+      position: absolute; top: 2px; left: -8px; width: calc(100% + 16px); height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, #FF6FA5 0%, #D90F4F 44%, #5A0F32 100%);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 2px 10px rgba(255, 243, 247, 0.45);
+      border: 1px solid rgba(255, 194, 216, 0.5); z-index: 4; transform-origin: right bottom;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .box-bow {
+      position: absolute; top: -38px; left: 50%; transform: translateX(-50%); width: 116px; height: 72px; z-index: 5;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      filter: drop-shadow(0 0 14px rgba(255, 111, 165, 0.85));
+    }
+    #introScene.is-opening .box-ribbon-v { transform: translateX(-50%) translateY(-75px) scaleY(0.15); opacity: 0; }
+    #introScene.is-opening .box-ribbon-h { transform: translateX(-150px) rotate(-16deg); opacity: 0; }
+    #introScene.is-opening .box-bow { transform: translateX(-50%) translateY(-100px) rotate(-24deg) scale(1.18); opacity: 0; }
+    #introScene.is-opening .box-lid { transform: translateY(-92px) translateX(-18px) rotate(-24deg); }
+    .open-hint-btn {
+      margin-top: 26px; padding: 15px 36px; border-radius: 999px; border: 1px solid var(--c-lightpink);
+      background: linear-gradient(135deg, var(--c-bright) 0%, var(--c-ruby) 55%, var(--c-burgundy) 100%);
+      color: var(--c-white); font-family: 'Tajawal', sans-serif; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+      box-shadow: var(--glow-strong); transition: transform 0.28s ease, box-shadow 0.28s ease, opacity 0.5s ease;
+      animation: btnHeartBeat 2.4s ease-in-out infinite; z-index: 5;
+    }
+    @keyframes btnHeartBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    .open-hint-btn:hover, .open-hint-btn:focus-visible { transform: translateY(-2px) scale(1.05); box-shadow: 0 0 42px rgba(255, 36, 95, 0.9); outline: none; }
+    #introScene.is-opening .open-hint-btn { opacity: 0; pointer-events: none; transform: translateY(14px); }
+
+    /* ===== العالم الرئيسي ===== */
+    #loveWorld { position: relative; z-index: 5; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 1.2s ease; }
+    #loveWorld.is-active { opacity: 1; visibility: visible; }
+
+    .garden-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .garden-tree { position: absolute; width: clamp(150px, 28vw, 320px); opacity: 0.35; filter: drop-shadow(0 0 26px rgba(255, 36, 95, 0.55)); }
+    .garden-tree.t1 { bottom: -20px; left: -40px; transform: rotate(-10deg); }
+    .garden-tree.t2 { bottom: -30px; right: -50px; transform: rotate(12deg); }
+    .garden-tree.t3 { top: 12%; left: -60px; width: clamp(110px, 20vw, 220px); opacity: 0.22; transform: rotate(25deg); }
+    .garden-tree.t4 { top: 8%; right: -55px; width: clamp(110px, 20vw, 220px); opacity: 0.22; transform: rotate(-25deg); }
+
+    .chapter { position: relative; width: min(1140px, 100%); margin: 0 auto; padding: clamp(56px, 9vw, 96px) clamp(18px, 4vw, 38px); z-index: 6; }
+
+    .hero-world { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .hero-title {
+      font-family: 'Aref Ruqaa', 'Amiri', serif; font-size: clamp(3.4rem, 13vw, 6.8rem); line-height: 1.12; color: var(--c-white);
+      text-shadow: 0 0 22px rgba(255, 36, 95, 0.95), 0 0 60px rgba(217, 15, 79, 0.8), 0 0 110px rgba(255, 111, 165, 0.5);
+      margin-bottom: 12px; animation: heroTitlePulse 3.6s ease-in-out infinite;
+    }
+    @keyframes heroTitlePulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.028); } }
+    .hero-subtitle { font-size: clamp(1.1rem, 4.2vw, 1.5rem); line-height: 1.9; color: var(--c-lightpink); max-width: 640px; margin-bottom: 10px; text-shadow: 0 0 16px rgba(255, 36, 95, 0.65); }
+    .meet-date-line { font-size: 0.98rem; color: var(--c-lightpink); margin-bottom: 18px; }
+    .date-pill { display: inline-block; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(22, 6, 16, 0.65); color: var(--c-white); font-weight: 700; }
+
+    .hero-centerpiece { position: relative; width: min(80vw, 360px); height: min(88vw, 390px); display: flex; align-items: center; justify-content: center; margin: 4px auto 18px; }
+    .heart-halo { position: absolute; width: 78%; height: 78%; top: 20%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 36, 95, 0.7) 0%, rgba(217, 15, 79, 0.3) 44%, transparent 72%); filter: blur(12px); animation: heartHaloPulse 2.8s ease-in-out infinite; pointer-events: none; }
+    @keyframes heartHaloPulse { 0%, 100% { transform: scale(0.95); opacity: 0.75; } 50% { transform: scale(1.09); opacity: 1; } }
+    .glowing-heart-main { position: absolute; width: 84%; height: 84%; top: 10%; opacity: 0.9; animation: heartFloat 4.6s ease-in-out infinite; filter: drop-shadow(0 0 26px rgba(255, 36, 95, 0.95)); }
+    @keyframes heartFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-9px) scale(1.04); } }
+    .rose-svg { position: relative; width: 100%; height: 100%; z-index: 2; overflow: visible; filter: drop-shadow(0 18px 32px rgba(22, 6, 16, 0.7)); }
+
+    .petal, .stem-part { opacity: 0; transform-box: fill-box; transform-origin: center bottom; transition: opacity 0.9s ease, transform 1.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .stem-part { transform-origin: bottom center; transform: scaleY(0); }
+    .leaf-l { transform-origin: right center; transform: scale(0) rotate(-16deg); }
+    .leaf-r { transform-origin: left center; transform: scale(0) rotate(16deg); }
+    .petal-outer { transform-origin: 50% 82%; transform: scale(0.18); }
+    .petal-mid { transform-origin: 50% 82%; transform: scale(0.1); }
+    .petal-inner { transform-origin: 50% 82%; transform: scale(0.05); }
+    .petal-core { transform-origin: center; transform: scale(0); }
+    .bloom-1 .stem-part { opacity: 1; transform: scaleY(1); }
+    .bloom-2 .leaf-l, .bloom-2 .leaf-r { opacity: 1; transform: scale(1) rotate(0deg); }
+    .bloom-3 .petal-outer { opacity: 1; transform: scale(1); }
+    .bloom-4 .petal-mid { opacity: 1; transform: scale(1); }
+    .bloom-5 .petal-inner { opacity: 1; transform: scale(1); }
+    .bloom-6 .petal-core { opacity: 1; transform: scale(1); }
+
+    .scroll-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(55, 9, 31, 0.72); color: var(--c-lightpink); font-family: 'Tajawal', sans-serif; font-size: 0.98rem; cursor: pointer; text-decoration: none; margin-top: 8px; box-shadow: 0 0 20px rgba(255, 36, 95, 0.3); transition: all 0.25s ease; }
+    .scroll-btn:hover { border-color: var(--c-bright); color: var(--c-white); transform: translateY(3px); box-shadow: 0 0 28px rgba(255, 36, 95, 0.6); }
+
+    /* ===== رحلة الرسائل ===== */
+    #messagesJourney { display: flex; flex-direction: column; align-items: center; }
+    .section-header { text-align: center; margin-bottom: 28px; }
+    .section-eyebrow { font-size: 0.86rem; letter-spacing: 3px; color: var(--c-pink); margin-bottom: 6px; text-shadow: 0 0 12px rgba(255, 111, 165, 0.55); }
+    .section-title { font-family: 'Aref Ruqaa', serif; font-size: clamp(2rem, 6.2vw, 2.9rem); color: var(--c-white); text-shadow: 0 0 20px rgba(255, 36, 95, 0.7); }
+
+    .letter-stage { position: relative; width: min(94vw, 660px); margin: 0 auto; perspective: 1200px; }
+    .envelope-back { position: relative; width: 100%; border-radius: 22px; background: linear-gradient(155deg, rgba(90, 15, 50, 0.85) 0%, rgba(55, 9, 31, 0.95) 55%, rgba(22, 6, 16, 0.98) 100%); border: 1px solid rgba(255, 111, 165, 0.45); box-shadow: 0 26px 68px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 36, 95, 0.25), inset 0 1px 0 rgba(255, 194, 216, 0.35); padding: 16px; overflow: hidden; touch-action: pan-y; }
+    .envelope-flap-top { position: absolute; top: 0; left: 0; width: 100%; height: 54px; background: linear-gradient(180deg, rgba(255, 36, 95, 0.38), transparent); clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+    .letter-sheet { position: relative; border-radius: 16px; background: radial-gradient(circle at 50% 0%, rgba(255, 36, 95, 0.24), transparent 56%), linear-gradient(170deg, rgba(106, 18, 58, 0.78) 0%, rgba(55, 9, 31, 0.94) 60%, rgba(22, 6, 16, 0.98) 100%); border: 1px solid rgba(255, 194, 216, 0.35); padding: clamp(24px, 5vw, 40px) clamp(18px, 4vw, 34px); text-align: center; box-shadow: inset 0 0 30px rgba(255, 111, 165, 0.12); animation: letterBreathe 4.2s ease-in-out infinite; }
+    @keyframes letterBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .wax-heart-badge { width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FF6FA5, #D90F4F 60%, #5A0F32); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(255, 36, 95, 0.75), inset 0 2px 4px rgba(255, 243, 247, 0.4); }
+    .wax-heart-badge svg { width: 22px; height: 22px; fill: var(--c-white); }
+    .msg-top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 0.88rem; color: var(--c-lightpink); }
+    .msg-counter { padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(255, 194, 216, 0.45); background: rgba(22, 6, 16, 0.6); color: var(--c-white); font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: 0 0 12px rgba(255, 36, 95, 0.35); }
+    .msg-box { min-height: 120px; display: flex; align-items: center; justify-content: center; padding: 8px 4px 16px; }
+    .love-message-text { font-family: 'Aref Ruqaa', serif; font-size: clamp(1.36rem, 5.3vw, 1.92rem); line-height: 1.95; color: var(--c-white); text-shadow: 0 0 16px rgba(255, 36, 95, 0.6); transition: opacity 0.3s ease, transform 0.3s ease; user-select: text; }
+    .love-message-text.switching { opacity: 0; transform: translateY(10px) scale(0.98); }
+    .typing-caret { display: inline-block; width: 3px; height: 1.05em; background: var(--c-pink); margin-right: 5px; vertical-align: -0.12em; box-shadow: 0 0 10px var(--c-bright); animation: caretBlink 0.85s steps(1) infinite; }
+    @keyframes caretBlink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .msg-dots { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 22px; }
+    .msg-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--c-pink); background: transparent; cursor: pointer; padding: 0; transition: all 0.3s ease; }
+    .msg-dot.active { background: var(--c-bright); border-color: var(--c-lightpink); box-shadow: 0 0 12px var(--c-bright); transform: scale(1.3); }
+    .msg-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-glow { font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 700; padding: 13px 26px; border-radius: 999px; border: 1px solid var(--c-lightpink); background: linear-gradient(135deg, var(--c-bright) 0%, var(--c-ruby) 58%, var(--c-burgundy) 100%); color: var(--c-white); cursor: pointer; box-shadow: 0 8px 24px rgba(255, 36, 95, 0.48); transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease; }
+    .btn-glow:hover, .btn-glow:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(255, 36, 95, 0.75); outline: none; }
+    .btn-glow:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-outline { font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 500; padding: 13px 24px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(22, 6, 16, 0.58); color: var(--c-lightpink); cursor: pointer; transition: all 0.25s ease; }
+    .btn-outline:hover, .btn-outline:focus-visible { border-color: var(--c-bright); color: var(--c-white); background: rgba(217, 15, 79, 0.26); transform: translateY(-2px); outline: none; }
+    .swipe-note { font-size: 0.82rem; color: var(--c-pink); margin-top: 14px; opacity: 0.88; }
+
+    /* ===== القلوب السبعة ===== */
+    #sevenHeartsSection { text-align: center; }
+    .hearts-cluster { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(16px, 3.5vw, 30px); max-width: 900px; margin: 30px auto 0; padding: 12px; }
+    .love-heart-btn { position: relative; border: none; background: transparent; cursor: pointer; padding: 8px; display: flex; flex-direction: column; align-items: center; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); filter: drop-shadow(0 0 14px rgba(255, 36, 95, 0.65)); }
+    .love-heart-btn:hover, .love-heart-btn:focus-visible { transform: translateY(-6px) scale(1.08); outline: none; }
+    .love-heart-btn.is-open { transform: scale(1.16) translateY(-8px); z-index: 10; filter: drop-shadow(0 0 28px rgba(255, 194, 216, 0.95)); }
+    .love-heart-btn svg { display: block; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .love-heart-btn.is-open svg { transform: scale(1.12) rotate(-4deg); }
+    .heart-size-1 svg { width: 86px; height: 86px; }
+    .heart-size-2 svg { width: 112px; height: 112px; }
+    .heart-size-3 svg { width: 96px; height: 96px; }
+    .heart-size-4 svg { width: 78px; height: 78px; }
+    .heart-size-5 svg { width: 104px; height: 104px; }
+    .heart-size-6 svg { width: 90px; height: 90px; }
+    .heart-size-7 svg { width: 118px; height: 118px; }
+    .heart-phrase-bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%) translateY(10px) scale(0.9); width: min(78vw, 250px); padding: 12px 14px; border-radius: 16px; background: linear-gradient(155deg, rgba(106, 18, 58, 0.96), rgba(55, 9, 31, 0.98)); border: 1px solid var(--c-lightpink); color: var(--c-white); font-family: 'Aref Ruqaa', serif; font-size: 1.05rem; line-height: 1.7; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(255, 36, 95, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); z-index: 15; }
+    .love-heart-btn.is-open .heart-phrase-bubble { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .opened-count-note { margin-top: 24px; font-size: 0.95rem; color: var(--c-lightpink); }
+
+    /* ===== سماء الأمنيات ===== */
+    #skyWishesSection { text-align: center; }
+    .sky-stage { position: relative; width: min(100%, 960px); height: clamp(420px, 64vh, 560px); margin: 20px auto 0; border-radius: 28px; overflow: hidden; border: 1px solid rgba(255, 111, 165, 0.42); background: radial-gradient(circle at 50% 45%, rgba(217, 15, 79, 0.34) 0%, rgba(55, 9, 31, 0.88) 55%, rgba(22, 6, 16, 0.98) 100%); box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65), 0 0 48px rgba(255, 36, 95, 0.28), inset 0 0 40px rgba(255, 194, 216, 0.12); }
+    #skyCanvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+    .sky-hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 7px 18px; border-radius: 999px; background: rgba(22, 6, 16, 0.78); border: 1px solid rgba(255, 194, 216, 0.35); color: var(--c-lightpink); font-size: 0.86rem; pointer-events: none; white-space: nowrap; transition: opacity 0.6s ease; }
+    .sky-hint.is-hidden { opacity: 0; }
+    .sky-controls { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    /* ===== نبض القلب ===== */
+    #heartbeatSection { text-align: center; }
+    .heartbeat-stage { position: relative; width: min(80vw, 360px); height: 330px; margin: 10px auto 0; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: pointer; user-select: none; }
+    .heartbeat-svg { width: 180px; height: 180px; overflow: visible; filter: drop-shadow(0 0 26px rgba(255, 36, 95, 0.85)); animation: heartbeatPulse 0.83s ease-in-out infinite; z-index: 2; }
+    @keyframes heartbeatPulse { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(0.98); } 45% { transform: scale(1.06); } 60% { transform: scale(1); } }
+    .hold-progress-svg { position: absolute; width: 230px; height: 230px; z-index: 3; pointer-events: none; transform: rotate(-90deg); }
+    .hold-track { fill: none; stroke: rgba(255, 194, 216, 0.22); stroke-width: 4; }
+    .hold-fill { fill: none; stroke: #FF245F; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 339.29; stroke-dashoffset: 339.29; filter: drop-shadow(0 0 8px #FF245F); }
+    .heartbeat-stage.is-holding .heartbeat-svg { animation-duration: 0.42s; }
+    .heartbeat-counter { font-family: 'Tajawal', sans-serif; font-size: 1.05rem; color: var(--c-lightpink); margin-top: 8px; }
+    .heartbeat-counter b { color: var(--c-white); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+    .hold-hint { font-size: 0.86rem; color: var(--c-pink); margin-top: 6px; }
+    .heartbeat-secret { margin-top: 14px; font-family: 'Aref Ruqaa', serif; font-size: 1.35rem; color: var(--c-white); text-shadow: 0 0 18px rgba(255, 36, 95, 0.8); min-height: 36px; opacity: 0; transform: translateY(8px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .heartbeat-secret.show { opacity: 1; transform: translateY(0); }
+    .ecg-svg { position: absolute; bottom: 6px; left: 0; width: 100%; height: 60px; pointer-events: none; opacity: 0.85; }
+    .ecg-path { fill: none; stroke: #FF6FA5; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900; animation: ecgDraw 1.1s linear infinite; filter: drop-shadow(0 0 6px #FF245F); }
+    @keyframes ecgDraw { to { stroke-dashoffset: 0; } }
+
+    /* ===== القلم ===== */
+    #penSection { text-align: center; }
+    .pen-stage { position: relative; width: min(94vw, 660px); height: 300px; margin: 10px auto 0; border-radius: 24px; border: 1px solid rgba(255, 111, 165, 0.4); background: radial-gradient(circle at 50% 35%, rgba(217, 15, 79, 0.28), rgba(55, 9, 31, 0.86) 60%, rgba(22, 6, 16, 0.98)); box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 194, 216, 0.12); overflow: hidden; }
+    .pen-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #penText { font-family: 'Aref Ruqaa', serif; font-weight: 700; fill: transparent; stroke: #FFC2D8; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 2400; stroke-dashoffset: 2400; transition: stroke-dashoffset 3s cubic-bezier(0.4, 0, 0.2, 1), fill 1s ease 3s, stroke 1s ease 3s; }
+    .pen-stage.is-writing #penText { stroke-dashoffset: 0; fill: #FFF3F7; stroke: rgba(255, 194, 216, 0.35); filter: drop-shadow(0 0 18px rgba(255, 36, 95, 0.9)); }
+    .pen-icon { position: absolute; top: 18%; left: 88%; width: 64px; height: 64px; transform: translate(-50%, 0) rotate(-38deg); transition: left 3s cubic-bezier(0.4, 0, 0.2, 1); filter: drop-shadow(0 0 12px rgba(255, 111, 165, 0.8)); z-index: 4; pointer-events: none; }
+    .pen-stage.is-writing .pen-icon { left: 12%; }
+    .pen-note { margin-top: 14px; font-family: 'Aref Ruqaa', serif; font-size: 1.3rem; color: var(--c-white); text-shadow: 0 0 16px rgba(255, 36, 95, 0.7); min-height: 34px; opacity: 0; transition: opacity 0.8s ease; }
+    .pen-note.show { opacity: 1; }
+
+    /* ===== المصباح السحري ===== */
+    #lampSection { text-align: center; }
+    .lamp-stage { position: relative; width: min(94vw, 660px); height: 340px; margin: 10px auto 0; border-radius: 26px; border: 1px solid rgba(255, 111, 165, 0.4); background: radial-gradient(circle at 50% 55%, rgba(217, 15, 79, 0.25), rgba(55, 9, 31, 0.85) 60%, rgba(22, 6, 16, 0.98)); overflow: hidden; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 194, 216, 0.1); }
+    #smokeCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .lamp-btn { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); width: 170px; border: none; background: transparent; cursor: pointer; filter: drop-shadow(0 0 22px rgba(255, 36, 95, 0.6)); transition: transform 0.4s ease; z-index: 3; }
+    .lamp-btn:hover { transform: translateX(-50%) scale(1.06); }
+    .lamp-btn.is-rubbed { animation: lampWobble 0.6s ease; }
+    @keyframes lampWobble { 0%, 100% { transform: translateX(-50%) rotate(0); } 25% { transform: translateX(-50%) rotate(-7deg); } 50% { transform: translateX(-50%) rotate(6deg); } 75% { transform: translateX(-50%) rotate(-3deg); } }
+    .lamp-result { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; transform: scale(0.9); transition: opacity 1s ease 0.3s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; pointer-events: none; }
+    .lamp-result.show { opacity: 1; transform: scale(1); }
+    .lamp-result h3 { font-family: 'Aref Ruqaa', serif; font-size: clamp(2.2rem, 8vw, 3.4rem); color: var(--c-white); text-shadow: 0 0 22px rgba(255, 36, 95, 0.95), 0 0 55px rgba(255, 111, 165, 0.6); margin-bottom: 8px; }
+    .lamp-result p { font-family: 'Aref Ruqaa', serif; font-size: 1.2rem; line-height: 1.8; color: var(--c-lightpink); max-width: 440px; }
+
+    /* ===== اللؤلؤة ===== */
+    #pearlSection { text-align: center; }
+    .pearl-stage { position: relative; width: min(80vw, 320px); height: 320px; margin: 10px auto 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .shell-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6)); }
+    .shell-top { transform-origin: 50% 72%; transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .shell-bottom { transform-origin: 50% 72%; transition: transform 1.2s ease; }
+    .pearl-core { transform-origin: center; transform: scale(0); opacity: 0; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s, opacity 0.9s ease 0.4s; }
+    .pearl-light { opacity: 0; transition: opacity 1s ease 0.3s; }
+    .pearl-stage.is-open .shell-top { transform: translateY(-46px) rotate(-16deg) scaleY(0.82); }
+    .pearl-stage.is-open .shell-bottom { transform: translateY(10px) scaleY(0.94); }
+    .pearl-stage.is-open .pearl-core { transform: scale(1); opacity: 1; }
+    .pearl-stage.is-open .pearl-light { opacity: 1; }
+    .pearl-msg { margin-top: 16px; font-family: 'Aref Ruqaa', serif; font-size: 1.32rem; line-height: 1.9; color: var(--c-white); text-shadow: 0 0 18px rgba(255, 36, 95, 0.75); min-height: 70px; opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s; }
+    .pearl-msg.show { opacity: 1; transform: translateY(0); }
+
+    /* ===== النهاية الكبرى ===== */
+    #grandFinaleSection { text-align: center; padding-bottom: 100px; }
+    .finale-arena { position: relative; max-width: 800px; margin: 0 auto; padding: clamp(30px, 6vw, 58px) clamp(18px, 4vw, 42px); border-radius: 30px; background: radial-gradient(circle at 50% 32%, rgba(255, 36, 95, 0.42) 0%, rgba(55, 9, 31, 0.92) 55%, rgba(22, 6, 16, 0.99) 100%); border: 1px solid var(--c-pink); box-shadow: 0 0 70px rgba(255, 36, 95, 0.48), inset 0 0 38px rgba(255, 194, 216, 0.16); }
+    .finale-rose-stage { position: relative; width: min(76vw, 290px); height: min(86vw, 340px); margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; }
+    .finale-light-halo { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 194, 216, 0.65), rgba(255, 36, 95, 0.4) 46%, transparent 72%); filter: blur(14px); animation: heartHaloPulse 2.6s ease-in-out infinite; transition: transform 1s ease, opacity 1s ease; }
+    #grandFinaleSection.is-bloomed .finale-light-halo { transform: scale(1.15); opacity: 1; }
+    .finale-quote { font-family: 'Aref Ruqaa', serif; font-size: clamp(1.32rem, 5vw, 1.9rem); line-height: 2; color: var(--c-white); text-shadow: 0 0 20px rgba(255, 36, 95, 0.8); min-height: 130px; user-select: text; }
+    .finale-buttons { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    .finale-extra { margin-top: 22px; opacity: 0; max-height: 0; overflow: hidden; transition: opacity 0.9s ease, max-height 1.4s ease; }
+    .finale-extra.show { opacity: 1; max-height: 1200px; }
+    .playful-box { margin: 18px auto 0; max-width: 640px; padding: 16px 18px; border-radius: 18px; border: 1px dashed rgba(255, 194, 216, 0.55); background: rgba(22, 6, 16, 0.55); font-family: 'Tajawal', sans-serif; font-size: 1rem; line-height: 1.9; color: var(--c-lightpink); }
+    .confirm-box { margin: 18px auto 0; max-width: 640px; padding: 20px 18px; border-radius: 22px; border: 1px solid var(--c-pink); background: linear-gradient(155deg, rgba(106, 18, 58, 0.9), rgba(55, 9, 31, 0.96)); box-shadow: 0 0 30px rgba(255, 36, 95, 0.4); }
+    .confirm-box h3 { font-family: 'Aref Ruqaa', serif; font-size: 1.4rem; color: var(--c-white); margin-bottom: 10px; }
+    .confirm-box p { font-size: 0.98rem; color: var(--c-lightpink); margin-bottom: 14px; }
+    .confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 10px 20px; border-radius: 999px; background: rgba(22, 6, 16, 0.95); border: 1px solid var(--c-bright); color: var(--c-white); font-family: 'Tajawal', sans-serif; font-size: 0.92rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.3s ease; z-index: 200; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .reveal-scroll { opacity: 0; transform: translateY(26px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-scroll.is-in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 720px) {
+      .progress-rail { top: auto; bottom: 12px; right: 50%; transform: translateX(50%); flex-direction: row; padding: 8px 12px; gap: 10px; }
+      .rail-dot { width: 10px; height: 10px; }
+      .rail-dot::after { right: auto; left: 50%; top: auto; bottom: 22px; transform: translateX(-50%) translateY(4px); }
+      .rail-dot:hover::after, .rail-dot:focus-visible::after { transform: translateX(-50%) translateY(0); }
+      .top-reset-btn { top: 12px; left: 12px; padding: 8px 14px; font-size: 0.8rem; }
+      .chapter { padding-bottom: 84px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-stage, .box-halo, .hero-title, .glowing-heart-main, .heart-halo, .letter-sheet, .open-hint-btn, .heartbeat-svg, .ecg-path { animation: none !important; }
+      .petal, .stem-part, .box-lid, .box-ribbon-v, .box-ribbon-h, .box-bow, .emerging-note, .shell-top, .shell-bottom, .pearl-core, .pen-icon, #penText { transition-duration: 0.25s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-base" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- ورود الحديقة الخلفية -->
+  <div class="garden-layer" aria-hidden="true">
+    <svg class="garden-tree t1" viewBox="0 0 300 400">
+      <defs>
+        <radialGradient id="gr1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FF6FA5"/><stop offset="50%" stop-color="#D90F4F"/><stop offset="100%" stop-color="#37091F"/>
+        </radialGradient>
+      </defs>
+      <path d="M150 400 C145 310, 155 240, 150 160" stroke="#5A0F32" stroke-width="10" fill="none"/>
+      <circle cx="150" cy="140" r="95" fill="url(#gr1)" opacity="0.6"/>
+      <circle cx="90" cy="190" r="58" fill="#FF245F" opacity="0.55"/>
+      <circle cx="210" cy="185" r="62" fill="#FF245F" opacity="0.55"/>
+    </svg>
+    <svg class="garden-tree t2" viewBox="0 0 300 400">
+      <path d="M150 400 C155 310, 145 240, 150 160" stroke="#5A0F32" stroke-width="10" fill="none"/>
+      <circle cx="150" cy="140" r="95" fill="url(#gr1)" opacity="0.6"/>
+      <circle cx="95" cy="185" r="56" fill="#FF6FA5" opacity="0.45"/>
+      <circle cx="205" cy="190" r="60" fill="#D90F4F" opacity="0.55"/>
+    </svg>
+    <svg class="garden-tree t3" viewBox="0 0 240 320">
+      <circle cx="120" cy="140" r="90" fill="#D90F4F" opacity="0.45"/>
+      <path d="M120 40 C75 85, 75 190, 120 245 C165 190, 165 85, 120 40 Z" fill="#FF245F" opacity="0.55"/>
+      <circle cx="120" cy="140" r="44" fill="#FFC2D8" opacity="0.65"/>
+    </svg>
+    <svg class="garden-tree t4" viewBox="0 0 240 320">
+      <circle cx="120" cy="140" r="88" fill="#FF245F" opacity="0.4"/>
+      <circle cx="120" cy="140" r="58" fill="#FF6FA5" opacity="0.55"/>
+    </svg>
+  </div>
+
+  <button class="top-reset-btn" id="resetJourneyBtn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+    <span>إعادة الهدية</span>
+  </button>
+
+  <nav class="progress-rail" id="progressRail" aria-label="مراحل الرحلة">
+    <button class="rail-dot active" data-target="heroWorldSection" data-label="عالم هجورتي" aria-label="عالم هجورتي"></button>
+    <button class="rail-dot" data-target="messagesJourney" data-label="رحلة الرسائل" aria-label="رحلة الرسائل"></button>
+    <button class="rail-dot" data-target="sevenHeartsSection" data-label="القلوب السبعة" aria-label="القلوب السبعة"></button>
+    <button class="rail-dot" data-target="skyWishesSection" data-label="سماء الأمنيات" aria-label="سماء الأمنيات"></button>
+    <button class="rail-dot" data-target="heartbeatSection" data-label="نبض القلب" aria-label="نبض القلب"></button>
+    <button class="rail-dot" data-target="penSection" data-label="القلم" aria-label="القلم"></button>
+    <button class="rail-dot" data-target="lampSection" data-label="المصباح" aria-label="المصباح"></button>
+    <button class="rail-dot" data-target="pearlSection" data-label="اللؤلؤة" aria-label="اللؤلؤة"></button>
+    <button class="rail-dot" data-target="grandFinaleSection" data-label="النهاية الكبرى" aria-label="النهاية الكبرى"></button>
+  </nav>
+
+  <!-- 1. افتتاحية صندوق الهدية -->
+  <section id="introScene" aria-label="صندوق الهدية">
+    <div class="intro-heading">
+      <p class="tiny-label">HAJORTI • عالم من الحب</p>
+      <h1>هجورتي</h1>
+    </div>
+    <div class="gift-stage" id="giftStage" role="button" tabindex="0" aria-label="اضغطي لفتح صندوق الهدية">
+      <div class="box-halo"></div>
+      <div class="light-burst"></div>
+      <div class="emerging-note">هذه الهدية صنعت لأجلك يا هجورتي</div>
+      <div class="gift-box">
+        <div class="box-body"><div class="box-ribbon-v"></div><div class="box-ribbon-h"></div></div>
+        <div class="box-lid">
+          <svg class="box-bow" viewBox="0 0 120 74" aria-hidden="true">
+            <path d="M60 36 C32 6, 2 12, 12 36 C18 52, 42 48, 60 36 Z" fill="#FFC2D8" stroke="#FF245F" stroke-width="2"/>
+            <path d="M60 36 C88 6, 118 12, 108 36 C102 52, 78 48, 60 36 Z" fill="#FFC2D8" stroke="#FF245F" stroke-width="2"/>
+            <path d="M60 36 L42 68 M60 36 L78 68" stroke="#FF6FA5" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="60" cy="36" r="13" fill="#FF245F" stroke="#FFF3F7" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <button class="open-hint-btn" id="openBoxBtn" type="button">اضغطي لفتح هديتك ❤️</button>
+  </section>
+
+  <div id="loveWorld">
+
+    <!-- 2. عالم هجورتي -->
+    <section class="chapter hero-world" id="heroWorldSection">
+      <h1 class="hero-title">هجورتي</h1>
+      <p class="hero-subtitle">لأنكِ أجمل ما حدث لقلبي، صنعت لكِ هذا العالم الصغير</p>
+      <p class="meet-date-line">منذ <span class="date-pill">2026/8/17</span> ونحن في عالمنا الصغير ❤️</p>
+
+      <div class="hero-centerpiece">
+        <div class="heart-halo"></div>
+        <svg class="glowing-heart-main" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg class="rose-svg" id="heroRose" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="وردة حمراء كبيرة">
+          <defs>
+            <linearGradient id="stemG" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#3A0B20"/><stop offset="55%" stop-color="#7A1238"/><stop offset="100%" stop-color="#B31646"/></linearGradient>
+            <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D90F4F"/><stop offset="55%" stop-color="#8A0B33"/><stop offset="100%" stop-color="#37091F"/></linearGradient>
+            <radialGradient id="outerG" cx="50%" cy="72%" r="74%"><stop offset="0%" stop-color="#FF245F"/><stop offset="52%" stop-color="#D90F4F"/><stop offset="100%" stop-color="#4A0B26"/></radialGradient>
+            <radialGradient id="midG" cx="50%" cy="74%" r="74%"><stop offset="0%" stop-color="#FF6FA5"/><stop offset="48%" stop-color="#FF245F"/><stop offset="100%" stop-color="#7A0C32"/></radialGradient>
+            <radialGradient id="innerG" cx="50%" cy="72%" r="74%"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="45%" stop-color="#FF6FA5"/><stop offset="100%" stop-color="#B80E43"/></radialGradient>
+            <radialGradient id="coreG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF3F7"/><stop offset="45%" stop-color="#FFC2D8"/><stop offset="100%" stop-color="#FF245F" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path class="stem-part stem" d="M200 465 C194 385, 206 315, 200 235" fill="none" stroke="url(#stemG)" stroke-width="9" stroke-linecap="round"/>
+          <g class="petal leaf-l"><path d="M197 365 C150 334, 104 344, 82 376 C120 404, 164 396, 197 365 Z" fill="url(#leafG)"/></g>
+          <g class="petal leaf-r"><path d="M203 320 C250 289, 296 299, 318 331 C280 359, 236 351, 203 320 Z" fill="url(#leafG)"/></g>
+          <g class="petal petal-outer" style="transition-delay:0.05s;"><path d="M200 244 C132 248, 92 190, 120 130 C154 145, 182 182, 200 216 Z" fill="url(#outerG)"/></g>
+          <g class="petal petal-outer" style="transition-delay:0.13s;"><path d="M200 244 C268 248, 308 190, 280 130 C246 145, 218 182, 200 216 Z" fill="url(#outerG)"/></g>
+          <g class="petal petal-outer" style="transition-delay:0.21s;"><path d="M200 224 C140 168, 130 104, 170 84 C198 100, 208 140, 200 202 Z" fill="url(#outerG)"/></g>
+          <g class="petal petal-outer" style="transition-delay:0.29s;"><path d="M200 224 C260 168, 270 104, 230 84 C202 100, 192 140, 200 202 Z" fill="url(#outerG)"/></g>
+          <g class="petal petal-outer" style="transition-delay:0.37s;"><path d="M200 240 C150 236, 128 200, 148 168 C170 182, 186 204, 200 222 C214 204, 230 182, 252 168 C272 200, 250 236, 200 240 Z" fill="url(#outerG)"/></g>
+          <g class="petal petal-mid" style="transition-delay:0.06s;"><path d="M200 230 C156 228, 132 188, 148 150 C170 162, 188 188, 200 214 Z" fill="url(#midG)"/></g>
+          <g class="petal petal-mid" style="transition-delay:0.16s;"><path d="M200 230 C244 228, 268 188, 252 150 C230 162, 212 188, 200 214 Z" fill="url(#midG)"/></g>
+          <g class="petal petal-mid" style="transition-delay:0.26s;"><path d="M200 208 C172 146, 168 118, 190 110 C204 120, 208 150, 200 198 Z" fill="url(#midG)"/></g>
+          <g class="petal petal-mid" style="transition-delay:0.36s;"><path d="M200 208 C228 146, 232 118, 210 110 C196 120, 192 150, 200 198 Z" fill="url(#midG)"/></g>
+          <g class="petal petal-mid" style="transition-delay:0.46s;"><path d="M200 230 C170 220, 158 190, 172 164 C184 174, 194 190, 200 208 C206 190, 216 174, 228 164 C242 190, 230 220, 200 230 Z" fill="url(#midG)"/></g>
+          <g class="petal petal-inner" style="transition-delay:0.08s;"><path d="M200 222 C170 218, 154 186, 168 154 C182 164, 194 186, 200 206 Z" fill="url(#innerG)"/></g>
+          <g class="petal petal-inner" style="transition-delay:0.20s;"><path d="M200 222 C230 218, 246 186, 232 154 C218 164, 206 186, 200 206 Z" fill="url(#innerG)"/></g>
+          <g class="petal petal-inner" style="transition-delay:0.32s;"><path d="M200 214 C182 204, 174 172, 188 150 C196 156, 199 174, 200 194 C201 174, 204 156, 212 150 C226 172, 218 204, 200 214 Z" fill="url(#innerG)"/></g>
+          <g class="petal petal-inner" style="transition-delay:0.42s;"><path d="M200 206 C186 198, 182 174, 192 158 C197 164, 199 176, 200 190 C201 176, 203 164, 208 158 C218 174, 214 198, 200 206 Z" fill="url(#innerG)"/></g>
+          <g class="petal petal-core"><circle cx="200" cy="182" r="46" fill="url(#coreG)"/><circle cx="200" cy="182" r="12" fill="#FFF3F7"/></g>
+        </svg>
+      </div>
+
+      <button class="scroll-btn" id="goMessagesBtn" type="button">ابدئي رحلة رسائل الحب ↓</button>
+    </section>
+
+    <!-- 3. رحلة الرسائل -->
+    <section class="chapter" id="messagesJourney">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">ست رسائل من القلب</p>
+        <h2 class="section-title">رحلة رسائل الحب</h2>
+      </div>
+      <div class="letter-stage reveal-scroll">
+        <div class="envelope-back" id="letterStage">
+          <div class="envelope-flap-top" aria-hidden="true"></div>
+          <div class="letter-sheet">
+            <div class="wax-heart-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+            <div class="msg-top-row"><span>رسالة خاصة إلى هجورتي</span><span class="msg-counter" id="msgCounter">1 / 6</span></div>
+            <div class="msg-box"><p class="love-message-text" id="loveMessageText" aria-live="polite"></p></div>
+            <div class="msg-dots" id="msgDots" role="tablist" aria-label="التنقل بين الرسائل"></div>
+            <div class="msg-actions">
+              <button class="btn-outline" id="prevMsgBtn" type="button">الرسالة السابقة</button>
+              <button class="btn-glow" id="nextMsgBtn" type="button">الرسالة التالية ❤️</button>
+            </div>
+            <p class="swipe-note">يمكنكِ السحب يميناً أو يساراً على الهاتف للتنقل بين الرسائل</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. القلوب السبعة -->
+    <section class="chapter" id="sevenHeartsSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">مفاجأة القلوب السبعة</p>
+        <h2 class="section-title">اختاري قلباً واكتشفي ما بداخله</h2>
+      </div>
+      <div class="hearts-cluster reveal-scroll" id="heartsCluster" role="group" aria-label="سبعة قلوب مضيئة">
+        <button class="love-heart-btn heart-size-1" type="button" data-heart="0" aria-label="قلب 1">
+          <span class="heart-phrase-bubble">كل لحظة معكِ تشبه بداية حلم جميل.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h1g" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="45%" stop-color="#FF245F"/><stop offset="100%" stop-color="#7A0C32"/></radialGradient></defs><path d="M50 88 C50 88, 10 62, 10 34 C10 18, 23 8, 36 8 C44 8, 50 14, 50 20 C50 14, 56 8, 64 8 C77 8, 90 18, 90 34 C90 62, 50 88, 50 88 Z" fill="url(#h1g)" stroke="#FFC2D8" stroke-width="2"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-2" type="button" data-heart="1" aria-label="قلب 2">
+          <span class="heart-phrase-bubble">قلبكِ هو المكان الذي أختار أن أهدأ فيه دائماً.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h2g" cx="50%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF3F7"/><stop offset="40%" stop-color="#FF6FA5"/><stop offset="100%" stop-color="#D90F4F"/></radialGradient></defs><path d="M50 92 L42 84 C16 62, 4 46, 4 28 C4 12, 16 2, 30 2 C39 2, 46 8, 50 16 C54 8, 61 2, 70 2 C84 2, 96 12, 96 28 C96 46, 84 62, 58 84 Z" fill="url(#h2g)" stroke="#FFC2D8" stroke-width="2.5"/><path d="M34 22 C26 26, 22 34, 22 42" fill="none" stroke="#FFF3F7" stroke-width="3" stroke-linecap="round" opacity="0.7"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-3" type="button" data-heart="2" aria-label="قلب 3">
+          <span class="heart-phrase-bubble">وجودكِ يغيّر لون اليوم كله إلى الوردي.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h3g" cx="45%" cy="30%" r="75%"><stop offset="0%" stop-color="#FF6FA5"/><stop offset="55%" stop-color="#FF245F"/><stop offset="100%" stop-color="#37091F"/></radialGradient></defs><path d="M50 86 C50 86, 12 64, 12 36 C12 20, 24 10, 36 10 C44 10, 50 16, 50 22 C50 16, 56 10, 64 10 C76 10, 88 20, 88 36 C88 64, 50 86, 50 86 Z" fill="url(#h3g)" stroke="#FFC2D8" stroke-width="2"/><circle cx="50" cy="42" r="14" fill="#FFC2D8" opacity="0.55"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-4" type="button" data-heart="3" aria-label="قلب 4">
+          <span class="heart-phrase-bubble">أنتِ أجمل دعوة استجاب الله بها لقلبي.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="h4g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="50%" stop-color="#FF245F"/><stop offset="100%" stop-color="#5A0F32"/></linearGradient></defs><path d="M50 90 C38 76, 8 58, 8 32 C8 16, 20 6, 34 6 C42 6, 48 12, 50 18 C52 12, 58 6, 66 6 C80 6, 92 16, 92 32 C92 58, 62 76, 50 90 Z" fill="url(#h4g)" stroke="#FFF3F7" stroke-width="1.8"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-5" type="button" data-heart="4" aria-label="قلب 5">
+          <span class="heart-phrase-bubble">لا شيء يضاهي دفء حديثكِ وصدق ابتسامتكِ.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h5g" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#FF6FA5"/><stop offset="50%" stop-color="#D90F4F"/><stop offset="100%" stop-color="#160610"/></radialGradient></defs><path d="M50 88 C50 88, 10 62, 10 34 C10 18, 23 8, 36 8 C44 8, 50 14, 50 20 C50 14, 56 8, 64 8 C77 8, 90 18, 90 34 C90 62, 50 88, 50 88 Z" fill="url(#h5g)" stroke="#FFC2D8" stroke-width="2.2"/><path d="M50 26 L56 40 L70 42 L58 52 L62 66 L50 58 L38 66 L42 52 L30 42 L44 40 Z" fill="#FFF3F7" opacity="0.55"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-6" type="button" data-heart="5" aria-label="قلب 6">
+          <span class="heart-phrase-bubble">أحبكِ بهدوء القلب وعمق الروح.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h6g" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFF3F7"/><stop offset="35%" stop-color="#FF6FA5"/><stop offset="100%" stop-color="#D90F4F"/></radialGradient></defs><path d="M50 90 C50 90, 8 64, 8 36 C8 20, 21 8, 35 8 C43 8, 49 14, 50 20 C51 14, 57 8, 65 8 C79 8, 92 20, 92 36 C92 64, 50 90, 50 90 Z" fill="url(#h6g)" stroke="#FF245F" stroke-width="2"/><circle cx="36" cy="30" r="6" fill="#FFF3F7" opacity="0.7"/></svg>
+        </button>
+        <button class="love-heart-btn heart-size-7" type="button" data-heart="6" aria-label="قلب 7">
+          <span class="heart-phrase-bubble">كل عام وأنتِ الفرح الذي لا يغادر قلبي.</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="h7g" cx="50%" cy="35%" r="72%"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="40%" stop-color="#FF245F"/><stop offset="100%" stop-color="#37091F"/></radialGradient></defs><path d="M50 94 C50 94, 4 66, 4 34 C4 16, 18 4, 34 4 C42 4, 48 10, 50 17 C52 10, 58 4, 66 4 C82 4, 96 16, 96 34 C96 66, 50 94, 50 94 Z" fill="url(#h7g)" stroke="#FFF3F7" stroke-width="2.4"/><path d="M50 28 C42 38, 32 44, 26 48" fill="none" stroke="#FFF3F7" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/></svg>
+        </button>
+      </div>
+      <p class="opened-count-note" id="openedCountNote">فتحتي 0 من 7 قلوب</p>
+      <div class="sky-controls" style="margin-top:24px;">
+        <button class="btn-glow" id="goSkyBtn" type="button">إلى سماء الأمنيات ✨</button>
+      </div>
+    </section>
+
+    <!-- 5. سماء الأمنيات -->
+    <section class="chapter" id="skyWishesSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">سماء الأمنيات</p>
+        <h2 class="section-title">المسي النجوم لتجتمع في قلب</h2>
+      </div>
+      <div class="sky-stage reveal-scroll">
+        <canvas id="skyCanvas" aria-label="سماء نجوم تفاعلية"></canvas>
+        <div class="sky-hint" id="skyHint">المسي النجوم المضيئة لتنجذب إلى القلب ✨</div>
+      </div>
+      <div class="sky-controls">
+        <button class="btn-outline" id="completeSkyBtn" type="button">أتمّي سماء الأمنيات ✨</button>
+        <button class="btn-glow" id="goHeartbeatBtn" type="button">إلى نبض القلب ❤️</button>
+      </div>
+    </section>
+
+    <!-- 6. نبض القلب -->
+    <section class="chapter" id="heartbeatSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">نبض القلب</p>
+        <h2 class="section-title">قلبٌ ينبض باسمكِ</h2>
+      </div>
+      <div class="heartbeat-stage reveal-scroll" id="heartbeatStage">
+        <svg class="heartbeat-svg" id="heartbeatSvg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><radialGradient id="hbGrad" cx="40%" cy="30%" r="75%"><stop offset="0%" stop-color="#FFF3F7"/><stop offset="35%" stop-color="#FF6FA5"/><stop offset="100%" stop-color="#D90F4F"/></radialGradient></defs>
+          <path d="M50 90 C50 90, 6 62, 6 34 C6 16, 21 4, 36 4 C44 4, 50 10, 50 17 C50 10, 56 4, 64 4 C79 4, 94 16, 94 34 C94 62, 50 90, 50 90 Z" fill="url(#hbGrad)" stroke="#FFC2D8" stroke-width="2.5"/>
+        </svg>
+        <svg class="hold-progress-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="hold-track" cx="60" cy="60" r="54"/>
+          <circle class="hold-fill" id="holdFill" cx="60" cy="60" r="54"/>
+        </svg>
+        <svg class="ecg-svg" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ecg-path" d="M0 40 L80 40 L100 40 L110 15 L125 65 L140 25 L155 40 L220 40 L240 40 L250 20 L265 60 L280 30 L295 40 L400 40"/>
+        </svg>
+      </div>
+      <p class="heartbeat-counter">قلبي ينبض من أجلكِ: <b id="beatCount">0</b> نبضة</p>
+      <p class="hold-hint" id="holdHint">اضغطي مطولاً على القلب لتقرئي نبضه…</p>
+      <p class="heartbeat-secret" id="heartbeatSecret"></p>
+      <div class="sky-controls"><button class="btn-glow" id="goPenBtn" type="button">إلى القلم الذي يكتب اسمك ✒️</button></div>
+    </section>
+
+    <!-- 7. القلم -->
+    <section class="chapter" id="penSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">القلم</p>
+        <h2 class="section-title">اسمكِ يُكتب بضربات القلب</h2>
+      </div>
+      <div class="pen-stage reveal-scroll" id="penStage">
+        <svg class="pen-svg" viewBox="0 0 600 260" aria-hidden="true">
+          <text id="penText" x="300" y="175" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="130">هجورتي</text>
+        </svg>
+        <svg class="pen-icon" id="penIcon" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M12 52 L16 38 L44 10 L54 20 L26 48 Z" fill="#FFC2D8" stroke="#FF245F" stroke-width="2"/>
+          <path d="M16 38 L26 48" stroke="#D90F4F" stroke-width="2"/>
+          <circle cx="49" cy="15" r="4" fill="#FFF3F7"/>
+        </svg>
+      </div>
+      <p class="pen-note" id="penNote"></p>
+      <div class="sky-controls">
+        <button class="btn-outline" id="replayPenBtn" type="button">أعيدي الكتابة</button>
+        <button class="btn-glow" id="goLampBtn" type="button">إلى المصباح السحري 🪔</button>
+      </div>
+    </section>
+
+    <!-- 8. المصباح السحري -->
+    <section class="chapter" id="lampSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">المصباح السحري</p>
+        <h2 class="section-title">امسحي المصباح… وشاهدي السحر</h2>
+      </div>
+      <div class="lamp-stage reveal-scroll" id="lampStage">
+        <canvas id="smokeCanvas" aria-hidden="true"></canvas>
+        <button class="lamp-btn" id="lampBtn" type="button" aria-label="امسحي المصباح">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <defs><radialGradient id="lampGrad" cx="50%" cy="45%" r="65%"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="55%" stop-color="#FF245F"/><stop offset="100%" stop-color="#5A0F32"/></radialGradient></defs>
+            <path d="M60 80 C60 55, 85 42, 100 42 C115 42, 140 55, 140 80 Z" fill="url(#lampGrad)" stroke="#FFC2D8" stroke-width="2"/>
+            <path d="M100 42 C100 28, 112 20, 120 22 C112 28, 108 36, 108 42" fill="none" stroke="#FF6FA5" stroke-width="3"/>
+            <path d="M40 80 L160 80 L150 92 L50 92 Z" fill="#D90F4F" stroke="#FFC2D8" stroke-width="1.5"/>
+            <circle cx="100" cy="64" r="10" fill="#FFF3F7" opacity="0.85"/>
+          </svg>
+        </button>
+        <div class="lamp-result" id="lampResult">
+          <h3>هجورتي</h3>
+          <p>حتى السحر حين رأى اسمكِ، انحنى احتراماً لجماله.</p>
+        </div>
+      </div>
+      <div class="sky-controls"><button class="btn-glow" id="goPearlBtn" type="button">إلى اللؤلؤة 🐚</button></div>
+    </section>
+
+    <!-- 9. اللؤلؤة -->
+    <section class="chapter" id="pearlSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">اللؤلؤة</p>
+        <h2 class="section-title">كنزٌ داخل صدفة</h2>
+      </div>
+      <div class="pearl-stage reveal-scroll" id="pearlStage">
+        <svg class="shell-svg" id="shellSvg" viewBox="0 0 240 240" aria-hidden="true">
+          <defs>
+            <radialGradient id="pearlGrad" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#FFF3F7"/><stop offset="45%" stop-color="#FFC2D8"/><stop offset="100%" stop-color="#FF6FA5"/></radialGradient>
+            <radialGradient id="shellGrad" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#FF6FA5"/><stop offset="60%" stop-color="#D90F4F"/><stop offset="100%" stop-color="#5A0F32"/></radialGradient>
+          </defs>
+          <circle class="pearl-light" cx="120" cy="110" r="95" fill="url(#pearlGrad)" opacity="0.35"/>
+          <g class="shell-bottom"><path d="M40 170 C60 200, 180 200, 200 170 C170 185, 70 185, 40 170 Z" fill="url(#shellGrad)" stroke="#FFC2D8" stroke-width="2"/></g>
+          <g class="pearl-core">
+            <circle cx="120" cy="125" r="30" fill="url(#pearlGrad)" stroke="#FFF3F7" stroke-width="1.5"/>
+            <text x="120" y="130" text-anchor="middle" font-family="Aref Ruqaa, serif" font-size="13" fill="#7A0C32">هجورتي</text>
+          </g>
+          <g class="shell-top">
+            <path d="M40 150 C70 60, 170 60, 200 150 C160 130, 80 130, 40 150 Z" fill="url(#shellGrad)" stroke="#FFC2D8" stroke-width="2"/>
+            <path d="M90 105 C110 85, 130 85, 150 105" fill="none" stroke="#FFC2D8" stroke-width="1.5" opacity="0.7"/>
+          </g>
+        </svg>
+      </div>
+      <p class="pearl-msg" id="pearlMsg"></p>
+      <div class="sky-controls"><button class="btn-glow" id="goFinaleBtn" type="button">إلى النهاية الكبرى ❤️</button></div>
+    </section>
+
+    <!-- 10. النهاية الكبرى -->
+    <section class="chapter" id="grandFinaleSection">
+      <div class="section-header reveal-scroll">
+        <p class="section-eyebrow">النهاية الكبرى</p>
+        <h2 class="section-title">أجمل ما في عالمي</h2>
+      </div>
+      <div class="finale-arena reveal-scroll">
+        <p class="meet-date-line">منذ <span class="date-pill">2026/8/17</span> ❤️</p>
+        <div class="finale-rose-stage">
+          <div class="finale-light-halo"></div>
+          <svg class="rose-svg" id="finaleRose" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" aria-label="وردة حمراء ضخمة متفتحة">
+            <defs>
+              <radialGradient id="fOuter" cx="50%" cy="72%" r="74%"><stop offset="0%" stop-color="#FF245F"/><stop offset="52%" stop-color="#D90F4F"/><stop offset="100%" stop-color="#4A0B26"/></radialGradient>
+              <radialGradient id="fMid" cx="50%" cy="74%" r="74%"><stop offset="0%" stop-color="#FF6FA5"/><stop offset="48%" stop-color="#FF245F"/><stop offset="100%" stop-color="#7A0C32"/></radialGradient>
+              <radialGradient id="fInner" cx="50%" cy="72%" r="74%"><stop offset="0%" stop-color="#FFC2D8"/><stop offset="45%" stop-color="#FF6FA5"/><stop offset="100%" stop-color="#B80E43"/></radialGradient>
+            </defs>
+            <path class="stem-part stem" d="M200 465 C194 385, 206 315, 200 235" fill="none" stroke="#8A0B33" stroke-width="9" stroke-linecap="round"/>
+            <g class="petal leaf-l"><path d="M197 365 C150 334, 104 344, 82 376 C120 404, 164 396, 197 365 Z" fill="#D90F4F"/></g>
+            <g class="petal leaf-r"><path d="M203 320 C250 289, 296 299, 318 331 C280 359, 236 351, 203 320 Z" fill="#D90F4F"/></g>
+            <g class="petal petal-outer" style="transition-delay:0.05s;"><path d="M200 244 C132 248, 92 190, 120 130 C154 145, 182 182, 200 216 Z" fill="url(#fOuter)"/></g>
+            <g class="petal petal-outer" style="transition-delay:0.13s;"><path d="M200 244 C268 248, 308 190, 280 130 C246 145, 218 182, 200 216 Z" fill="url(#fOuter)"/></g>
+            <g class="petal petal-outer" style="transition-delay:0.21s;"><path d="M200 224 C140 168, 130 104, 170 84 C198 100, 208 140, 200 202 Z" fill="url(#fOuter)"/></g>
+            <g class="petal petal-outer" style="transition-delay:0.29s;"><path d="M200 224 C260 168, 270 104, 230 84 C202 100, 192 140, 200 202 Z" fill="url(#fOuter)"/></g>
+            <g class="petal petal-outer" style="transition-delay:0.37s;"><path d="M200 240 C150 236, 128 200, 148 168 C170 182, 186 204, 200 222 C214 204, 230 182, 252 168 C272 200, 250 236, 200 240 Z" fill="url(#fOuter)"/></g>
+            <g class="petal petal-mid" style="transition-delay:0.06s;"><path d="M200 230 C156 228, 132 188, 148 150 C170 162, 188 188, 200 214 Z" fill="url(#fMid)"/></g>
+            <g class="petal petal-mid" style="transition-delay:0.16s;"><path d="M200 230 C244 228, 268 188, 252 150 C230 162, 212 188, 200 214 Z" fill="url(#fMid)"/></g>
+            <g class="petal petal-mid" style="transition-delay:0.26s;"><path d="M200 208 C172 146, 168 118, 190 110 C204 120, 208 150, 200 198 Z" fill="url(#fMid)"/></g>
+            <g class="petal petal-mid" style="transition-delay:0.36s;"><path d="M200 208 C228 146, 232 118, 210 110 C196 120, 192 150, 200 198 Z" fill="url(#fMid)"/></g>
+            <g class="petal petal-mid" style="transition-delay:0.46s;"><path d="M200 230 C170 220, 158 190, 172 164 C184 174, 194 190, 200 208 C206 190, 216 174, 228 164 C242 190, 230 220, 200 230 Z" fill="url(#fMid)"/></g>
+            <g class="petal petal-inner" style="transition-delay:0.08s;"><path d="M200 222 C170 218, 154 186, 168 154 C182 164, 194 186, 200 206 Z" fill="url(#fInner)"/></g>
+            <g class="petal petal-inner" style="transition-delay:0.20s;"><path d="M200 222 C230 218, 246 186, 232 154 C218 164, 206 186, 200 206 Z" fill="url(#fInner)"/></g>
+            <g class="petal petal-inner" style="transition-delay:0.32s;"><path d="M200 214 C182 204, 174 172, 188 150 C196 156, 199 174, 200 194 C201 174, 204 156, 212 150 C226 172, 218 204, 200 214 Z" fill="url(#fInner)"/></g>
+            <g class="petal petal-inner" style="transition-delay:0.42s;"><path d="M200 206 C186 198, 182 174, 192 158 C197 164, 199 176, 200 190 C201 176, 203 164, 208 158 C218 174, 214 198, 200 206 Z" fill="url(#fInner)"/></g>
+            <g class="petal petal-core"><circle cx="200" cy="182" r="48" fill="url(#coreG)"/><circle cx="200" cy="182" r="13" fill="#FFF3F7"/></g>
+          </svg>
+        </div>
+        <p class="finale-quote" id="finaleQuote" aria-live="polite"></p>
+        <div class="finale-buttons">
+          <button class="btn-glow" id="replayFinaleBtn" type="button">أعيدي إحياء المشهد ✨</button>
+          <button class="btn-outline" id="backToTopBtn" type="button">العودة إلى البداية</button>
+        </div>
+
+        <div class="finale-extra" id="finaleExtra">
+          <div class="playful-box">
+            😅 انتبهي تتمهزلي بي عشان فعلت لك كذا اذ ماعجبك قولي ماعجبني وبطل الهبالات هولا ... بس ترى ما راح أقبلها 😂👊
+          </div>
+          <div class="confirm-box">
+            <h3>وصلتِ للنهاية ❤️</h3>
+            <p>إذا وصلتِ لهنا وقرأتِ كل شيء، أرسلي لي رسالة التأكيد عشان أعرف إنك وصلتِ للآخر.</p>
+            <div class="confirm-actions">
+              <button class="btn-glow" id="copyConfirmBtn" type="button">نسخ رسالة التأكيد</button>
+              <button class="btn-outline" id="waConfirmBtn" type="button">إرسال عبر واتساب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="toast" id="toast">تم النسخ ✅</div>
+
   <script>
     (function () {
       'use strict';
-
-      /* ====== إعدادات العلاقة (عدّلي هنا فقط) ====== */
-      const MEET_DATE_CONFIG = { year: 2026, month: 8, day: 17 };
 
       const MESSAGES = [
         "هجورتي، وجودك في حياتي أجمل صدفة وأحلى أقداري.",
@@ -15,39 +750,13 @@
       ];
       const FINAL_QUOTE = "هجورتي... أنتِ لستِ مجرد هدية في حياتي، أنتِ أجمل شيء فيها. أحبكِ أكثر مما تستطيع الكلمات أن تصف";
       const CONFIRM_TEXT = "لقد قرأت كل شيء ❤️";
+      const MEET_DATE = new Date('2026-08-17T00:00:00');
 
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let pageVisible = true;
       document.addEventListener('visibilitychange', function () { pageVisible = !document.hidden; });
 
-      /* ====== التحقق من التاريخ ====== */
-      function getValidMeetDate() {
-        const c = MEET_DATE_CONFIG;
-        if (!c || typeof c.year !== 'number' || typeof c.month !== 'number' || typeof c.day !== 'number') return null;
-        if (c.year < 1900 || c.year > 2200) return null;
-        if (c.month < 1 || c.month > 12) return null;
-        if (c.day < 1 || c.day > 31) return null;
-        const d = new Date(c.year, c.month - 1, c.day);
-        if (isNaN(d.getTime())) return null;
-        if (d.getFullYear() !== c.year || d.getMonth() !== c.month - 1 || d.getDate() !== c.day) return null;
-        return d;
-      }
-      const MEET_DATE = getValidMeetDate();
-
-      (function populateDates() {
-        const formatted = MEET_DATE ? (MEET_DATE.getFullYear() + '/' + (MEET_DATE.getMonth() + 1) + '/' + MEET_DATE.getDate()) : '';
-        document.querySelectorAll('[data-meet-date]').forEach(function (el) {
-          const line = el.closest('.meet-date-line');
-          if (formatted) {
-            el.textContent = formatted;
-            if (line) line.style.display = '';
-          } else {
-            if (line) line.style.display = 'none';
-          }
-        });
-      })();
-
-      /* ====== المؤثرات العامة ====== */
+      /* ===== المؤثرات العامة ===== */
       const ambientCanvas = document.getElementById('ambientCanvas');
       const ambientCtx = ambientCanvas.getContext('2d');
       let AW = 0, AH = 0;
@@ -145,7 +854,7 @@
         burstHearts(e.clientX, e.clientY, 6);
       });
 
-      /* ====== فتح الهدية ====== */
+      /* ===== فتح الهدية ===== */
       const introScene = document.getElementById('introScene');
       const giftStage = document.getElementById('giftStage');
       const openBoxBtn = document.getElementById('openBoxBtn');
@@ -168,8 +877,6 @@
           progressRail.classList.add('is-visible');
           resetJourneyBtn.classList.add('is-visible');
           startHeroRoseBloom();
-          buildDots();
-          updateMsgUI();
           startMessage(0, false);
           initSky();
           window.scrollTo({ top: 0, behavior: 'auto' });
@@ -180,7 +887,7 @@
       openBoxBtn.addEventListener('click', openGiftBox);
       resetJourneyBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(function () { location.reload(); }, 200); });
 
-      /* ====== الوردة الرئيسية ====== */
+      /* ===== الوردة الرئيسية ===== */
       const heroRose = document.getElementById('heroRose');
       let heroTimers = [];
       function startHeroRoseBloom() {
@@ -192,7 +899,7 @@
         cls.forEach(function (c, idx) { const t = setTimeout(function () { heroRose.classList.add(c); }, delays[idx]); heroTimers.push(t); });
       }
 
-      /* ====== الرسائل ====== */
+      /* ===== الرسائل ===== */
       const letterStage = document.getElementById('letterStage');
       const loveMessageText = document.getElementById('loveMessageText');
       const msgCounter = document.getElementById('msgCounter');
@@ -259,7 +966,7 @@
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) startMessage(currentMsg + 1, true); else startMessage(currentMsg - 1, true); }
       }, { passive: true });
 
-      /* ====== القلوب السبعة ====== */
+      /* ===== القلوب السبعة ===== */
       const heartButtons = document.querySelectorAll('.love-heart-btn');
       const openedCountNote = document.getElementById('openedCountNote');
       const openedHearts = new Set();
@@ -277,13 +984,12 @@
         });
       });
 
-      /* ====== سماء الأمنيات ====== */
+      /* ===== سماء الأمنيات ===== */
       const skyCanvas = document.getElementById('skyCanvas');
       const skyCtx = skyCanvas.getContext('2d');
       const skyHint = document.getElementById('skyHint');
       const completeSkyBtn = document.getElementById('completeSkyBtn');
       let SW = 0, SH = 0, skyStars = [], skyComplete = false, skyInited = false, skyVisible = false, skyProgress = 0;
-      const SKY_TOUCH_RADIUS = 60;
 
       function resizeSky() {
         if (!skyCanvas) return;
@@ -322,22 +1028,14 @@
       }, { threshold: 0.2 });
       skyObserver.observe(document.getElementById('skyWishesSection'));
 
-      /* نجمع النجوم فقط التي تُلمس فعلياً أو القريبة من نقطة اللمس */
       function collectNearbyStars(px, py) {
         if (!skyStars.length) return;
-        let collected = 0;
-        skyStars.forEach(function (s) {
-          if (s.collected) return;
-          const dx = s.x - px, dy = s.y - py;
-          if (dx * dx + dy * dy <= SKY_TOUCH_RADIUS * SKY_TOUCH_RADIUS) {
-            s.collected = true;
-            collected++;
-          }
-        });
-        if (collected > 0) {
-          skyProgress += collected;
-          if (skyProgress >= 18 && !skyComplete) completeAllSky();
-        }
+        const uncollected = skyStars.filter(function (s) { return !s.collected; });
+        uncollected.sort(function (a, b) { const da = (a.x - px) * (a.x - px) + (a.y - py) * (a.y - py); const db = (b.x - px) * (b.x - px) + (b.y - py) * (b.y - py); return da - db; });
+        const take = uncollected.slice(0, 5);
+        take.forEach(function (s) { s.collected = true; });
+        skyProgress += take.length;
+        if (skyProgress >= 18 && !skyComplete) completeAllSky();
       }
       function completeAllSky() {
         skyComplete = true;
@@ -347,19 +1045,11 @@
       }
       function skyPointerHandler(e) {
         const rect = skyCanvas.getBoundingClientRect();
-        let x, y;
-        if (e.clientX !== undefined) { x = e.clientX - rect.left; y = e.clientY - rect.top; }
-        else if (e.touches && e.touches[0]) { x = e.touches[0].clientX - rect.left; y = e.touches[0].clientY - rect.top; }
-        else return;
-        collectNearbyStars(x, y);
-        skyHint.classList.add('is-hidden');
+        const x = (e.clientX !== undefined ? e.clientX : e.touches[0].clientX) - rect.left;
+        const y = (e.clientY !== undefined ? e.clientY : e.touches[0].clientY) - rect.top;
+        collectNearbyStars(x, y); skyHint.classList.add('is-hidden');
       }
       skyCanvas.addEventListener('pointerdown', skyPointerHandler);
-      skyCanvas.addEventListener('pointermove', function (e) {
-        if (e.buttons !== 1 && e.pointerType === 'mouse') return;
-        if (e.pointerType === 'mouse' && e.buttons === 0) return;
-        skyPointerHandler(e);
-      });
       completeSkyBtn.addEventListener('click', completeAllSky);
 
       let skyLast = 0;
@@ -391,7 +1081,94 @@
       }
       requestAnimationFrame(skyLoop);
 
-      /* ====== المصباح السحري (فرك حقيقي) ====== */
+      /* ===== نبض القلب ===== */
+      const beatCountEl = document.getElementById('beatCount');
+      let beatCount = 0;
+      (function initBeatCount() {
+        const ms = Date.now() - MEET_DATE.getTime();
+        if (ms > 0) beatCount = Math.floor((ms / 1000) * 1.2);
+        beatCountEl.textContent = beatCount.toLocaleString('en-US');
+      })();
+      setInterval(function () {
+        beatCount += 1;
+        beatCountEl.textContent = beatCount.toLocaleString('en-US');
+      }, 830);
+
+      const heartbeatStage = document.getElementById('heartbeatStage');
+      const holdFill = document.getElementById('holdFill');
+      const heartbeatSecret = document.getElementById('heartbeatSecret');
+      const holdHint = document.getElementById('holdHint');
+      const CIRC = 2 * Math.PI * 54;
+      holdFill.style.strokeDasharray = CIRC;
+      holdFill.style.strokeDashoffset = CIRC;
+      let holdStart = 0, holdRAF = null, holding = false, holdDone = false;
+
+      function startHold() {
+        if (holdDone) return;
+        holding = true;
+        heartbeatStage.classList.add('is-holding');
+        holdStart = performance.now();
+        holdFill.style.strokeDashoffset = CIRC;
+        function step(now) {
+          if (!holding) return;
+          const p = Math.min(1, (now - holdStart) / 1200);
+          holdFill.style.strokeDashoffset = CIRC * (1 - p);
+          if (p >= 1) { completeHold(); return; }
+          holdRAF = requestAnimationFrame(step);
+        }
+        holdRAF = requestAnimationFrame(step);
+      }
+      function cancelHold() {
+        holding = false;
+        cancelAnimationFrame(holdRAF);
+        heartbeatStage.classList.remove('is-holding');
+        holdFill.style.strokeDashoffset = CIRC;
+      }
+      function completeHold() {
+        holding = false;
+        holdDone = true;
+        heartbeatStage.classList.remove('is-holding');
+        holdFill.style.strokeDashoffset = 0;
+        if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
+        heartbeatSecret.textContent = 'نبضكِ يشبه نبضي… لأنكِ منّي ❤️';
+        heartbeatSecret.classList.add('show');
+        holdHint.textContent = 'أحسستُ بنبضكِ…';
+        const r = heartbeatStage.getBoundingClientRect();
+        burstHearts(r.left + r.width / 2, r.top + r.height / 2, 26);
+      }
+      heartbeatStage.addEventListener('pointerdown', function (e) { e.preventDefault(); startHold(); });
+      window.addEventListener('pointerup', cancelHold);
+      window.addEventListener('pointercancel', cancelHold);
+      heartbeatStage.addEventListener('pointerleave', cancelHold);
+      heartbeatStage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+      /* ===== القلم ===== */
+      const penStage = document.getElementById('penStage');
+      const penNote = document.getElementById('penNote');
+      let penPlayed = false;
+      function playPen() {
+        if (penPlayed) return;
+        penPlayed = true;
+        penStage.classList.remove('is-writing');
+        void penStage.offsetWidth;
+        penStage.classList.add('is-writing');
+        setTimeout(function () {
+          penNote.textContent = 'اسمكِ يُكتب… وقلبي يردده';
+          penNote.classList.add('show');
+          const r = penStage.getBoundingClientRect();
+          burstHearts(r.left + r.width / 2, r.top + r.height / 2, 16);
+        }, 3100);
+      }
+      const penObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) playPen(); });
+      }, { threshold: 0.35 });
+      penObserver.observe(document.getElementById('penSection'));
+      document.getElementById('replayPenBtn').addEventListener('click', function () {
+        penPlayed = false; penNote.classList.remove('show'); penStage.classList.remove('is-writing');
+        void penStage.offsetWidth; setTimeout(playPen, 100);
+      });
+
+      /* ===== المصباح السحري ===== */
       const smokeCanvas = document.getElementById('smokeCanvas');
       const smokeCtx = smokeCanvas.getContext('2d');
       let smokeParticles = [], smokeLast = 0;
@@ -399,10 +1176,6 @@
       const lampBtn = document.getElementById('lampBtn');
       const lampResult = document.getElementById('lampResult');
       let lampStarted = false;
-      let lampRubActive = false;
-      let lampLastX = 0, lampLastY = 0;
-      let lampRubAccum = 0;
-      const LAMP_RUB_THRESHOLD = 120;
 
       function resizeSmoke() {
         const rect = lampStage.getBoundingClientRect();
@@ -444,9 +1217,7 @@
         if (lampStarted) return;
         lampStarted = true;
         resizeSmoke();
-        lampBtn.classList.remove('is-rubbing');
         lampBtn.classList.add('is-rubbed');
-        setTimeout(function () { lampBtn.classList.remove('is-rubbed'); }, 700);
         const r = lampBtn.getBoundingClientRect();
         burstHearts(r.left + r.width / 2, r.top + r.height / 2, 14);
         spawnSmoke();
@@ -458,55 +1229,14 @@
           burstHearts(sr.left + sr.width / 2, sr.top + sr.height * 0.45, 30);
         }, 1600);
       }
-
-      function beginLampRub(e) {
-        if (lampStarted) return;
-        const pt = (e.touches && e.touches[0]) || e;
-        if (pt.clientX === undefined) return;
-        lampRubActive = true;
-        lampLastX = pt.clientX;
-        lampLastY = pt.clientY;
-        lampRubAccum = 0;
-        lampBtn.classList.add('is-rubbing');
-        try { if (e.pointerId !== undefined) lampBtn.setPointerCapture(e.pointerId); } catch (_) {}
-      }
-      function moveLampRub(e) {
-        if (!lampRubActive || lampStarted) return;
-        const pt = (e.touches && e.touches[0]) || e;
-        if (pt.clientX === undefined) return;
-        const dx = pt.clientX - lampLastX;
-        const dy = pt.clientY - lampLastY;
-        lampRubAccum += Math.sqrt(dx * dx + dy * dy);
-        lampLastX = pt.clientX;
-        lampLastY = pt.clientY;
-        if (lampRubAccum >= LAMP_RUB_THRESHOLD) {
-          endLampRub(false);
-          rubLamp();
-        }
-      }
-      function endLampRub(allowTap) {
-        if (!lampRubActive) return;
-        lampRubActive = false;
-        lampBtn.classList.remove('is-rubbing');
-        if (allowTap !== false && lampRubAccum < 25 && !lampStarted) {
-          rubLamp();
-        }
-        lampRubAccum = 0;
-      }
-      lampBtn.addEventListener('pointerdown', function (e) { e.preventDefault(); beginLampRub(e); });
-      window.addEventListener('pointermove', moveLampRub);
-      window.addEventListener('pointerup', function () { endLampRub(true); });
-      window.addEventListener('pointercancel', function () { endLampRub(false); });
-      lampBtn.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rubLamp(); }
-      });
+      lampBtn.addEventListener('click', rubLamp);
       const lampObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) { if (entry.isIntersecting) resizeSmoke(); });
       }, { threshold: 0.3 });
       lampObserver.observe(lampStage);
       window.addEventListener('resize', function () { if (lampStage) resizeSmoke(); });
 
-      /* ====== اللؤلؤة ====== */
+      /* ===== اللؤلؤة ===== */
       const pearlStage = document.getElementById('pearlStage');
       const pearlMsg = document.getElementById('pearlMsg');
       let pearlOpened = false;
@@ -522,133 +1252,95 @@
           burstHearts(r.left + r.width / 2, r.top + r.height * 0.4, 18);
         }, 1100);
       });
-      pearlStage.setAttribute('tabindex', '0');
-      pearlStage.setAttribute('role', 'button');
-      pearlStage.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pearlStage.click(); }
-      });
 
-      /* ====== النهاية الكبرى ====== */
+      /* ===== النهاية الكبرى ===== */
       const grandFinaleSection = document.getElementById('grandFinaleSection');
       const finaleRose = document.getElementById('finaleRose');
       const finaleQuote = document.getElementById('finaleQuote');
       const finaleExtra = document.getElementById('finaleExtra');
-      const BLOOM_CLASSES = ['bloom-1', 'bloom-2', 'bloom-3', 'bloom-4', 'bloom-5', 'bloom-6'];
-      const BLOOM_DELAYS = [120, 650, 1200, 1780, 2420, 3050];
-      let finaleTriggered = false;
-      let finaleTyping = null;
-      let finaleTimers = [];
+      let finaleTriggered = false, finaleTyping = null;
 
-      function typeFinaleQuote() {
-        clearInterval(finaleTyping);
-        if (reduceMotion) { finaleQuote.textContent = FINAL_QUOTE; return; }
-        finaleQuote.textContent = '';
-        let i = 0;
-        finaleTyping = setInterval(function () {
-          if (i >= FINAL_QUOTE.length) { clearInterval(finaleTyping); finaleTyping = null; return; }
-          finaleQuote.textContent += FINAL_QUOTE.charAt(i);
-          i++;
-        }, 42);
-      }
-      function bloomFinaleRose() {
-        finaleRose.classList.remove.apply(finaleRose.classList, BLOOM_CLASSES);
-        void finaleRose.offsetWidth;
-        BLOOM_CLASSES.forEach(function (c, idx) {
-          const t = setTimeout(function () { finaleRose.classList.add(c); }, BLOOM_DELAYS[idx]);
-          finaleTimers.push(t);
-        });
-      }
       function startFinale() {
         if (finaleTriggered) return;
         finaleTriggered = true;
-        finaleTimers.forEach(clearTimeout); finaleTimers = [];
         grandFinaleSection.classList.add('is-bloomed');
-        bloomFinaleRose();
-        finaleTimers.push(setTimeout(typeFinaleQuote, 900));
-        finaleTimers.push(setTimeout(function () { finaleExtra.classList.add('show'); }, 5200));
-        finaleTimers.push(setTimeout(function () {
-          const r = grandFinaleSection.getBoundingClientRect();
-          burstHearts(r.left + r.width / 2, r.top + Math.min(r.height * 0.4, window.innerHeight * 0.5), 28);
-        }, 3200));
-      }
-      function replayFinale() {
-        finaleTriggered = false;
-        clearInterval(finaleTyping); finaleTyping = null;
-        finaleTimers.forEach(clearTimeout); finaleTimers = [];
-        finaleQuote.textContent = '';
-        finaleExtra.classList.remove('show');
-        grandFinaleSection.classList.remove('is-bloomed');
-        finaleRose.classList.remove.apply(finaleRose.classList, BLOOM_CLASSES);
+        finaleRose.classList.remove('bloom-1', 'bloom-2', 'bloom-3', 'bloom-4', 'bloom-5', 'bloom-6');
         void finaleRose.offsetWidth;
-        setTimeout(startFinale, 150);
+        const cls = ['bloom-1', 'bloom-2', 'bloom-3', 'bloom-4', 'bloom-5', 'bloom-6'];
+        const delays = [120, 560, 1020, 1480, 1940, 2400];
+        cls.forEach(function (c, idx) { setTimeout(function () { finaleRose.classList.add(c); }, delays[idx]); });
+        burstHearts(window.innerWidth / 2, window.innerHeight * 0.55, 34);
+        setTimeout(function () { burstHearts(window.innerWidth / 2, window.innerHeight * 0.45, 26); }, 650);
+        const startTypeDelay = reduceMotion ? 200 : 2800;
+        setTimeout(function () { typeFinaleQuote(); }, startTypeDelay);
+      }
+      function typeFinaleQuote() {
+        clearTimeout(finaleTyping);
+        if (reduceMotion) { finaleQuote.textContent = FINAL_QUOTE; finaleExtra.classList.add('show'); return; }
+        finaleQuote.innerHTML = '';
+        const span = document.createElement('span');
+        const caret = document.createElement('span'); caret.className = 'typing-caret'; caret.setAttribute('aria-hidden', 'true');
+        finaleQuote.appendChild(span); finaleQuote.appendChild(caret);
+        let i = 0;
+        function next() {
+          if (i < FINAL_QUOTE.length) {
+            span.textContent += FINAL_QUOTE.charAt(i); i++;
+            finaleTyping = setTimeout(next, 44);
+          } else {
+            finaleExtra.classList.add('show');
+          }
+        }
+        next();
       }
       const finaleObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) { if (entry.isIntersecting) startFinale(); });
-      }, { threshold: 0.3 });
+      }, { threshold: 0.35 });
       finaleObserver.observe(grandFinaleSection);
-
       document.getElementById('replayFinaleBtn').addEventListener('click', function () {
-        replayFinale();
-        const r = this.getBoundingClientRect();
-        burstHearts(r.left + r.width / 2, r.top + r.height / 2, 12);
+        finaleTriggered = false;
+        grandFinaleSection.classList.remove('is-bloomed');
+        finaleQuote.textContent = '';
+        finaleExtra.classList.remove('show');
+        clearTimeout(finaleTyping);
+        setTimeout(startFinale, 120);
       });
-      document.getElementById('backToTopBtn').addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      document.getElementById('backToTopBtn').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-      /* ====== التوست والنسخ والمشاركة ====== */
-      const toastEl = document.getElementById('toast');
-      let toastTimer = null;
+      /* ===== أزرار التأكيد ===== */
+      const toast = document.getElementById('toast');
       function showToast(msg) {
-        toastEl.textContent = msg || 'تم النسخ ✅';
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
-      }
-      function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); showToast('تم النسخ ✅'); }
-        catch (err) { showToast('انسخي الرسالة يدوياً: ' + text); }
-        document.body.removeChild(ta);
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () { toast.classList.remove('show'); }, 2200);
       }
       document.getElementById('copyConfirmBtn').addEventListener('click', function () {
+        const text = CONFIRM_TEXT;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(CONFIRM_TEXT).then(
-            function () { showToast('تم النسخ ✅'); },
-            function () { fallbackCopy(CONFIRM_TEXT); }
-          );
-        } else { fallbackCopy(CONFIRM_TEXT); }
-        const r = this.getBoundingClientRect();
-        burstHearts(r.left + r.width / 2, r.top + r.height / 2, 10);
+          navigator.clipboard.writeText(text).then(function () { showToast('تم نسخ رسالة التأكيد ✅'); }).catch(function () { fallbackCopy(text); });
+        } else fallbackCopy(text);
       });
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('تم نسخ رسالة التأكيد ✅'); } catch (e) { showToast('انسخي الرسالة يدوياً: ' + text); }
+        document.body.removeChild(ta);
+      }
       document.getElementById('waConfirmBtn').addEventListener('click', function () {
         const url = 'https://wa.me/?text=' + encodeURIComponent(CONFIRM_TEXT);
-        window.open(url, '_blank', 'noopener');
+        window.open(url, '_blank');
       });
 
-      /* ====== ظهور العناصر عند التمرير ====== */
-      const revealEls = document.querySelectorAll('.reveal-scroll');
-      if ('IntersectionObserver' in window) {
-        const revealObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealObserver.unobserve(entry.target); }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        revealEls.forEach(function (el) { revealObserver.observe(el); });
-      } else {
-        revealEls.forEach(function (el) { el.classList.add('is-in'); });
-      }
+      /* ===== التنقل ===== */
+      document.getElementById('goMessagesBtn').addEventListener('click', function () { document.getElementById('messagesJourney').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goSkyBtn').addEventListener('click', function () { document.getElementById('skyWishesSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goHeartbeatBtn').addEventListener('click', function () { document.getElementById('heartbeatSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goPenBtn').addEventListener('click', function () { document.getElementById('penSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goLampBtn').addEventListener('click', function () { document.getElementById('lampSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goPearlBtn').addEventListener('click', function () { document.getElementById('pearlSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      document.getElementById('goFinaleBtn').addEventListener('click', function () { document.getElementById('grandFinaleSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-      /* ====== شريط التقدم ====== */
-      const railDots = Array.prototype.slice.call(document.querySelectorAll('.rail-dot'));
-      const railSections = railDots.map(function (dot) {
-        const el = document.getElementById(dot.getAttribute('data-target'));
-        return el ? { dot: dot, el: el } : null;
-      }).filter(Boolean);
-
+      const railDots = document.querySelectorAll('.rail-dot');
       railDots.forEach(function (dot) {
         dot.addEventListener('click', function () {
           const el = document.getElementById(dot.getAttribute('data-target'));
@@ -656,47 +1348,35 @@
         });
       });
 
-      function updateRail() {
-        if (!railSections.length) return;
-        const marker = window.innerHeight * 0.35;
-        let activeIdx = 0;
-        railSections.forEach(function (item, i) {
-          const rect = item.el.getBoundingClientRect();
-          if (rect.top <= marker) activeIdx = i;
+      const sections = [
+        document.getElementById('heroWorldSection'),
+        document.getElementById('messagesJourney'),
+        document.getElementById('sevenHeartsSection'),
+        document.getElementById('skyWishesSection'),
+        document.getElementById('heartbeatSection'),
+        document.getElementById('penSection'),
+        document.getElementById('lampSection'),
+        document.getElementById('pearlSection'),
+        document.getElementById('grandFinaleSection')
+      ];
+      const sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const idx = sections.indexOf(entry.target);
+            if (idx !== -1) railDots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+          }
         });
-        railSections.forEach(function (item, i) { item.dot.classList.toggle('active', i === activeIdx); });
-      }
-      let railTicking = false;
-      window.addEventListener('scroll', function () {
-        if (railTicking) return;
-        railTicking = true;
-        requestAnimationFrame(function () { updateRail(); railTicking = false; });
-      }, { passive: true });
+      }, { threshold: 0.4 });
+      sections.forEach(function (sec) { if (sec) sectionObserver.observe(sec); });
 
-      /* ====== أزرار الانتقال ====== */
-      function bindScrollBtn(btnId, targetId) {
-        const btn = document.getElementById(btnId);
-        const target = document.getElementById(targetId);
-        if (!btn || !target) return;
-        let busy = false;
-        btn.addEventListener('click', function () {
-          if (busy) return;
-          busy = true;
-          const r = btn.getBoundingClientRect();
-          burstHearts(r.left + r.width / 2, r.top + r.height / 2, 8);
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(function () { busy = false; }, 700);
-        });
-      }
-      bindScrollBtn('goMessagesBtn', 'messagesJourney');
-      bindScrollBtn('goSkyBtn', 'skyWishesSection');
-      bindScrollBtn('goLampBtn', 'lampSection');
-      bindScrollBtn('goPearlBtn', 'pearlSection');
-      bindScrollBtn('goFinaleBtn', 'grandFinaleSection');
+      const revealEls = document.querySelectorAll('.reveal-scroll');
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-in'); revealObserver.unobserve(entry.target); } });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
 
-      /* ====== تهيئة أولية ====== */
-      updateRail();
-
+      buildDots();
+      updateMsgUI();
     })();
   </script>
 </body>
